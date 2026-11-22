@@ -3,10 +3,10 @@
   "orchestration": {
     "stages": {
       "plan": "claude",
-      "implement": "claude",
-      "verify": "claude",
+      "implement": "dsh",
+      "verify": "dsh",
       "review": "claude",
-      "docs": "claude"
+      "docs": "dsh"
     },
     "commit": "phase",
     "concurrent": true,
