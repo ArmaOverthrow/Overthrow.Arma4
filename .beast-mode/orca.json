@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "orchestration": {
+    "stages": {
+      "plan": "claude",
+      "implement": "claude",
+      "verify": "claude",
+      "review": "claude",
+      "docs": "claude"
+    },
+    "commit": "phase",
+    "concurrent": true,
+    "backstopSeconds": 600,
+    "statusEveryMinutes": 30,
+    "steps": []
+  }
+}

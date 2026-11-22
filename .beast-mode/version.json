@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "beastModeVersion": "6.2.4",
+  "generated": "2026-11-22T08:18:53.863Z",
+  "harnesses": {
+    "claude": {
+      "harnessRoot": ".claude",
+      "version": "6.2.4",
+      "installed": "2026-11-22T07:37:10.076Z",
+      "updated": "2026-11-22T07:37:46.637Z"
+    },
+    "dsh": {
+      "harnessRoot": ".agents",
+      "version": "6.2.4",
+      "installed": "2026-11-22T08:18:53.863Z",
+      "updated": "2026-11-22T08:18:53.863Z"
+    }
+  }
+}

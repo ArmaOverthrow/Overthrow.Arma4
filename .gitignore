@@ -19,5 +19,7 @@ tools/config.local.sh
 
 # Beast Mode - Backups
 .claude/.beast-mode-backup-*/
+.beast-mode/briefs/
+.agents/.beast-mode-backup-*/
 .beast-mode-channel.json
 claude-agent.sh
