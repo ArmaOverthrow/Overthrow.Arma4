@@ -645,7 +645,11 @@ class OVT_ResistanceFactionManager: OVT_Component
 		Rpc(RpcDo_SetPriorityFOB, fobPos);
 		
 		// Notify players
-		OVT_Global.GetNotify().SendTextNotification("PriorityFOBSet", -1, targetFOB.name);
+		string fobName = targetFOB.name;
+		if (fobName.IsEmpty())
+			fobName = "FOB";
+
+		OVT_Global.GetNotify().SendTextNotification("PriorityFOBSet", -1, fobName);
 	}
 	
 	IEntity PlaceItem(int placeableIndex, int prefabIndex, vector pos, vector angles, int playerId, bool runHandler = true)
@@ -1453,6 +1457,8 @@ class OVT_ResistanceFactionManager: OVT_Component
 			if (vector.Distance(existing.location, pos) < 10)
 			{
 				existing.owner = persId;
+				if (existing.name.IsEmpty())
+					existing.name = ComposeFOBName(player);
 				OVT_Global.GetNotify().SendTextNotification("DeployedFOB",-1,OVT_Global.GetPlayers().GetPlayerName(playerId),OVT_Global.GetTowns().GetTownName(pos));
 				return;
 			}
@@ -1461,12 +1467,24 @@ class OVT_ResistanceFactionManager: OVT_Component
 		OVT_FOBData fob = new OVT_FOBData;
 		fob.persistentId = GenerateUniquePersistentId("FOB");
 		fob.owner = persId;
+		fob.name = ComposeFOBName(player);
 
 		fob.location = pos;
 		m_FOBs.Insert(fob);
 
 		Rpc(RpcDo_RegisterFOB, pos, fob.name, persId, fob.persistentId);
 		OVT_Global.GetNotify().SendTextNotification("DeployedFOB",-1,OVT_Global.GetPlayers().GetPlayerName(playerId),OVT_Global.GetTowns().GetTownName(pos));
+	}
+
+	//------------------------------------------------------------------------------------------------
+	//! \param[in] player The player who deploys the FOB, can be null.
+	//! \return The display name of a new FOB record.
+	protected string ComposeFOBName(OVT_PlayerData player)
+	{
+		if (player && !player.name.IsEmpty())
+			return "FOB " + player.name;
+
+		return "FOB";
 	}
 
 	void UnregisterFOB(vector pos)
@@ -2090,20 +2108,11 @@ class OVT_ResistanceFactionManager: OVT_Component
 			physics.SetActive(ActiveState.ACTIVE);
 		}
 		
-		// Send notification
-		string ownerPersistentId = "";
-		OVT_VehicleManagerComponent vm = OVT_Global.GetVehicles();
-		if (vm)
-			ownerPersistentId = vm.GetOwnerID(m_pCurrentMobileFOB);
-		
-		if (!ownerPersistentId.IsEmpty())
+		// The result goes to the player who did the undeploy, not to the owner of the truck.
+		if (m_iFOBOperationPlayerId > 0)
 		{
-			int playerId = OVT_Global.GetPlayers().GetPlayerIDFromPersistentID(ownerPersistentId);
-			if (playerId > 0)
-			{
-				OVT_Global.GetNotify().SendTextNotification("FOBUndeployed", playerId, 
-					itemsTransferred.ToString(), "3");
-			}
+			OVT_Global.GetNotify().SendTextNotification("FOBUndeployed", m_iFOBOperationPlayerId,
+				itemsTransferred.ToString(), "3");
 		}
 		
 		// Unregister the FOB
@@ -2137,23 +2146,8 @@ class OVT_ResistanceFactionManager: OVT_Component
 		}
 		
 		// Send error notification
-		if (m_pCurrentMobileFOB)
-		{
-			string ownerPersistentId = "";
-			OVT_VehicleManagerComponent vm = OVT_Global.GetVehicles();
-			if (vm)
-				ownerPersistentId = vm.GetOwnerID(m_pCurrentMobileFOB);
-			
-			if (!ownerPersistentId.IsEmpty())
-			{
-				int playerId = OVT_Global.GetPlayers().GetPlayerIDFromPersistentID(ownerPersistentId);
-				if (playerId > 0)
-				{
-					OVT_Global.GetNotify().SendTextNotification("FOBUndeployFailed", playerId,
-						errorMessage);
-				}
-			}
-		}
+		if (m_iFOBOperationPlayerId > 0)
+			OVT_Global.GetNotify().SendTextNotification("FOBUndeployFailed", m_iFOBOperationPlayerId, errorMessage);
 		
 		// Unsubscribe from the transfer component the operation actually subscribed to
 		if (m_CurrentCollectionTransfer)

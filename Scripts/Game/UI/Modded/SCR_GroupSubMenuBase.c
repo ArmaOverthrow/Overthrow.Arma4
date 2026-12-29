@@ -459,7 +459,8 @@ modded class SCR_GroupSubMenuBase
 		if (persistentId.IsEmpty())
 			return 0;
 
-		return recruits.GetRecruitCount(persistentId);
+		// Recruits that hold position do not move with the player (OVT_GroupRecruitTransfer).
+		return recruits.GetPlayerRecruitsByState(persistentId, false).Count();
 	}
 
 	//------------------------------------------------------------------------------------------------

@@ -67,6 +67,7 @@ class OVT_MapPlayerLocation : SCR_MapUIBaseComponent
 				w.SetOpacity(0);
 				continue;
 			}
+			w.SetOpacity(1);
 			vector posPlayer = player.GetOrigin();
 	
 			float x, y;
@@ -100,7 +101,8 @@ class OVT_MapPlayerLocation : SCR_MapUIBaseComponent
 			return;
 		}
 		
-		if(!OVT_Global.GetConfig().m_Difficulty.showPlayerOnMap)
+		OVT_OverthrowConfigComponent overthrowConfig = OVT_Global.GetConfig();
+		if (!overthrowConfig || !overthrowConfig.m_Difficulty || !overthrowConfig.m_Difficulty.showPlayerOnMap)
 		{
 			return;
 		}
@@ -185,6 +187,16 @@ class OVT_MapPlayerLocation : SCR_MapUIBaseComponent
 	bool IsAvailableThisSession()
 	{
 		return m_bAvailableThisSession;
+	}
+
+	//------------------------------------------------------------------------------------------------
+	override protected void OnMapClose(MapConfiguration config)
+	{
+		super.OnMapClose(config);
+
+		// The engine destroys the marker widgets with the map.
+		if (m_Widgets)
+			m_Widgets.Clear();
 	}
 
 	//------------------------------------------------------------------------------------------------
