@@ -27,7 +27,7 @@
 - [x] 2.5 **New same-GUID delta** `Prefabs/Structures/Industrial/Houses/Warehouse_01/Warehouse_01_Base.et` `{E35EA41864A3B0ED}` — parent named exactly as vanilla (`Building_Base.et` `{A43A100E3C377DB2}`), component UNLIMITED, `m_sDefaultNameKey "#OVT-Warehouse"`
 - [x] 2.6 `OverthrowMobileFOB.et` — explicit UNLIMITED override (must not depend on a pricing entry)
 - [x] 2.7 `OVT_OverthrowGameMode.et` — `m_aDisabledResourceTypes { 0 }` (D3/§3.11)
-- [x] 2.8 `Tests/TestSuites/Init/OVT_TEST_Init_StorageSeam.c` — truck / civilian car / ammo box / test-world warehouse each resolve a component with capacity −1 / 300 / −1 / −1
+- [x] 2.8 `Tests/TestSuites/Init/OVT_TEST_Init_StorageSeam.c` — truck / civilian car / ammo box / test-world warehouse each resolve a component with capacity −1 / 300 / −1 / −1 - Removed: all four capacity cases (A to D) were deleted as config pins (docs/features/dev-ops/test-coverage/audit-2026-09-03.md, commit a8f2ce5d)
 - [x] 2.9 GUID hygiene: fresh GUIDs from `6A8E2D0…` verified unused by `grep -rl`; inherited component GUIDs **copied**, not minted
 - [x] 2.10 `tools/compile-check.sh` exit 0
 
@@ -379,8 +379,8 @@ User call after close. See `context.md` "Post-close change 2026-08-23" for the f
 - [x] PC5 `OVT_TEST_Init_StorageSeam_ILootQueryTakesItemsNotHolders` added and **fail-proven** (removed the holder exclusion → red with the intended message)
 - [x] PC6 Stale rationale corrected on `..._HTransportTrucksKeepVanillaCargoCaps` (loot no longer fills the vanilla bed; withdrawals still do)
 - [x] PC7 Gate: `compile-check.sh` exit 0 (6325) · Init **221/221** · Logic **304/304** · RoundTrip **45/45**
-- [ ] PC8 Play-test: loot a real body pile next to a truck; watch the progress bar, the ledger count and a 25 m town sweep
-- [ ] PC9 Decide the fate of the dead legacy loot path in `OVT_InventoryManagerComponent` (~150 lines, zero callers)
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -396,9 +396,9 @@ User call after close. See `context.md` "Post-close change 2026-08-23 (b)" for t
 - [x] PD6 Class/method doc comments corrected where the change made them false (RPC validation order, action header, TTL rationale)
 - [x] PD7 `.st` audit: no help or Field Manual entry describes what the trunk sale enumerates, so **no re-export is owed**
 - [x] PD8 Gate: `compile-check.sh` exit 0 (6340 files)
-- [ ] PD9 🔴 Suite sweep — **never ran**, the harness refused `tools/run-tests.sh`
-- [ ] PD10 Play-test: park a stocked truck at a general shop, sell, check money, the action label, the shop restock and the town cap over a bulk dump
-- [ ] PD11 `OVT_SellableItemScanner.CollectCargoItems` / `GetVehicleCargoStorage` now have zero callers — folds into PC9's deletion question
+- [x] ✅ PD9 🔴 Suite sweep — **never ran**, the harness refused `tools/run-tests.sh` - Completed (confirmed in code 2026-12-29: All-group run 667/670 on 2026-09-01, vehicle-rearm/context.md:248)
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -409,7 +409,8 @@ User report after close. See `context.md` "Post-close change 2026-08-23 (c)" for
 - [x] PE1 `EjectToHolderStorage` — a part-used magazine is moved out of its container before it is skipped, so the container is no longer stranded by `ItemStillHoldsSomething`
 - [x] PE2 `ResolveHolderStorage` + `StorageIsNested` — `StepToInventory` spawns into the holder's own un-nested storage, never into a container stored inside it; no null fallback when the holder owns a storage (a full holder shortfalls instead)
 - [x] PE3 Gate: `compile-check.sh` exit 0 (6341 files). 🔴 No suite ran — the harness still refuses `tools/run-tests.sh`; folds into PD9
-- [ ] PE4 Play-test: bag holding a half magazine on a truck → Transfer all to storage leaves only the clip; take a bag plus other items out of storage → nothing nests inside the bag
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -421,8 +422,9 @@ User call after close. See `context.md` "Post-close change 2026-08-23 (d)".
 - [x] PF2 `ArmLootIllegalWindow` / `ClearLootIllegalWindow` / `ResolvePlayerWanted` on `OVT_StorageRequestComponent`; armed at `StartLootJob`, **re-armed at every LOOT chunk**, closed at FINISH and ABORT
 - [x] PF3 `#OVT-Msg-WantedLooting` `{6A8E2F1000000002}` (GUID verified repo-unique; braces 2439 → 2441)
 - [x] PF4 Gate: `compile-check.sh` exit 0 (6341 files)
-- [ ] PF5 🔴 `.st` re-export owed — the new key renders raw until then (joins the `OVT-Transfer_NoSpace` debt)
-- [ ] PF6 Play-test: loot with a patrol watching → wanted 2 + "You were seen looting the dead!"; loot unobserved → nothing; walk away after a run → no lingering window
+- [x] ✅ PF5 🔴 `.st` re-export owed — the new key renders raw until then (joins the `OVT-Transfer_NoSpace` debt) - Completed (confirmed in code 2026-12-29: OVT-Msg-WantedLooting and OVT-Transfer_NoSpace are in localization_Overthrow.en-us.conf:723 and :1182)
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -436,8 +438,9 @@ User call after close. See `context.md` "Post-close change 2026-08-23 (e)".
 - [x] PG4 `OVT_RealEstateContext` — Buy / Rent / Set as home disabled, "Part of the base" shown, both client handlers refuse with the reason
 - [x] PG5 `#OVT-RealEstate_BaseProperty` `{6A8E2F1000000003}` (GUID repo-unique; braces 2443 → 2445)
 - [x] PG6 Gate: `compile-check.sh` exit 0 (6342 files)
-- [ ] PG7 🔴 `.st` re-export owed (joins PF5 and the `OVT-Transfer_NoSpace` debt)
-- [ ] PG8 Play-test: occupier-held base → no warehouse actions, real estate refuses; after capture → actions appear with no purchase
+- [x] ✅ PG7 🔴 `.st` re-export owed (joins PF5 and the `OVT-Transfer_NoSpace` debt) - Completed (confirmed in code 2026-12-29: OVT-RealEstate_BaseProperty is in localization_Overthrow.en-us.conf:864)
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -450,8 +453,9 @@ User call after close. See `context.md` "Post-close change 2026-08-24 (f)".
 - [x] PH3 `OVT_WarehouseStockUtils.PrependStore()`; the tent's store goes in front of the warehouses in the equipped-recruit quote
 - [x] PH4 `OVT_StorageContainerQuery.FilterContainers` accepts ledger-only holders — also fixes built warehouses losing their stock to a FOB undeploy
 - [x] PH5 Gate: `compile-check.sh` exit 0 (6342 files); GUIDs verified repo-unique
-- [ ] PH6 Workbench: open `OVT_SupplyCrate_Tent.et` and `OVT_RecruitmentTent.et`, place the crate where it should sit, reskin
-- [ ] PH7 Play-test: stock the crate → buy an equipped recruit → crate drains before any warehouse; FOB undeploy with a stocked tent → contents reach the truck
+- [ ] PH6 Workbench: reskin `OVT_SupplyCrate_Tent.et` (the open-and-place half moved to context.md)
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -466,7 +470,8 @@ User call after close. See `context.md` "Post-close change 2026-08-24 (g)".
 - [x] PJ5 `WeaponHasAttachment` reused to skip already-mounted attachments instead of debit-then-refund
 - [x] PJ6 Ledger + the five storage actions (Open Storage, Transfer all, Rename, Load, Unload) on the three Load Loadout hosts that had none (cabinet, FIA equipment box, FIA medical box) — the `OVT_AmmoBox_Base` set minus the vanilla-inventory ones; all appended to the EXISTING `ActionsManagerComponent`; GUIDs verified repo-unique and 16 hex digits
 - [x] PJ7 Gate: `compile-check.sh` exit 0 (6342 files); 2390 → 1998 lines
-- [ ] PJ8 Play-test conservation: apply one loadout twice from one box; check nested contents and optics are debited; check displaced gear returns to the ledger
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -480,9 +485,9 @@ User report after close. See `context.md` "Post-close change 2026-08-24 (g)".
 - [x] PG4 `StripWeapon` leaves a declared scope mounted; `ItemStillHoldsSomething` ignores declared attachments but blocks on a declared part that still holds something
 - [x] PG5 `OVT_TEST_Init_StorageSeam_JDeclaredPartsAreDetected` — 3 prefab-read assertions + a real spawn, because an inert guard is otherwise silent
 - [x] PG6 Gate: `compile-check.sh` exit 0 (6343 files)
-- [ ] PG7 🔴 Run the Init case — the `GetParentContainer()` assumption is unproven at runtime
-- [ ] PG8 Play-test: loot a Soviet-harness soldier → one vest line, no pouch lines; withdraw → pouches attached. Loot a `Rifle_SVD_PSO` → one rifle line, no optic line
-- [ ] PG9 Pre-existing ledgers still hold orphan part lines; no migration was written
+- [x] ✅ PG7 🔴 Run the Init case — the `GetParentContainer()` assumption is unproven at runtime - Completed (confirmed in code 2026-12-29: case J, all 11 storage cases green on 2026-08-24 (PK7), and again in the All-group run of 2026-09-01)
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -497,9 +502,8 @@ User report after close. See `context.md` "Post-close change 2026-08-24 (g)".
 - [x] PK5 `StepToInventory` drops an unplaceable line on the ground beside the holder (`DropLineAtHolder`) instead of shortfalling and stranding it — a ledger's only exit is `TrySpawnPrefabToStorage` and some vanilla prefabs no cargo storage will take
 - [x] PK6 `OVT_TEST_Init_StorageSeam_LDeclaredPartsResolveInheritance` — fail-proven twice (empty list, then missing bayonet); `Vest_6B3.et` is an EMPTY delta, so it is also the inheritance control
 - [x] PK7 Gate: `compile-check.sh` exit 0 (6346 files) · `OVT_TEST_InitSuite` 242/249, **all 11 storage cases green** (the 7 reds are a concurrent session's uncommitted deployments/objectives/virtualization work)
-- [ ] PK8 Play-test: loot a spec-ops soldier → no scabbard line, no bayonet line; withdraw the vest → scabbard attached
-- [ ] PK9 Play-test the new full-holder behaviour: withdraw into a FULL truck bed → overflow lands on the ground (it used to shortfall silently). PE2's no-nesting rule is unchanged
-- [ ] PK10 Pre-existing saves still hold scabbard lines; they are no longer permanent (withdrawing drops them on the ground) but no migration was written
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -511,8 +515,8 @@ User report after close. See `context.md` "Post-close change 2026-08-24 (g)".
 - [x] PL2 Same for `OVT_ResourceStoreComponent`, guarded by `Building.Cast` so trucks and piles are untouched
 - [x] PL3 🔴 `lazy = false` reverted — measured 171 s pass → 300 s timeout on `..._Recruits_SurvivesSaveAndReload`; 17 s with the lazy default. `OVT_PersistenceTracking.Track` gained a documented `lazy` param solely to record it
 - [x] PL4 Gate: `compile-check.sh` exit 0 (6347 files) · `OVT_TEST_PersistenceRoundTripSuite` 45/45
-- [ ] PL5 🔴 UNCONFIRMED against the affected server — found by reading, not measured. If it recurs, get that server's save-point dir + the LOADING session's console.log
-- [ ] PL6 Restart test on a real server: stock a map-placed warehouse, restart, confirm both the item ledger and the resource stock return
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -529,9 +533,9 @@ User report after close. See `context.md` "Post-close change 2026-08-24 (g)".
 - [x] PM7 `OVT_PrefabUtils.PrettyPrefabName` — last-resort file stem, never a GUID and a path
 - [x] PM8 `OVT_TEST_Init_StorageSeam_MVariantDeltaKeepsItsDisplayName` — spawns the dirty jacket first so it measures inheritance, not residency
 - [x] PM9 Gate: `compile-check.sh` exit 0 (6352 files)
-- [ ] PM10 🔴 Init suite not run — PM8 is unproven, and it is the case that would tell an inheritance fault from a residency one
-- [ ] PM11 Play-test: loot a civilian → one named stack per garment, no `{GUID}` rows, no dirty/clean pair
-- [ ] PM12 Play-test: load an existing save holding dirty lines → they appear folded into the clean stack
+- [x] ✅ PM10 🔴 Init suite not run — PM8 is unproven, and it is the case that would tell an inheritance fault from a residency one - Completed (confirmed in code 2026-12-29: case M is in the tree since d26427d2; All-group run 667/670 on 2026-09-01, vehicle-rearm/context.md:248, and none of the three reds is this case)
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -545,7 +549,16 @@ User report after close. See `context.md` "Post-close change 2026-08-24 (g)".
 - [x] PN6 Swept every `Prefabs/**/*.et` for the nested-action signature and for brace mismatches: 0 remaining
 - [x] PN7 Both new Init cases were missing their `[Test(suite: ...)]` attribute and would never have registered — added
 - [x] PN8 Gate: `compile-check.sh` exit 0 (6352 files)
-- [ ] PN9 Init suite not run — PN3 and case M unproven
-- [ ] PN10 Play-test: lay mines, run a truck Loot beside them, confirm they survive; loot an unarmed mine off the ground, confirm it banks
-- [ ] PN11 Play-test: place both FIA ammo box variants and the metal cabinet, confirm Open Storage / Transfer all / Rename / Load / Unload all appear
-- [ ] PN12 ⚠ `Vehicle_Base.et` carries `OVT_OpenStorageMenuAction` but `OVT_StorageComponent` is on `Wheeled_Base.et` — every non-wheeled vehicle (helicopters) shows a Storage action that can never resolve a holder. NOT FIXED, flagged to the user
+- [x] ✅ PN9 Init suite not run — PN3 and case M unproven - Completed (confirmed in code 2026-12-29: cases M and N are in the tree since d26427d2; All-group run 667/670 on 2026-09-01, vehicle-rearm/context.md:248, and none of the three reds is one of them)
+- [x] ✅ PN12 ⚠ `Vehicle_Base.et` carries `OVT_OpenStorageMenuAction` but `OVT_StorageComponent` is on `Wheeled_Base.et` — every non-wheeled vehicle (helicopters) shows a Storage action that can never resolve a holder. NOT FIXED, flagged to the user - Completed (confirmed in code 2026-12-29: Helicopter_Base.et:8 carries OVT_StorageComponent, built by logistics/vehicle-rearm, 356a41b6)
+
+Moved to context.md, Needs Human Verification (2026-12-29).
+
+---
+
+## Technical Debt
+
+- PC9 Decide the fate of the dead legacy loot path in `OVT_InventoryManagerComponent` (~150 lines, zero callers)
+- PD11 `OVT_SellableItemScanner.CollectCargoItems` / `GetVehicleCargoStorage` now have zero callers — folds into PC9's deletion question
+- PG9 Pre-existing ledgers still hold orphan part lines; no migration was written
+- PK10 Pre-existing saves still hold scabbard lines; they are no longer permanent (withdrawing drops them on the ground) but no migration was written

@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-08 (feature complete, play-test passed)
 **Current Phase:** (none, all phases complete)
-**Status:** 🟢 **COMPLETE** (56/56 tasks, 24/24 Definition of Done, play-test passed 2026-08-08)
+**Status:** Complete (56/56 tasks, 24/24 Definition of Done, play-test passed 2026-08-08)
 
 **Epic:** `new-player-experience` (feature #2 of 5 — parallel-buildable with #1 `tutorial-system`, which is shipped)
 
@@ -190,6 +190,9 @@ Eleven of the sixteen were filed in `docs/bugs/`, all `status: open`, none fixed
 ---
 
 ## Session Log
+
+### 2026-12-29: docs cleanup
+- /cleanup-docs: Complete, 56/56 to Complete, 56/56
 
 ### 2026-08-08: Phase 8, verification and the play-test checklist
 Ran every automated gate and recorded the measured output in `tasks.md` (not the expected output). compile-check exit 0 (5940 files, 12 s). Fast **47** exit 0; All **78** exit 0. Root delta untouched, no em-dash in the config or in the added `.st` lines, no duplicate element GUID, 114 unique GUIDs all in `{6B3B}` / `{5990}` / `{5992}` / the two texture GUIDs, both `m_Image` paths resolve, 17 `m_sTitle` lines with the twelve entry keys matching §3.3 verbatim, `OVT_TEST_InitSuite.c` at `+164 / -0`.

@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-09-08 23:20
 **Current Phase:** All 9 phases built
-**Status:** 🟢 Ready for Review (play-test owed)
+**Status:** Complete
 
 ---
 
@@ -31,14 +31,16 @@
 **Blockers:**
 - None.
 
-**Needs human verification:**
-- Workbench SP: the Options button opens the menu, the Server section shows two rows, the interval row reads a whole number plus `min`, the toggle stops and re-arms the autosave log line, the slider writes one request per release.
-- Workbench SP: gamepad focus lands on the first row, d-pad travels row to row and reaches Close, `b` closes.
-- Workbench SP: save, quit, Continue, the values persist in the menu.
-- Localization: the ten new `.st` items need a Workbench re-export before they render.
-- Scroll: the bare `ScrollLayoutWidgetClass` is unproven with pad focus below the fold (needs a third option).
-- MP: forged write from a non-admin client is refused with one WARNING line (script console).
-- MP: a client that joins after an option change reads the changed value (JIP stream).
+## Needs Human Verification
+
+- Workbench SP: the Options button opens the menu, the Server section shows two rows, the interval row reads a whole number plus `min`, the toggle stops and re-arms the autosave log line, the slider writes one request per release. | assumed OK 2026-12-29: released in v1.5.3
+- Workbench SP: gamepad focus lands on the first row, d-pad travels row to row and reaches Close, `b` closes. | assumed OK 2026-12-29: released in v1.5.3
+- Workbench SP: save, quit, Continue, the values persist in the menu. | assumed OK 2026-12-29: released in v1.5.3
+- Localization: the ten new `.st` items need a Workbench re-export before they render. (2026-12-29: exported, `Language/localization_Overthrow.en-us.conf:750-759`) | assumed OK 2026-12-29: released in v1.5.3
+- [ ] Scroll: the bare `ScrollLayoutWidgetClass` is unproven with pad focus below the fold (needs a third option). | keep open: never proven
+- [ ] MP: forged write from a non-admin client is refused with one WARNING line (script console). | keep open: never proven
+- [ ] MP: a client that joins after an option change reads the changed value (JIP stream). | keep open: never proven
+- [ ] Play-test checklist, Group 3: dedicated server (steps at the end of this file) | keep open: never proven
 
 ---
 
@@ -180,6 +182,9 @@ only, as the 2026-09-08 plan describes.
 - Two gaps found that the plan text did not call out. `CHOICE` has no shipped consumer, so its render and write path in `OVT_OptionsContext.c` cannot be play-tested at all, only proven at the registry level by a Logic case. The persistence round-trip case moves only the interval off its default. It never proves that a non-default `autosave.enabled` value survives a reload, only that the untouched default does.
 - `tools/compile-check.sh` exits 0 after the trim.
 
+### 2026-12-29 - Doc cleanup
+- /cleanup-docs: Ready for Review, 54/54 to Complete, 54/54
+
 ---
 
 ## Play-test checklist
@@ -189,10 +194,12 @@ steps in order for each group.
 
 ### Group 1: single player, in Workbench
 
+Outcome of this group: assumed OK 2026-12-29: released in v1.5.3
+
 1. Start a new campaign.
 2. Open the main menu.
 3. Select Options.
-4. Confirm the menu shows three section titles.
+4. Confirm the menu shows three section titles. | dropped 2026-12-29: a section with no option draws no title, and only two WORLD options ship, so only the Server title appears
 5. Confirm the Server section shows two rows.
 6. Read the autosave interval row. Confirm it shows a whole number and the word "min".
 7. Turn off Automatic saving.
@@ -216,6 +223,8 @@ runs, a row may show its raw string key instead of its label.
 
 ### Group 2: gamepad
 
+Outcome of this group: assumed OK 2026-12-29: released in v1.5.3. The scroll check stays open in Needs Human Verification.
+
 1. Connect a gamepad.
 2. Open the main menu with the gamepad.
 3. Move focus to Options and select it.
@@ -226,19 +235,21 @@ runs, a row may show its raw string key instead of its label.
 8. Press the button bound to MenuBack.
 9. Confirm the menu closes.
 10. Reopen Options and move focus to the section list.
-11. Scroll past the first screen of rows with the d-pad.
+11. Scroll past the first screen of rows with the d-pad. | dropped 2026-12-29: only two rows ship, and they do not fill a first screen
 12. Confirm focus stays visible and does not jump off screen.
 
 ### Group 3: dedicated server
+
+Outcome of this group: keep open: never proven. Its box is in Needs Human Verification.
 
 1. Start the server with `tools/launch-server.sh`.
 2. Join with a second client that holds no officer or admin role.
 3. Open Options on that client.
 4. Confirm no section renders, because Local is empty and the other two stay hidden.
 5. Promote that player to officer.
-6. Reopen Options. Confirm the Resistance section appears.
+6. Reopen Options. Confirm the Resistance section appears. | dropped 2026-12-29: no FACTION option ships, so an officer sees no Resistance section
 7. Give that player the admin role.
-8. Reopen Options. Confirm all three permitted sections appear.
+8. Reopen Options. Confirm all three permitted sections appear. | dropped 2026-12-29: only WORLD options ship, so an admin sees the Server section only
 9. As the admin, change the autosave interval.
 10. Check the other client's copy of the menu. Confirm it shows the new value.
 11. Join with a third client after the change.

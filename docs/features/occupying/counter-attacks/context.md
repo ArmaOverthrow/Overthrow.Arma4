@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-20 (**CLOSED** — superseded by `occupying/objectives`; all 10 phases built, two play-test days of fixes, **All 385/385**)
 **Current Phase:** CLOSED 2026-08-20 — proof of concept for `occupying/objectives`
-**Status:** ✅ Complete — CLOSED 2026-08-20. Every rule here is play-tested and kept; `occupying/objectives` moves them into a config-driven registry of plans/phases/modules and takes over ownership of `Scripts/Game/GameMode/Objectives/**`, the `Deployment_Objective*` configs, the serializer and the tests. This `context.md` remains the authoritative record of *why* each rule exists.
+**Status:** Complete — CLOSED 2026-08-20. Every rule here is play-tested and kept; `occupying/objectives` moves them into a config-driven registry of plans/phases/modules and takes over ownership of `Scripts/Game/GameMode/Objectives/**`, the `Deployment_Objective*` configs, the serializer and the tests. This `context.md` remains the authoritative record of *why* each rule exists.
 
 ---
 
@@ -5524,4 +5524,8 @@ Not published: Page 4 of the old brief (developer material under `development-do
 page exists yet for the objective director, and `occupying/objectives` T8.3 already owns a pending
 modder-facing wiki page (`docs/features/occupying/objectives/wiki-draft.md`) that is the right home for
 class-level detail. Duplicating it here risked a second page telling a different story.
+
+### 2026-12-29 — Docs cleanup
+
+- /cleanup-docs: Complete 137/137 to Complete 137/137. Status lines aligned, and eight tasks in `tasks.md` name what replaced or removed them. The open play-test items stay dropped, as decided at closure on 2026-08-20.
 

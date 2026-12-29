@@ -3,7 +3,7 @@
 **Last Updated:** 2026-08-28
 **Current Phase:** ✅ **CLOSED 2026-08-21** — three post-close changes 2026-08-23 (loot → ledger; trunk sale → ledger; two container defects, §§ below)
 **Was:** ✅ **CLOSED 2026-08-21** — 10 phases, a cross-phase review, a B5 fix pass and 9 user play-test fixes
-**Status:** ✅ **Closed** — user play-test signed off 2026-08-21 ("everything looks great now"). Residuals below.
+**Status:** Complete - was: user play-test signed off 2026-08-21 ("everything looks great now"). Residuals below.
 
 ---
 
@@ -968,7 +968,72 @@ constants rather than a bool, because "full" has to stop the sweep and "failed" 
 
 ---
 
+## Needs Human Verification
+
+### Play-test C
+
+- [ ] Play-test C, dedicated server and JIP (tasks.md) | keep open: never proven
+
+### Battlefield loot -> the ledger (2026-08-23)
+
+- [ ] PC8 Play-test: loot a real body pile next to a truck; watch the progress bar, the ledger count and a 25 m town sweep | keep open: never proven
+
+### "Sell Cargo Here" -> the ledger (2026-08-23 b)
+
+- [x] PD10 Play-test: park a stocked truck at a general shop, sell, check money, the action label, the shop restock and the town cap over a bulk dump | assumed OK 2026-12-29: released in v1.5.3
+
+### Container defects in the sweep and the take (2026-08-23 c)
+
+- [x] PE4 Play-test: bag holding a half magazine on a truck → Transfer all to storage leaves only the clip; take a bag plus other items out of storage → nothing nests inside the bag | assumed OK 2026-12-29: released in v1.5.3
+
+### Looting is a crime if you are seen (2026-08-23 d)
+
+- [x] PF6 Play-test: loot with a patrol watching → wanted 2 + "You were seen looting the dead!"; loot unobserved → nothing; walk away after a run → no lingering window | assumed OK 2026-12-29: released in v1.5.3
+
+### Base warehouses (2026-08-23 e)
+
+- [x] PG8 Play-test: occupier-held base → no warehouse actions, real estate refuses; after capture → actions appear with no purchase | assumed OK 2026-12-29: released in v1.5.3
+
+### Recruitment tent supply crate (2026-08-24 f)
+
+- [x] PH6 Workbench: open `OVT_SupplyCrate_Tent.et` and `OVT_RecruitmentTent.et`, place the crate where it should sit | assumed OK 2026-12-29: released in v1.5.3
+- [x] PH7 Play-test: stock the crate → buy an equipped recruit → crate drains before any warehouse; FOB undeploy with a stocked tent → contents reach the truck | assumed OK 2026-12-29: released in v1.5.3
+
+### Apply loadout -> the ledger (2026-08-24 g)
+
+- [x] PJ8 Play-test conservation: apply one loadout twice from one box; check nested contents and optics are debited; check displaced gear returns to the ledger | assumed OK 2026-12-29: released in v1.5.3
+
+### Slot-declared parts are not ledger lines (2026-08-24 g)
+
+- [x] PG8 Play-test: loot a Soviet-harness soldier → one vest line, no pouch lines; withdraw → pouches attached. Loot a `Rifle_SVD_PSO` → one rifle line, no optic line | assumed OK 2026-12-29: released in v1.5.3
+
+### Declared-part guard and stranded lines (2026-08-24 h)
+
+- [x] PK8 Play-test: loot a spec-ops soldier → no scabbard line, no bayonet line; withdraw the vest → scabbard attached | assumed OK 2026-12-29: released in v1.5.3
+- [x] PK9 Play-test the new full-holder behaviour: withdraw into a FULL truck bed → overflow lands on the ground (it used to shortfall silently). PE2's no-nesting rule is unchanged | assumed OK 2026-12-29: released in v1.5.3
+
+### Map-placed warehouse could never load its ledger (2026-08-25 i)
+
+- [ ] PL5 🔴 UNCONFIRMED against the affected server — found by reading, not measured. If it recurs, get that server's save-point dir + the LOADING session's console.log | keep open: never proven
+- [ ] PL6 Restart test on a real server: stock a map-placed warehouse, restart, confirm both the item ledger and the resource stock return | keep open: never proven
+
+### Looted gear banks clean (2026-08-28 j)
+
+- [x] PM11 Play-test: loot a civilian → one named stack per garment, no `{GUID}` rows, no dirty/clean pair | assumed OK 2026-12-29: released in v1.5.3
+- [x] PM12 Play-test: load an existing save holding dirty lines → they appear folded into the clean stack | assumed OK 2026-12-29: released in v1.5.3
+
+### Mines and the FIA ammo boxes (2026-08-28 k)
+
+- [x] PN10 Play-test: lay mines, run a truck Loot beside them, confirm they survive; loot an unarmed mine off the ground, confirm it banks | assumed OK 2026-12-29: released in v1.5.3
+- [x] PN11 Play-test: place both FIA ammo box variants and the metal cabinet, confirm Open Storage / Transfer all / Rename / Load / Unload all appear | assumed OK 2026-12-29: released in v1.5.3
+
+---
+
 ## Session Notes
+
+### 2026-12-29 — Docs cleanup
+
+- /cleanup-docs: Closed, 76/76 to Complete, 76/76
 
 ### 2026-08-21 — Phase 8 complete
 

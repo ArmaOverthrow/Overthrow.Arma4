@@ -1,7 +1,7 @@
 # Fuel — Implementation Plan
 
 **Epic:** economy (feature #5)
-**Status:** ✅ Complete (play-test green 2026-08-18; wiki sync outstanding — auth-blocked)
+**Status:** Complete (play-test green 2026-08-18; wiki sync done 2026-09-10, auth-blocked until then)
 **Started:** 2026-08-18
 **Target Completion:** TBD
 **Last Updated:** 2026-08-18 (closed)
@@ -487,7 +487,7 @@ An independent evaluator should be able to verify all of the following without h
       filled depot returns it with `cost == 0`; on a fuel truck returns it with `cost == 0`.
 - [x] **I5 — Localization.** Every new player-facing string is an `#OVT-` key present in
       `localization_Overthrow.st`. No raw English is drawn.
-- [x] **I6 — Docs.** Tutorial and Field Manual describe the shipped behaviour (Phase 5). *Wiki half still owed — write path auth-blocked; content drafted in tasks.md T5.2.*
+- [x] **I6 — Docs.** Tutorial and Field Manual describe the shipped behaviour (Phase 5). *Wiki half done 2026-09-10 — write path was auth-blocked until then; see tasks.md T5.2.*
 
 ### Verification Method
 

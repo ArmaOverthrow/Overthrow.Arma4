@@ -1,7 +1,7 @@
 # Tutorial Content — Implementation Plan
 
 **Epic:** new-player-experience (feature #3 of 5)
-**Status:** 🟢 **COMPLETE** (24/24 tasks; all automated gates green; play-test passed and signed off 2026-08-09; string export done; wiki edit applied)
+**Status:** Complete (24/24 tasks; all automated gates green; play-test passed and signed off 2026-08-09; string export done; wiki edit applied)
 **Started:** 2026-08-09
 **Target Completion:** 2026-08-09 (build complete)
 **Last Updated:** 2026-08-09

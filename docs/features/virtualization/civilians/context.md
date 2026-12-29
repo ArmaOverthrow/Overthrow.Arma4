@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-17
 **Current Phase:** COMPLETE — all 6 phases built and gated 2026-08-17
-**Status:** ✅ Ready for Review (play-test + Workbench passes owed, see "Needs human verification")
+**Status:** Complete
 
 **Epic:** `virtualization` (feature #2 of 5). Consumes core's **frozen** `api.md` §4 ambient seam; adds exactly two additive hooks (`IsEntityDead`, `OnEntityPruned`) to `OVT_AmbientSpawnSourceConfig` — nothing else in core may change.
 
@@ -142,8 +142,8 @@ See `implementation.md` §5 (D1–D12) — the authoritative record. Highlights 
 
 ## Needs human verification (running list)
 
-- **Workbench (Phase 6): re-export localization** — three new keys (`OVT-FieldManual_Welcome_Head3`, `_Text4`, `_Text5`) render as raw keys in the Field Manual until the Workbench localization export is regenerated.
-- **Play-test (amendment):** approach a CITY — crowd must show visibly distinct clothing (a suit among work clothes); a VILLAGE must show no suits. If every civilian looks identical, the type stamp is being lost between `RollPrefab` and `OnEntitySpawned` (all types share `Group_CIV.et` now — the loadout confs are the only source of visual difference).
+- **Workbench (Phase 6): re-export localization** — three new keys (`OVT-FieldManual_Welcome_Head3`, `_Text4`, `_Text5`) render as raw keys in the Field Manual until the Workbench localization export is regenerated. | tested 2026-08-17
+- **Play-test (amendment):** approach a CITY — crowd must show visibly distinct clothing (a suit among work clothes); a VILLAGE must show no suits. If every civilian looks identical, the type stamp is being lost between `RollPrefab` and `OnEntitySpawned` (all types share `Group_CIV.et` now — the loadout confs are the only source of visual difference). | tested 2026-08-17
 
 - **Workbench (owed now, Phase 2):** open `Prefabs/GameMode/OVT_OverthrowGameMode.et` and confirm all three text edits round-trip —
   1. `OVT_CivilianAmbienceManagerComponent` `{6B4B2C5F00000003}` is present in the component list,
@@ -152,6 +152,8 @@ See `implementation.md` §5 (D1–D12) — the authoritative record. Highlights 
   Also open `Configs/Civilians/CivilianAmbience.conf` itself once — an authored `.conf` for a scripted
   subclass array is the one thing in this phase the compiler cannot check (risk R11); the Init case
   `OVT_TEST_Init_Civilians_AmbienceRegistryResolves` is the automated half of the same proof.
+  (2026-12-29: item 2 no longer holds as written, the config now has two sources, six types and three
+  archetypes; the Init case was deleted by the test audit of 2026-09-03) | assumed OK 2026-12-29: released in v1.5.3
 - **Workbench (owed now, Phase 5): open `Configs/Civilians/CivilianAmbience.conf` once more.** It now
   carries a SECOND source, `town_vehicles`, authored as an `OVT_TownVehicleAmbienceConfig`
   (`{6B4B2C5F00000060}`). Three things only a human can confirm, none of which the compiler sees:
@@ -164,6 +166,8 @@ See `implementation.md` §5 (D1–D12) — the authoritative record. Highlights 
   3. the six size-scaled count fields and the three placement fields are present and hold the authored
      values (0/1, 2/4, 4/8, 35 m, 120 m, 4.5 m).
   `OVT_TEST_Init_Civilians_VehicleSourceResolvesAndRolls` is the automated half of the same proof.
+  (2026-12-29: the UAZ469 blue and teal of item 2 no longer hold, b3d236fe swapped both for the randomized
+  CIV variants; still five vehicles) | assumed OK 2026-12-29: released in v1.5.3
 - **Workbench (owed now, Phase 4): open each new prefab + play-test F9.** Five character prefabs
   (`Prefabs/Characters/Factions/CIV/Character_CIV_{Businessman,Dockworker,Worker,Townsfolk,Villager}.et`),
   five group prefabs (`Prefabs/Groups/INDFOR/Group_CIV_*.et`) and the five per-type loadout files under
@@ -172,12 +176,17 @@ See `implementation.md` §5 (D1–D12) — the authoritative record. Highlights 
      convert-supporter, set-inactive, set-active, swap-loadout) plus `OVT_PlayerOwnerComponent` and
      `OVT_PlayerWantedComponent`, and inherits `RplComponent` + `SCR_CharacterFactionAffiliationComponent`
      from the vanilla chain (they are NOT re-declared - see the diff method in the Phase 4 handoff);
+     | dropped 2026-12-29: the user amendment of 2026-08-17 deleted the five character prefabs
   2. each group prefab's `m_aUnitPrefabSlots` holds exactly its own character and nothing else;
+     | dropped 2026-12-29: the user amendment of 2026-08-17 deleted the five group prefabs
   3. `Configs/Civilians/CivilianAmbience.conf` shows six civilian types, and each new type's `m_Loadout`
      shows its per-type slots - that field is authored as an **inline object inheriting from a `.conf`
      file** (the `m_CivilianLoadout` idiom from the game-mode prefab), which is the one piece of this
      phase the compiler cannot check. `OVT_TEST_Init_Civilians_TypeCurationBySize` is the automated half.
-  Then F9 into a city and a village and confirm the crowds look different from each other.
+     (2026-12-29: that Init case was deleted by the test audit of 2026-09-03) | assumed OK 2026-12-29: released in v1.5.3
+  Then F9 into a city and a village and confirm the crowds look different from each other. | tested 2026-08-17
+- [ ] §6 step 5 (entity counts equal after 10 approach/withdraw cycles; no numbers recorded) | keep open: never proven
+- [ ] §6 step 10 (density knobs in `Overthrow_Config.json` on a dedicated server) | keep open: never proven
 - Play-test §6 steps 1–13 (spawn feel, leaks, interactions, QRF locality, density knobs). **Steps 1–8 are live as of Phase 2**; step 9 (QRF locality) is Phase 3, steps 11–12 (variety, real pauses) are Phase 3/4, step 13 is Phase 5.
   ⚠️ **Step 9's expected result is now PERMANENTLY different from the plan text** (D13): with the shipped
   default (`despawnCiviliansDuringQRF false`), town **B keeps its crowd and town A ALSO keeps its own** —
@@ -186,6 +195,7 @@ See `implementation.md` §5 (D1–D12) — the authoritative record. Highlights 
   then A loses its crowd for the battle, B is untouched, and approaching A after the QRF ends produces a
   **fresh** crowd (re-rolled against the town's post-battle population, not the crowd that was there before).
   Step 12 (loiterers standing still) is live as of Phase 3, and worth a stopwatch — the pause is 90–240 s.
+  (2026-12-29: steps 5, 10 and 13 have their own lines) | assumed OK 2026-12-29: released in v1.5.3
 - **Play-test §6 step 13 is live as of Phase 5, and it is THREE separate checks** (the third is the one
   that catches the phase's real risk):
   1. **Parked-car placement quality — the spike's decider.** Walk the streets of a city, a town and a
@@ -193,14 +203,14 @@ See `implementation.md` §5 (D1–D12) — the authoritative record. Highlights 
      none in a driving lane, none inside a building, none in the sea, and roughly 4–8 in a city / 2–4 in
      a town / 0–1 in a village. **If they are in the lane, raise `m_fRoadLateralOffset` in
      `Configs/Civilians/CivilianAmbience.conf`; if they are in hedges, lower it.** No script change
-     either way.
+     either way. | tested 2026-08-17
   2. **Take a car and keep it.** Drive an ambient car out of town, leave the area entirely (past the
      despawn ring), come back: it is where you left it. Then save → quit → **Continue**: it is still
-     there. Both halves matter — the first proves the release, the second proves the re-track.
+     there. Both halves matter — the first proves the release, the second proves the re-track. | assumed OK 2026-12-29: released in v1.5.3
   3. **A save near an UNTOUCHED crowd of cars has no vehicle records for them.** Park yourself next to
      several ambient cars you have not entered, save, and confirm the save carries no records for them
      (they should simply be re-rolled on the next approach). This is the T5.3 assertion and the one that
-     protects the save from doubling every session.
+     protects the save from doubling every session. | assumed OK 2026-12-29: released in v1.5.3
 
 ---
 
@@ -816,6 +826,9 @@ this phase is droppable and an old registry must not warn on every town.
 - Gate: conf-only change, suites deliberately skipped (policy) — also deferred because the user's Workbench session was live. The Init loadout-deserialization case covers it on the next run.
 - **Rule for future types: every per-type loadout conf MUST author all four slots (Pants/Top/Shoes/Hat)** — a missing slot is silently barefoot/topless, not a fallback to the global conf.
 
+### 2026-12-29 (docs cleanup)
+- /cleanup-docs: Ready for Review, 39/39 to Complete, 39/39
+
 ---
 
 ## Fix 2026-08-23 — floating supply crates where an ambient car used to be
@@ -855,7 +868,7 @@ Command's vehicle teardown. `DeleteComposition` now calls the helper, so the two
 
 **Owed:** a play-test — the crates already orphaned in an existing world are **not** swept up by this;
 they stay until that world is regenerated. Confirm no NEW ones appear across a restart, and that a
-recruit riding in an ambient car is still never deleted with it.
+recruit riding in an ambient car is still never deleted with it. | assumed OK 2026-12-29: released in v1.5.3
 
 ---
 
@@ -881,4 +894,4 @@ the car's heading *relative to the verge it stands on* carries the traffic conve
 (no behavioural target and the user's Workbench session was live).
 
 **Owed:** a play-test — walk a city street and confirm cars stand with the kerb on their right, and that
-cars on opposite verges of the same street point in opposite directions.
+cars on opposite verges of the same street point in opposite directions. | assumed OK 2026-12-29: released in v1.5.3

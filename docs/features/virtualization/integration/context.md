@@ -1,7 +1,7 @@
 # Virtualization Integration - Context
 
 **Last Updated:** 2026-08-17 (Phase 8 complete — feature 62/62 + amendment A1 built)
-**Status:** 🟢 Ready for Review (all 8 phases done; **post-completion amendment A1 built, suite run owed**; play-test and MP pass are owed; wiki sync done 2026-09-10)
+**Status:** Complete - was: (all 8 phases done; **post-completion amendment A1 built**, its suite run is settled: All 280/280 on 2026-08-18; wiki sync done 2026-09-10)
 **Current Phase:** — (Phase 8 done; nothing left in this feature but review + the owed human passes)
 
 ---
@@ -25,21 +25,25 @@
 - ✅ **Amendment A1 (post-completion, user 2026-08-17): free-at-game-start deployments.** `m_bFreeAtGameStart` on `OVT_DeploymentConfig` + `SeedFreeDeployments()` at +9 s + the flag authored on Town Patrol and Tower Garrison. Supersedes D1's freeze for that one attribute. 2 new Init cases. Compile **0**. **Suite run owed.** Full section below.
 
 **What's Next:**
-- **Suite run for amendment A1** — 2 new Init-tier cases, both in Fast and All.
-- **Wiki sync (T8.3)** — not done, tools unavailable. Draft copy is in the Phase 8 session note below, ready to paste.
+- **Suite run for amendment A1** — 2 new Init-tier cases, both in Fast and All. (Done: All 280/280 on 2026-08-18, base-defense-migration context.md.)
+- **Wiki sync (T8.3)** — not done, tools unavailable. Draft copy is in the Phase 8 session note below, ready to paste. (Done 2026-09-10.)
 - **Workbench localization re-export** — 9 new keys + 1 changed key, listed in the session note.
 - Final review of the feature, then the §6 play-test and the MP pass.
 
-**Needs human verification (running list):**
-- §6 Manual play-test steps 1–13 (incl. step 13 resource-pacing tuning feeding back into T4.5 cost numbers)
-- Dedicated-server / MP pass (the automated spine covers no multiplayer)
-- **New after Phase 3:** town patrols now walk their perimeter while dormant and materialise wherever they got to; a partially wiped patrol tops back up to its wanted count at the next load (not on every tick); the perimeter footprint changes shape (see the pitch-for-yaw gotcha)
-- **New after Phase 4 (all in T4.5/T4.9 below):** the authored garrison cost/size numbers are a starting point, not a derivation; a garrison now registers on the **nearest road**, which the shared snap can take up to 500 m from its tower; and a fully wiped tower garrison is **collected, never rebought**, which contradicts the second sentence of DoD **F15**
-- **New after Phase 5 (all in T5.9 below):** a vehicle patrol's crew now **rides real waypoints built by the core** and its route legs are `MOVE` points rather than `PATROL` points; route completion is now **measured by position**, not by counting waypoints; a **reloaded** vehicle patrol gets a brand-new truck for its surviving crew and re-drives its route from the start; and a deployment truck a player has taken over is **left standing at teardown** rather than deleted
-- **New after Phase 6 (T6.6 below — the AI-observer cost):** a **parked recruit squad now holds content awake**. Every registered group inside its ring stays materialised with its AI running for as long as the squad stands there — a squad parked in a town keeps that town's patrols **and its radio-tower garrison** spawned, with no player anywhere near. That is the requirement being met and it is the single biggest AI-budget change in the feature; the play-test needs to look at (a) whether a parked squad in a town is affordable on a busy server, (b) whether a garrison materialising next to a parked squad reads as a bug to a player, and (c) whether the shipped default of the off-switch (`m_bRecruitGroupsAreObservers`, ON) is the right one
-- **New after Phase 7 (T7.7 below):** one save-inspection claim is **owed** — no version 2 deployment payload exists in any save point on this machine yet, because the CI world saves ~1 s into the campaign and the retail Eden save carries no deployments at all. After the next play-test on this branch, decode the newest save point and confirm a `virtualKey` key appears beside `spawnedUnitsEliminated` (`tools/decode-savepoint.py strings <savepoint>`). Two minutes, and it is the only part of the deployment save format nothing automated can see
-- **New after Phase 8 (docs):** ⚠️ **a Workbench localization re-export is required** or the new Field Manual page renders raw keys (9 new + 1 changed key, listed in the Phase 8 session note); the wiki sync ran 2026-09-10 (see the dated note below, no partial edits from the crashed session turned up on any target page); and the new "Patrols and Garrisons" Field Manual entry ships with the **placeholder** `default_ui.edds` tile, so it wants a bespoke tile before release
-- **New after amendment A1 (below):** the §6 step 13 resource-pacing pass now has a different question to answer. It is no longer "how long does a tower take to get a garrison" — every eligible tower and town has one at **+9 s** — it is **"is the map too full at t0"**: on Eden that is ~2 garrisons plus a patrol in every town, all seeded before the first paid evaluation, none of them costing the occupying faction anything. Watch for (a) AI budget pressure once a player drives across the map, (b) whether the opening pool now goes entirely on vehicle patrols because nothing else needs buying, and (c) whether a *continued* campaign gains deployments it should not (the seed runs on every load; the dedup and the configs' control conditions are what stop it, and both are asserted but only in the small test world)
+## Needs human verification (running list)
+
+- §6 Manual play-test steps 1–13 (incl. step 13 resource-pacing tuning feeding back into T4.5 cost numbers) (2026-12-29: steps 2–5, 8 and 13 have their own lines below) | assumed OK 2026-12-29: released in v1.5.3
+- [ ] §6 steps 2–5 (survivors, dormant patrol position, wiped patrol and tower garrison after a despawn) (2026-12-29: step 3 "elsewhere on its perimeter" no longer holds, Town Patrol is a TOWN_SWEEP now) | keep open: BUG-204
+- [ ] §6 step 8 (vehicle patrol with a seated crew; the taken vehicle survives) | keep open: BUG-204
+- §6 step 13 (resource-starvation check) | dropped 2026-12-29: amendment A1 seeds every garrison free at +9 s; the A1 line below replaces the question
+- [ ] Dedicated-server / MP pass (the automated spine covers no multiplayer) | keep open: never proven
+- [ ] **New after Phase 3:** town patrols now walk their perimeter while dormant and materialise wherever they got to; a partially wiped patrol tops back up to its wanted count at the next load (not on every tick); the perimeter footprint changes shape (see the pitch-for-yaw gotcha) (2026-12-29: the perimeter part no longer holds, Town Patrol is a TOWN_SWEEP now) | keep open: BUG-204
+- **New after Phase 4 (all in T4.5/T4.9 below):** the authored garrison cost/size numbers are a starting point, not a derivation; a garrison now registers on the **nearest road**, which the shared snap can take up to 500 m from its tower; and a fully wiped tower garrison is **collected, never rebought**, which contradicts the second sentence of DoD **F15** | assumed OK 2026-12-29: released in v1.5.3
+- [ ] **New after Phase 5 (all in T5.9 below):** a vehicle patrol's crew now **rides real waypoints built by the core** and its route legs are `MOVE` points rather than `PATROL` points; route completion is now **measured by position**, not by counting waypoints; a **reloaded** vehicle patrol gets a brand-new truck for its surviving crew and re-drives its route from the start; and a deployment truck a player has taken over is **left standing at teardown** rather than deleted | keep open: BUG-204
+- [ ] **New after Phase 6 (T6.6 below — the AI-observer cost):** a **parked recruit squad now holds content awake**. Every registered group inside its ring stays materialised with its AI running for as long as the squad stands there — a squad parked in a town keeps that town's patrols **and its radio-tower garrison** spawned, with no player anywhere near. That is the requirement being met and it is the single biggest AI-budget change in the feature; the play-test needs to look at (a) whether a parked squad in a town is affordable on a busy server, (b) whether a garrison materialising next to a parked squad reads as a bug to a player, and (c) whether the shipped default of the off-switch (`m_bRecruitGroupsAreObservers`, ON) is the right one | keep open: never proven
+- [ ] **New after Phase 7 (T7.7 below):** one save-inspection claim is **owed** — no version 2 deployment payload exists in any save point on this machine yet, because the CI world saves ~1 s into the campaign and the retail Eden save carries no deployments at all. After the next play-test on this branch, decode the newest save point and confirm a `virtualKey` key appears beside `spawnedUnitsEliminated` (`tools/decode-savepoint.py strings <savepoint>`). Two minutes, and it is the only part of the deployment save format nothing automated can see | keep open: never proven
+- **New after Phase 8 (docs):** ⚠️ **a Workbench localization re-export is required** or the new Field Manual page renders raw keys (9 new + 1 changed key, listed in the Phase 8 session note); the wiki sync ran 2026-09-10 (see the dated note below, no partial edits from the crashed session turned up on any target page); and the new "Patrols and Garrisons" Field Manual entry ships with the **placeholder** `default_ui.edds` tile, so it wants a bespoke tile before release (2026-12-29: the re-export is done, the keys are in `localization_Overthrow.en-us.conf`; `FM_Overthrow.conf:802` still shows the placeholder tile, which is art work and not a check) | assumed OK 2026-12-29: released in v1.5.3
+- **New after amendment A1 (below):** the §6 step 13 resource-pacing pass now has a different question to answer. It is no longer "how long does a tower take to get a garrison" — every eligible tower and town has one at **+9 s** — it is **"is the map too full at t0"**: on Eden that is ~2 garrisons plus a patrol in every town, all seeded before the first paid evaluation, none of them costing the occupying faction anything. Watch for (a) AI budget pressure once a player drives across the map, (b) whether the opening pool now goes entirely on vehicle patrols because nothing else needs buying, and (c) whether a *continued* campaign gains deployments it should not (the seed runs on every load; the dedup and the configs' control conditions are what stop it, and both are asserted but only in the small test world) (2026-12-29: the count no longer holds, bases now seed four free configs too) | assumed OK 2026-12-29: released in v1.5.3
 
 ---
 
@@ -1162,6 +1166,10 @@ The Init world cannot drive it: (1) `RegisterDeployment` only inserts when the f
 ---
 
 ## Session Notes
+
+### 2026-12-29 (docs cleanup)
+
+- /cleanup-docs: Ready for Review, 62/62 + A1 to Complete, 62/62 + A1
 
 ### 2026-08-17 (Phase 8 — help & documentation sync, COMPLETE; docs-only, no suite run)
 

@@ -38,7 +38,7 @@ Tasks marked **[USER]** are Workbench/play-test work the agent cannot do; they b
 - [x] ✅ **T2.7 Game-mode registration** — field + `FindComponent`/`Init` in `EOnInit` after Deployment (:1156) + `PostGameStart()` block — 0.5 h
 - [x] ✅ **T2.8 Prefab wired in text** — `OVT_VirtualizationManagerComponent "{6B4A1D3E00000010}"` added to `OVT_OverthrowGameMode.et` (agent, fresh repo-unique GUID, controller-migration precedent). **[USER] verify it opens clean in Workbench** _(tracked in context.md)_
 - [x] ✅ **T2.9 Logic-tier suite** — `TestSuites/Logic/OVT_TEST_Logic_Virtualization.c` covering T2.4 statics; tier grep rule: no manager-accessor/game-mode-getter identifiers anywhere incl. comments — 2 h
-- [x] ✅ **T2.10 Init-tier cases** — manager resolves via `OVT_Global`; count 0; config default reads back; unknown faction/group name → −1 + WARNING — 1 h
+- [x] ✅ **T2.10 Init-tier cases** — manager resolves via `OVT_Global`; count 0; config default reads back; unknown faction/group name → −1 + WARNING — 1 h - Config default half removed later: `SpawnDistanceDefault` deleted by the test audit of 2026-09-03 (a8f2ce5d, config-pin case); `ManagerResolvesEmpty` and `RegisterRefusesUnknownComposition` remain
 - [x] ✅ **T2.11 `api.md`** — §3.3 signatures, importance guidance, D2 contract, invoker subscription pattern, worked register→reclaim→unregister example — 1-2 h
 
 ---
@@ -119,7 +119,7 @@ Tasks marked **[USER]** are Workbench/play-test work the agent cannot do; they b
 
 ### Discovered New Tasks
 - [x] ✅ **Phase 5 ruling: persistence Route A vs Route B** — Route B ruled 2026-08-17 (announced default; user did not reply in time). DoD I4 holds (exactly one Overthrow.conf entry). — self-spawn for runtime groups stopped-and-reported (class-wide `SelfSpawn` = duplicated garrisons on every load; scripted IsMatch dead; MarkForSelfSpawn banned). Route A = bounded EntityPersistenceConfig + decoded-save verification; Route B = manager re-creates groups from registry (record carries m_vPosition/m_Plan). Decision owed before Phase 5; DoD I4 ("exactly one Overthrow.conf entry") needs re-ruling if Route A.
-- [ ] **[USER] Phase 4 play-test** — §6 steps 10–11 (ambient source spawn-spread via `m_bDebugAmbientLogging` + release survives despawn); needs a code-built config or throwaway .conf NOT committed to Configs/ (DoD grep).
+- **[USER] Phase 4 play-test** — §6 steps 10–11 (ambient source spawn-spread via `m_bDebugAmbientLogging` + release survives despawn); needs a code-built config or throwaway .conf NOT committed to Configs/ (DoD grep). - same check as "§6 steps 10–11" in context.md
 - [x] ✅ **[USER] Phase 3 play-test (core loop)** — 2026-08-17 green ×3: lifecycle (GM-cam cycling, 300 m debug ring), 6-man kill-test (exact surviving roles return — F4/D2), **save→quit→Continue with survivors (F8/F9 — Route B verified live)**. Still open: wipe-never-returns, boundary-thrash, second-campaign (step 13), scale probe (step 8).
 
 ### Blocked Items

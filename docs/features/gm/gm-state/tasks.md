@@ -88,7 +88,7 @@
   - Description: `OVT_EGroupOrigin` enum, `OVT_GMGroupOrigin` Managed record, static `Tag()` (no-op unless `Replication.IsServer()`, no-op on null), `Sweep()` (entity-resolution ONLY — never agent-count), `Find`/`Count`/`GetAll`. Never persisted, never RplProp, NO untag sites
   - File(s): `Scripts/Game/GameMode/GM/OVT_GMGroupRegistry.c` (new)
   - Estimate: 🟡 Medium
-- [x] ✅ **Insert ~13 one-line `Tag()` calls at spawn sites (§4 Phase 3 table)**
+- [x] ✅ **Insert ~13 one-line `Tag()` calls at spawn sites (§4 Phase 3 table)** - Replaced and removed: three `Tag()` sites remain. The deployment and radio-tower tags went into the shared deployment tag (cea1a656), the base-upgrade tags went with the base upgrades (a62d7b6f), and the resistance-garrison tags went with the garrisons (cb6c9945)
   - Description: Base upgrades (5 classes via `BuyPatrol` + DefensePosition/Sniper/TowerGuard/TownPatrol), QRF `SpawnFromQueue`, radio-tower garrison, resistance garrisons (base/camp/FOB + boot-restore ×2 + saved base garrison), deployment modules (infantry initial/reinforce, vehicle crew), job stage. Pure insertions beside existing tracking calls — nothing deleted/reordered/conditioned. Re-confirm every cited line first (tree moves)
   - File(s): 10 files across `Controllers/OccupyingFaction/`, `GameMode/Managers/Factions/`, `GameMode/Deployments/Modules/`, `GameMode/Systems/Jobs/Stages/`
   - Estimate: 🔴 Large
@@ -100,7 +100,7 @@
   - Description: STOP CONDITION if not — position-based fallback would change the epic's join-key contract; report, don't improvise
   - File(s): (verification; `Prefabs/` group prefabs)
   - Estimate: 🟢 Small
-- [x] ✅ **Campaign-tier registry test, proven able to fail**
+- [x] ✅ **Campaign-tier registry test, proven able to fail** - Replaced (the per-base upgrade group counts in the failure message only): it now prints a deployment ledger (virtualization/base-defense-migration T7.9)
   - Description: Count ≥1 in started campaign, no UNKNOWN origins, `Sweep()` idempotent; failure message prints per-base upgrade group counts (anti-vacuity); prove by removing one `Tag()` call, record which
   - File(s): `Scripts/Game/Tests/TestSuites/Campaign/OVT_TEST_Campaign_GMGroupRegistry.c` (new), Campaign suite registration
   - Estimate: 🟡 Medium
@@ -113,7 +113,7 @@
   - Description: `OVT_GMBaseRecord`, `OVT_GMBaseUpgradeRecord`, `OVT_GMDeploymentRecord`, `OVT_GMGroupRecord` — one set of classes used on both sides
   - File(s): `Scripts/Game/GameMode/GM/OVT_GMRecords.c` (new)
   - Estimate: 🟢 Small
-- [x] ✅ **Create `OVT_GMSnapshotBuilder` (server-side, read-only)**
+- [x] ✅ **Create `OVT_GMSnapshotBuilder` (server-side, read-only)** - Replaced (the sum of the upgrade resources and groups only): base upgrades were retired, so `BuildBases()` now sums the deployments in the radius of a base
   - Description: Bases by index (sum upgrade resources/groups), non-empty upgrades only, deployments from `m_aActiveDeployments` (verify threat-level field exists before sending one), groups after `registry.Sweep()` with resolvable RplComponent
   - File(s): `Scripts/Game/GameMode/GM/OVT_GMSnapshotBuilder.c` (new)
   - Estimate: 🔴 Large

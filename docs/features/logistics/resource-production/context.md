@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-22
 **Current Phase:** ✅ All 8 phases + the cross-phase review complete
-**Status:** ✅ Ready for Review — 🔴 **no test has been run** (see Blockers)
+**Status:** Complete
 
 ---
 
@@ -32,7 +32,7 @@ unchanged**, no RPC added, `array<…>` on none. Two files touched; every walled
   GUIDs `6A8E2F0000000024`/`…0025` reserved for it)
 
 **Blockers:**
-- 🔴 **The five-suite sweep has never run.** `tools/run-tests.sh` was refused by Claude Code's auto-mode permission classifier. Every phase gated on `compile-check.sh` exit 0 (final: **6325 files**) only, so **32 new test cases are unproven at runtime**. The user must run it, or add a Bash permission rule for `tools/run-tests.sh`.
+- ✅ Resolved: the sweep ran on 2026-09-01 (task R.2). Was: 🔴 **The five-suite sweep has never run.** `tools/run-tests.sh` was refused by Claude Code's auto-mode permission classifier. Every phase gated on `compile-check.sh` exit 0 (final: **6325 files**) only, so **32 new test cases are unproven at runtime**. The user must run it, or add a Bash permission rule for `tools/run-tests.sh`.
   Baselines: Logic **247** · Init **174/175** (1 pre-existing red, `CompositionSlotGate_AcceptedTypesMatchTheCompositions`) · PersistenceRoundTrip **40** · Campaign **18** · Persistence **13**. This feature adds **20 Logic, 9 Init, 2 PersistenceRoundTrip, 1 Campaign**.
 
 **Test-gate policy for this run:** the user decided on 2026-08-22 to **hold every `run-tests.sh` run until the end of the autorun** — a Workbench process (PID 65408) is open and concurrent Workbench has produced false exit-2 INDETERMINATE runs on this tree. Per-phase gate is `compile-check.sh` exit 0 only; the five suites run once, by class name, in the cross-phase review.
@@ -564,7 +564,27 @@ which is the only mechanical guard there is against BUG-090. Neither half may be
 
 ---
 
+## Needs Human Verification
+
+1. 🔴 **The five-suite sweep has never run** (R.2 above). Every phase gated on `compile-check.sh` exit 0 only. **No test in this feature has been executed even once** — 32 new cases are unproven at runtime. | dropped 2026-12-29: the sweep ran on 2026-09-01
+2. **Workbench prefab pass** — open `OVT_ProductionSite_Base.et` + the three variants without dropped-attribute warnings; confirm one `ActionsManagerComponent` with five actions; open `OVT_OverthrowGameMode.et`, `OVT_OverthrowController.et` and `Character_Player.et`. | assumed OK 2026-12-29: released in v1.5.3
+3. **The sign prefab** — `Prefabs/Structures/Signs/Large/SignLarge_01_base.et`'s `.meta` GUID (`…305`) differs from the vanilla path GUID (`…304`) it shadows, and its header inherits its own path. User-owned; user is verifying in Workbench. | dropped 2026-12-29: no SignLarge file is in the repo or in its git history, and OVT_ProductionSite_Base.et:1 inherits the vanilla path GUID
+4. **One more `.st` re-export** — the 22:22 export predates the 10 Field Manual keys added at 22:29, so the Production Sites page renders raw keys until then. | dropped 2026-12-29: done, the keys are in localization_Overthrow.en-us.conf:227
+5. **`hardware` still has no map quad** (`timber`, `cement`, `steel` now do) — it falls back to `crate`, which is correct but not final art.
+6. **Play-test A (single-player, mouse)** — §6 steps 15–25. (2026-12-29: step 15 wants a black icon, but unowned icons are white since 2026-08-22) | assumed OK 2026-12-29: released in v1.5.3
+7. **Play-test B (gamepad only)** — §6 steps 26–30. The buy screen is `ui`'s second consumer and re-exercises the picker's d-pad trap. (2026-12-29: step 27 wants `x` to add to the cart, but Qty1Button now binds MenuSelect) | assumed OK 2026-12-29: released in v1.5.3
+
+- [ ] **Play-test C (dedicated + JIP)** — §6 steps 31–35, including the two concurrent-buy races. **All MP behaviour is unproven**; the suites run one machine. | keep open: never proven
+- [ ] **A real quit → Continue** — the round-trip suite re-applies in-session; a cold load with the world still being built (R4) has never been exercised. | keep open: never proven
+- [ ] Dedicated-server re-test from a cold client: the map panel shows the stock of a site that the client has never approached (the 2026-08-26 replication streaming fix) | keep open: never proven
+
+---
+
 ## Session Notes
+
+### 2026-12-29 - Docs cleanup
+
+- /cleanup-docs: Ready for Review, 60/62 to Complete, 62/62
 
 ### 2026-09-10 - Wiki pass (task 8.6, the wiki half)
 

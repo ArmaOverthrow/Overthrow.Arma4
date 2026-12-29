@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-02 04:45
 **Current Phase:** Complete (all 7 phases + cross-phase review + fixes)
-**Status:** ✅ Ready for Review
+**Status:** Complete
 **Epic:** dev-ops (feature #3 of 5 — depends on #2 autotest-foundation ✅; runs ∥ #4 ci-pipeline; gates `core/persistence`)
 
 ---
@@ -30,7 +30,7 @@
 **What's Next:**
 - **DONE — cross-phase review passed (2026-08-02).** Fresh-eyes reviewer verified every DoD criterion independently (F/Q/I/D all green). One MAJOR found and FIXED before commit: the gate's stability case wrote `town.stability` directly, which a correctly-migrated persistence layer (recomputing from modifiers) would never restore — the gate could never have flipped green. Reworked onto the `TryAddStabilityModifier`/`RemoveStabilityModifier` seam, verified: Persistence 0/0, RoundTrip 1 with the standard diagnostic ×9, DoD greps clean. Three minors also fixed (null guards, cross-accessor comment downgraded, closure-5 ordering dependency stated honestly).
 - **User:** review the working tree and commit (nothing is committed; the `core` epic move is staged separately by you). The 11 bugs found are filed as BUG-001…BUG-011 in beast-mode.
-- Task **4.10 remains the single unstarted task** (61/62) — OPTIONAL, needs explicit user approval, off the critical path. Everything it would validate is already covered by the quarantined gate. Closing the feature without it is the documented, acceptable outcome.
+- Task **4.10 remains the single unstarted task** (61/62) — OPTIONAL, needs explicit user approval, off the critical path. Everything it would validate is already covered by the quarantined gate. Closing the feature without it is the documented, acceptable outcome. (2026-12-29: dropped, EPF is removed, so the feature is Complete at 62/62.)
 - The honest coverage position, now written everywhere: **30 automated assertions across four tiers** (Logic 14 world-free, Init 4, Campaign 4, Persistence 8 same-session) in one command; **JIP, multiplayer, UI, performance and the save/reload round-trip remain manual or gated**. Do not let a later doc round it up.
 - The two group GUIDs are the stable public contract for feature #4 — quote them, never read the `.conf`.
 - `/update-master` will want `docs/overview.md`: its v1.1 changelog entry was deliberately left as dated history, so the epic row and a v1.2 entry are still owed.
@@ -211,6 +211,9 @@ The tests ARE the deliverable — validation is V1-V5 (per case: can-fail, ran, 
 - Three minor fixes: null guards with named diagnostics at five unchecked manager-accessor dereferences; the "cross-accessor" stability comment downgraded to what it actually proves (both accessors resolve the same live record — the assertion itself is unchanged, and no independent accessor exists to strengthen it with); anti-vacuous closure 5 corrected to name the one real order dependency (the capability case's fresh-session check) and the condition that would break it.
 - Verification on the fixed tree: `compile-check` **0**; `OVT_TEST_PersistenceSuite` **0, 0** (two consecutive, 8 cases); `OVT_TEST_PersistenceRoundTripSuite` **1** with all nine cases still carrying the identical "Persistence capability absent" sentence — the red is unchanged in shape, which was the point. DoD greps still clean (persistence tokens 0, `maxAttempts` 0, no ternaries).
 - Scope: the two persistence suite files plus these docs. No gameplay code, no `tools/`, no `Configs/`, no other suite. Full record in findings.md → "Cross-phase review fixes — persistence suites".
+
+### 2026-12-29
+- /cleanup-docs: Ready for Review 61/62 to Complete 62/62 (61 done, 1 dropped: task 4.10)
 
 ---
 

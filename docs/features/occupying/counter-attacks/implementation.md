@@ -1,6 +1,6 @@
 # Counter Attacks — Implementation Plan
 
-**Status:** Ready for Review
+**Status:** Complete
 **Started:** 2026-08-19 (build started; plan authored 2026-08-18)
 **Target Completion:** TBD
 **Last Updated:** 2026-08-19 — **counter-attack QRF mode addendum** (user-specified, this date): the counter-QRF is now a *silent siege* with its own mode on the QRF controller, and it only starts in daylight. New [§3.9](#39-the-counter-attack-qrf-mode--the-silent-siege), new [Phase 9](#phase-9--the-counter-attack-qrf-mode-the-silent-siege), new [D14](#d14--the-siege-is-a-mode-on-the-existing-controller-not-a-second-controller)–[D17](#d17--the-counter-attack-window-is-a-pure-hour-predicate-on-the-phase-3-gate); [G8](#2-goals) and [D9](#d9--the-qrf-changes-are-exactly-two-and-need-no-prerequisite-repair) amended, the docs phase renumbered 9 → 10. Original plan written 2026-08-18 by `solution-architect`; every `file:line` verified against the working tree on that date, and every `file:line` in the addendum verified on 2026-08-19.

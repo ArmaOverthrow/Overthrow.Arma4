@@ -1,7 +1,7 @@
 # Field Repair — Implementation Plan
 
 **Epic:** resistance
-**Status:** Ready for Review
+**Status:** Complete
 **Started:** 2026-08-29
 **Target Completion:** TBD
 **Last Updated:** 2026-08-29 (built — see tasks.md and context.md for where the plan was overturned)

@@ -95,7 +95,7 @@
 
 ## Phase 4: Documentation — Definition of Done (4/4 complete) ✅ — STANDARD (high)
 
-- [x] ✅ **4.1-4.2 `CLAUDE.md` + technical-design §2**
+- [x] ✅ **4.1-4.2 `CLAUDE.md` + technical-design §2** - Replaced (the `CLAUDE.md` half only): `CLAUDE.md` is now one line, `@AGENTS.md`; the test capability is stated in `.claude/skills/workbench-workflow/SKILL.md:51-57`
   - Description: replace "No unit tests" constraint with real capability (state single-smoke-test reality; keep "No debugger"); strike through §2's "No unit or integration tests" per section convention
   - File(s): `CLAUDE.md`, `docs/technical-design.md`
   - Estimate: 🟢 Small

@@ -44,9 +44,9 @@
 
 ## Phase 5 — Warehouse consumer + deletions + Init case (`ui-developer`, ~3-4 h)
 
-- [x] 5.1 Rewrite `OVT_WarehouseContext` as subclass — QUANTITY column, stock=max, `SetWarehouse()` signature kept, one mode, `IsAddAllAllowed`=true
-- [x] 5.2 Invoker path: `m_OnWarehouseInventoryChanged` subscribe/unsubscribe (cached manager), 50 ms coalesce, `Reconcile` + redraw; no optimistic refresh; `OnAccept` loops `TakeFromWarehouseToVehicle`
-- [x] 5.3 Retarget prefab block; delete `WarehouseMenu.layout`(+meta), row layout(+meta), `OVT_WarehouseInventoryItemComponent.c`, 4 `OverthrowWarehouseTake*` actions, `ActionContext OverthrowWarehouseContext`
+- [x] 5.1 Rewrite `OVT_WarehouseContext` as subclass — QUANTITY column, stock=max, `SetWarehouse()` signature kept, one mode, `IsAddAllAllowed`=true - Replaced: logistics/storage deleted OVT_WarehouseContext.c and its prefab block (storage task 7.9); OVT_StorageContext took over
+- [x] 5.2 Invoker path: `m_OnWarehouseInventoryChanged` subscribe/unsubscribe (cached manager), 50 ms coalesce, `Reconcile` + redraw; no optimistic refresh; `OnAccept` loops `TakeFromWarehouseToVehicle` - Replaced: the warehouse screen and its invoker are gone (storage task 7.9); OVT_StorageContext took over
+- [x] 5.3 Retarget prefab block; delete `WarehouseMenu.layout`(+meta), row layout(+meta), `OVT_WarehouseInventoryItemComponent.c`, 4 `OverthrowWarehouseTake*` actions, `ActionContext OverthrowWarehouseContext` - Replaced in part: the retargeted prefab block (deleted by storage task 7.9; OVT_StorageContext took over). The deletions hold
 - [x] 5.4 `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_Init_TransferContexts.c` — both contexts resolve, same `m_Layout` + `m_sContextName`, ActivateContext claim verified-or-dropped
 - [x] 5.5 Gates: repo grep for old warehouse symbols = 0 hits; compile-check + conflict checker exit 0
 

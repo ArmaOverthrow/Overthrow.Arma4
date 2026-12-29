@@ -102,7 +102,7 @@
 
 ## Phase 3: Town Patrol migration + proximity-toggle retirement (10/10 complete) — ADVANCED ✅ (All 245 green 2026-08-17)
 
-- [x] **T3.1 `OVT_PatrolBehaviorDeploymentModule.BuildVirtualPlan` + delete waypoint authoring**
+- [x] **T3.1 `OVT_PatrolBehaviorDeploymentModule.BuildVirtualPlan` + delete waypoint authoring** - Town Patrol part replaced later: it uses TOWN_SWEEP now (`Deployment_TownPatrol.conf:15`, 6496de58, occupying/objectives); the PERIMETER branch remains
   - Description: DEFEND → `BuildDefendPlan(GetPatrolCenter())`; PERIMETER → roll 4 waits `RandFloatXY(45,75)`, `BuildPerimeterPlan`, road-snap patrol points (`OVT_WorldUtils.FindNearestRoad`; WAIT copies snapped position). Delete `ApplyPatrolBehaviorToGroup`, `ApplyPatrolBehaviorToExistingGroups`, `CheckForNewGroups`, `IsGroupProcessed`, `m_aProcessedGroups`, `ForceReapplyPatrolBehavior`, OnUpdate polling. Keep `GetPatrolCenter()`.
   - File(s): `Scripts/Game/GameMode/Deployments/Modules/OVT_PatrolBehaviorDeploymentModule.c`
   - Estimate: 2 h
@@ -142,7 +142,7 @@
   - File(s): `Scripts/Game/GameMode/Deployments/OVT_DeploymentManager.c`
   - Estimate: 0.25 h
 
-- [x] **T3.9 Init-tier coverage**
+- [x] **T3.9 Init-tier coverage** - Town Patrol half removed later: `TownPatrolPlanCycles` deleted by the test audit of 2026-09-03 (a8f2ce5d, config-pin case); `EnsureGroupsIsIdempotent` remains
   - Description: Registry resolves `"Town Patrol"` + patrol module builds non-empty **cycling** plan; simulated `EnsureGroups` cycle registers/reclaims idempotently/unregisters with `spawnDistanceOverride = 0` (Manual policy — autotest camera must not materialise anything).
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`
   - Estimate: 1.5 h
@@ -191,7 +191,7 @@
   - File(s): `Scripts/Game/GameMode/Managers/Factions/OVT_OccupyingFactionManager.c`
   - Estimate: 1.5 h
 
-- [x] **T4.8 Coverage: config validity, DEFEND plan, classification, capture-only-on-real-wipe**
+- [x] **T4.8 Coverage: config validity, DEFEND plan, classification, capture-only-on-real-wipe** - Config and DEFEND half removed later: `TowerGarrisonHoldsItsPost` deleted by the test audit of 2026-09-03 (a8f2ce5d, config-pin case); `RadioTowerLocationTypeIsOredIn` and `TowerCaptureOnlyOnRealWipe` remain
   - Description: Init tier — `"Tower Garrison"` resolves + `IsValidConfig`; one-point DEFEND non-cycling plan; tower position includes `RADIO_TOWER` bit AND previous value; capture module does NOT fire on registered-not-wiped; fires **exactly once** after `ReportMemberKilled` wipes the last group.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`
   - Estimate: 2 h
@@ -367,7 +367,7 @@
 > phase count stays 62/62 so the build record is not retroactively rewritten, and an amendment is
 > visibly a different kind of thing from a planned task.
 
-- [x] **A1 Free-at-game-start deployments** — 2026-08-17 — ADVANCED (`component-developer-advanced`)
+- [x] **A1 Free-at-game-start deployments** — 2026-08-17 — ADVANCED (`component-developer-advanced`) - One of its two tests removed later: `FreeAtGameStartIsAuthored` deleted by the test audit of 2026-09-03 (a8f2ce5d, config-pin case); `FreeSeedingIsFreeAndIdempotent` remains
   - Trigger: user play-test on **Easy** found many radio towers ungarrisoned. Cause chain: garrisons are deployments bought from the faction pool ([D17](implementation.md#d17--tower-garrisons-cost-resources-like-any-other-deployment)), Easy allocates **150/tick** (`Configs/Difficulty/Difficulty_Easy.conf`), a Tower Garrison costs **50** (`Deployment_TowerGarrison.conf`), and `MAX_DEPLOYMENTS_PER_EVALUATION` (10) paces each pass. User decision: some configs are marked **free at game start**, and for now that set is **Town Patrol + Tower Garrison**.
   - Description: new `OVT_DeploymentConfig.m_bFreeAtGameStart` (bool, defvalue `"0"`); new `OVT_DeploymentManagerComponent.SeedFreeDeployments()` scheduled once from `PostGameStart()` at **+9 s** (before the existing one-shot evaluation at +10 s); the flag authored on the two shipped configs. Seeding bypasses the resource pool, the player-count guard and the QRF guard; it honours the same-name 250 m dedup, `m_iMaxInstances`, `m_iMaxDeploymentsPerFaction` and the configs' own condition modules, and ignores `m_fChance`, `m_iMinimumThreatLevel` and `MAX_DEPLOYMENTS_PER_EVALUATION`.
   - File(s): `Scripts/Game/GameMode/Deployments/OVT_DeploymentConfig.c`, `Scripts/Game/GameMode/Deployments/OVT_DeploymentManager.c`, `Configs/Deployment/Deployment_TownPatrol.conf`, `Configs/Deployment/Deployment_TowerGarrison.conf`, `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`

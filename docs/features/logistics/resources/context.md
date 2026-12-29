@@ -1,8 +1,8 @@
 # Resources (logistics/resources) - Context & Decisions
 
 **Last Updated:** 2026-08-21
-**Current Phase:** ✅ All 11 phases + cross-phase review complete — Ready for Review
-**Status:** ✅ Ready for Review (built 2026-08-21; play-test + `.st` re-export + `.edds` re-import owed)
+**Current Phase:** ✅ All 11 phases + cross-phase review complete
+**Status:** Complete
 
 ---
 
@@ -245,6 +245,10 @@ Recorded per phase as they are hit. Project-wide traps already known and relevan
 
 ## Session Notes
 
+### 2026-12-29 — Docs cleanup
+
+- /cleanup-docs: Ready for Review, 95/98 to Complete, 95/95
+
 ### 2026-08-21 — Phase 4 complete
 
 2 new serializers (142 + 138 lines), 1 new manager method (`ApplyPersistedPrices`), 5 `Overthrow.conf`
@@ -413,24 +417,27 @@ Every mutation was applied to the source, compiled (`compile-check.sh` exit 0 in
 The suites cover no UI, no layout, no `.et` and no `.conf`, and no MP path is reachable single-machine. Everything below is owed to a Workbench session or a play-test.
 
 **Workbench (prefab integrity):**
-- Open `M923A1_transport.et` (a child of the new same-GUID truck delta) — exactly **one** `OVT_ResourceStoreComponent` at 20 m³, and the vanilla truck's own components (`SCR_WheeledDamageManagerComponent`, `VehicleWheeledSimulation`, `m_eVehicleType TRUCK`) still resolved.
-- Open `resources.conf` and save without changing anything — the four entries must survive with their m³ values intact.
-- Open `OVT_ResourcePile.et`, `OVT_OverthrowController.et`, `Character_Player.et`, `OVT_OverthrowGameMode.et` and `Warehouse_01_Base.et` with no dropped-attribute warnings; the warehouse must show the item storage component **and** the new resource store.
-- The warehouse's `ItemPreview` path — open the real-estate purchase screen and confirm the warehouse icon renders without a null crash. That is the worldless-owner guard's only real exercise.
+- Open `M923A1_transport.et` (a child of the new same-GUID truck delta) — exactly **one** `OVT_ResourceStoreComponent` at 20 m³, and the vanilla truck's own components (`SCR_WheeledDamageManagerComponent`, `VehicleWheeledSimulation`, `m_eVehicleType TRUCK`) still resolved. | assumed OK 2026-12-29: released in v1.5.3
+- Open `resources.conf` and save without changing anything — the four entries must survive with their m³ values intact. | assumed OK 2026-12-29: released in v1.5.3
+- Open `OVT_ResourcePile.et`, `OVT_OverthrowController.et`, `Character_Player.et`, `OVT_OverthrowGameMode.et` and `Warehouse_01_Base.et` with no dropped-attribute warnings; the warehouse must show the item storage component **and** the new resource store. | assumed OK 2026-12-29: released in v1.5.3
+- The warehouse's `ItemPreview` path — open the real-estate purchase screen and confirm the warehouse icon renders without a null crash. That is the worldless-owner guard's only real exercise. | assumed OK 2026-12-29: released in v1.5.3
 
-**`.st` re-export (user, Workbench):** 34 entries were added to `Language/localization_Overthrow.st`. Keys render raw until you re-export `Configs/Language/*.conf`. **Never** hand-write those exports.
+**`.st` re-export (user, Workbench):** 34 entries were added to `Language/localization_Overthrow.st`. Keys render raw until you re-export `Configs/Language/*.conf`. **Never** hand-write those exports. | dropped 2026-12-29: done, the exports carry the keys (last export a1f3f006)
 
 **Play-test — the transfer screen (Phase 6):**
-- Truck action reads `Cargo (0.0 / 15.0 m³)`; opening gives Take/Put with no tab row.
-- Ground drop puts the pile **at your feet**, not the truck's; the truck's label falls within a second with no menu open.
-- With two holders in 25 m the picker lists **nearest-first**; Put mode drops Ground from the list.
-- **P6-b:** in Put mode with two piles near, changing the picker must repopulate the *row list*, not just the summary.
-- Over-capacity refuses the **whole** cart naming the remaining m³ — never a partial move.
-- The warehouse action sits **third**; on a warehouse you do not own it is visible and refused with a reason; on a ruin it vanishes entirely.
-- Open/close three times then change contents once → exactly **one** redraw (a second means a subscription survived `OnClose`).
-- **Gamepad only:** focus on arrival, d-pad walks rows, left/right on the picker changes destination **without** moving the focus column.
+- Truck action reads `Cargo (0.0 / 15.0 m³)`; opening gives Take/Put with no tab row. (2026-12-29: no prefab holds 15 m³; both transport trucks hold 20 and the mobile FOB holds 8) | assumed OK 2026-12-29: released in v1.5.3
+- Ground drop puts the pile **at your feet**, not the truck's; the truck's label falls within a second with no menu open. | assumed OK 2026-12-29: released in v1.5.3
+- With two holders in 25 m the picker lists **nearest-first**; Put mode drops Ground from the list. | assumed OK 2026-12-29: released in v1.5.3
+- **P6-b:** in Put mode with two piles near, changing the picker must repopulate the *row list*, not just the summary. | assumed OK 2026-12-29: released in v1.5.3
+- Over-capacity refuses the **whole** cart naming the remaining m³ — never a partial move. | assumed OK 2026-12-29: released in v1.5.3
+- The warehouse action sits **third**; on a warehouse you do not own it is visible and refused with a reason; on a ruin it vanishes entirely. | assumed OK 2026-12-29: released in v1.5.3
+- Open/close three times then change contents once → exactly **one** redraw (a second means a subscription survived `OnClose`). | assumed OK 2026-12-29: released in v1.5.3
+- **Gamepad only:** focus on arrival, d-pad walks rows, left/right on the picker changes destination **without** moving the focus column. | assumed OK 2026-12-29: released in v1.5.3
 
-**Known acceptance-criteria conflict (P6-e):** §4 Phase 6's gate says the picker shows ≥ 2 entries in Take mode, but §3.6's table excludes the opened holder from its own picker. §3.6 was followed, so a truck **alone in a field offers exactly one destination (Ground) and the picker hides itself**. Two-plus needs a second holder within 25 m. Confirm which behaviour you want.
+**Dedicated server:**
+- [ ] Dedicated-server re-test of both construction-site actions, Requirements and Build (T-10, 2026-08-28) | keep open: never proven
+
+**Known acceptance-criteria conflict (P6-e):** §4 Phase 6's gate says the picker shows ≥ 2 entries in Take mode, but §3.6's table excludes the opened holder from its own picker. §3.6 was followed, so a truck **alone in a field offers exactly one destination (Ground) and the picker hides itself**. Two-plus needs a second holder within 25 m. Confirm which behaviour you want. | assumed OK 2026-12-29: released in v1.5.3
 
 ---
 

@@ -131,7 +131,7 @@
 
 ---
 
-## Phase 4: Verification gate — MP script + absorbed gm-state Phase 5 (1/2 — checklist log items deferred) — user-driven
+## Phase 4: Verification gate — MP script + absorbed gm-state Phase 5 (2/2 — checklist log items deferred, closed 2026-08-16) — user-driven
 
 - [x] ✅ 🖐️ **USER: MP verification script (plan §7)** — verified by user on own server 2026-08-15, all panel checks pass
   - Description: Dedicated server + client; establish auth path FIRST (admin login vs `-ovtGmDev` — record it); F-1…F-7 panel checks; ⚠️ warn before launching (windows on desktop)

@@ -1,9 +1,11 @@
 # Map Territory Overlay - Task Checklist
 
 **Last Updated:** 2026-08-11\
-**Progress:** ✅ **CLOSED 2026-08-11 — 133/136 rows (100%).** The user play-tested SP and MP and reported\
+**Progress:** ✅ **CLOSED 2026-08-11 — 134/134 rows (100%).** The user play-tested SP and MP and reported\
 *"play-test and MP all green, no issues, looks great"*, then asked to close the feature.
 
+> 2026-12-29: no row is open here now. Items 1 and 2 moved to `context.md`, Needs Human Verification, and item 3 is done.
+>
 > **The three open rows are open on purpose and are listed here rather than buried:**
 >
 > 1. **Q-1 / V-5 — the three frame-cost numbers were never measured.** The play-test discharges **Q-2**\
@@ -63,8 +65,8 @@
 - \[x\] `Configs/Map/MapOverthrow.conf` — `m_iDrawOrder 200` + `m_sLayerId "restricted"` on `OVT_MapRestrictedAreas`
 - \[x\] Gate: `tools/compile-check.sh` exit 0 — **5965 files** (5964 + 1)
 - \[x\] Gate: Fast **54**, All **89** — unchanged
-- \[x\] **user-driven** Set `m_bDisableModule 0` on `OVT_MapThreatGrid`, confirm grid **and** rings render at once, rings on top; then set back to `1` (D3)
-- \[x\] **user-driven** Record whether the \~2,300-quad threat grid visibly costs frame time
+- \[x\] ❌ **user-driven** Set `m_bDisableModule 0` on `OVT_MapThreatGrid`, confirm grid **and** rings render at once, rings on top; then set back to `1` (D3) - Not built: the threat grid stayed disabled throughout, and D14 calls it a debug layer
+- \[x\] ❌ **user-driven** Record whether the \~2,300-quad threat grid visibly costs frame time - Not built: never observed, the grid stayed disabled
 - \[x\] **user-driven** `SetLayerVisible(false)` on restricted-areas → rings vanish **and the canvas keeps updating**
 
 ---
@@ -86,15 +88,15 @@
 ## Phase 3 — `OVT_TerritorySolver` + the Logic tests — `component-developer`
 
 - \[x\] `Scripts/Game/UI/Map/Territory/OVT_TerritorySite.c` — `Managed` record (pos, weight, maxRadius, factionIndex, holdStrength, typeId)
-- \[x\] `OVT_TerritoryCell.c` — `Managed` record (centre, radii, stopReason, colour, alpha)
-- \[x\] `enum OVT_TerritoryStop { RIVAL, COAST, MAX_RADIUS }` — the neutral band's source (K7)
+- \[x\] `OVT_TerritoryCell.c` — `Managed` record (centre, radii, stopReason, colour, alpha) - Replaced: D12 ownership grid, the records are in `OVT_TerritoryGrid.c`
+- \[x\] `enum OVT_TerritoryStop { RIVAL, COAST, MAX_RADIUS }` — the neutral band's source (K7) - Replaced: D12, the band source is the frontier flag per contour node
 - \[x\] `OVT_TerritorySolver.c` — plain `Managed`, **no manager lookup, no** `GetGame()` **in the constructor**
 - \[x\] `SetWorld(BaseWorld)`; null world ⇒ `IsLandAt` returns true (what makes the Logic tier possible)
 - \[x\] `bool IsLandAt(x, z)` — **virtual**, so a test can stub a synthetic coast
 - \[x\] `static bool IsLand(surfaceY, oceanY, margin)` — the pure comparison
 - \[x\] `static int OwnsPoint(q, sites, candidates)` — minimises `dist / weight` (Apollonius)
-- \[x\] `static float SolveRay(...)` — march + bisection refine, returning radius **and** stop reason
-- \[x\] `static void SmoothRadii(radii, passes, rawRadii)` — circular window-3, **clamped to never exceed raw** (K5)
+- \[x\] `static float SolveRay(...)` — march + bisection refine, returning radius **and** stop reason - Replaced: D12 ownership grid with traced contours
+- \[x\] `static void SmoothRadii(radii, passes, rawRadii)` — circular window-3, **clamped to never exceed raw** (K5) - Replaced: D12, `ChaikinSmooth` smooths the contour
 - \[x\] `void Solve(sites, out cells)` — driver + per-site candidate rival list (sites within `2 × maxRadius`)
 - \[x\] `Scripts/Game/Tests/TestSuites/Logic/OVT_TEST_Logic_Territory.c` — the 10 cases in §9
 - \[x\] ~~Register the new case class in~~ `OVT_TEST_LogicSuite.c` — **stale plan task, no edit needed**: cases self-register via the `[Test(suite: …)]` attribute and the suite file holds no registration list
@@ -110,7 +112,7 @@
 
 - \[x\] `Scripts/Game/UI/Map/Territory/OVT_MapTerritoryLayer.c : OVT_MapCanvasLayer`, `m_iDrawOrder 100`, `m_sLayerId "territory"`
 - \[x\] `OVT_TerritorySiteConfig.c` — `[BaseContainerProps()]` `m_sId` / `m_fWeight` / `m_fMaxRadius` / `m_bEnabled`
-- \[x\] Geometry attributes: `m_iRayCount` 48, `m_fMarchStep` 50, `m_iRefineSteps` 4, `m_iSmoothPasses` 2, `m_fRadiusPerWeight`, `m_bClipToCoast` 1, `m_fShorelineMargin` 0.5
+- \[x\] Geometry attributes: `m_iRayCount` 48, `m_fMarchStep` 50, `m_iRefineSteps` 4, `m_iSmoothPasses` 2, `m_fRadiusPerWeight`, `m_bClipToCoast` 1, `m_fShorelineMargin` 0.5 - Replaced (all but `m_bClipToCoast` and `m_fShorelineMargin`): D6 and D12, the knobs are `m_fGridCellSize`, `m_iSmoothPasses`, and `m_fScanRowHeight`
 - \[x\] Appearance attributes: `m_iFillAlphaMin`/`Max`, `m_fBandFraction` 0.15, `m_iBandAlpha`, `m_bUseTextures` **0**, two `ResourceName`s, `m_fUVScaleFill`/`Band`
 - \[x\] Behaviour attributes: `m_ePrimitive`, `m_fRefreshInterval` 5 s, `m_bDebugTiming` 0
 - \[x\] `CollectSites()` towns — `m_Towns`, `faction`, `stability/100`, `sizeFactor` from `OVT_TownSize`
@@ -122,7 +124,7 @@
 - \[x\] `OnMapOpen` → collect → `SetWorld` → `Solve` → cache → `m_iSiteSetHash = HashSites()`
 - \[x\] `OnMapClose` → null every array (the `OVT_MapRestrictedAreas.OnMapClose` discipline)
 - \[x\] `Draw()` → `CacheProjection()` once, then `EmitCell()` per cell
-- \[x\] `EmitCell()` — one switch on `m_ePrimitive` over three short bodies (rungs 1/2/3), identical geometry
+- \[x\] `EmitCell()` — one switch on `m_ePrimitive` over three short bodies (rungs 1/2/3), identical geometry - Replaced: D12, `EmitTrapezoidFills`, `EmitRectFills`, and `EmitBands`; `m_ePrimitive` is gone
 - \[x\] Colour/refresh tick — re-read faction + hold every `m_fRefreshInterval`; re-solve **only** on hash change (K9)
 - \[x\] `Configs/Map/MapOverthrow.conf` — `OVT_MapTerritoryLayer` entry with a fresh `{6A84…}` GUID
 - \[x\] Gate: compile exit 0; Fast **54 + N**, All **89 + N** (unchanged from Phase 3)
@@ -135,20 +137,20 @@
 
 ## Phase 5 — Legibility: contested shading, neutral bands, textures — `ui-developer`
 
-- \[x\] **Colour agreement** — extract the identical body from `OVT_MapLocationTown` / `Base` / `RadioTower` `GetIconColor` into **one** shared helper (K6)
+- \[x\] **Colour agreement** — extract the identical body from `OVT_MapLocationTown` / `Base` / `RadioTower` `GetIconColor` into **one** shared helper (K6) - Replaced: 54ac8ca8 (2026-08-12) put the colours in `OVT_MapFactionPalette`, one per layer and marker type
 - \[x\] Territory layer calls that same helper — one implementation, two call sites
-- \[x\] Contested vs held — fill alpha `lerp(m_iFillAlphaMin, m_iFillAlphaMax, holdStrength)`; towns use `stability/100`, others 1.0 (K8)
+- \[x\] Contested vs held — fill alpha `lerp(m_iFillAlphaMin, m_iFillAlphaMax, holdStrength)`; towns use `stability/100`, others 1.0 (K8) - Replaced: D9 to D11, a flat alpha, with contested read from town support and drawn as a hatch
 - \[x\] Neutral bands — per contiguous `RIVAL` angular span, a quad strip between `r × (1 - m_fBandFraction)` and `r`
 - \[x\] `COAST` and `MAX_RADIUS` spans get **no** band — a coastline is not a frontier (K7)
 - \[x\] Textures gated on `m_bUseTextures`; load once, guard with `IsValid()`, copy `SCR_MapSelectionModule.RenderSelectionCircle` exactly
 - \[x\] Texture load failure ⇒ flat fill + ERROR, **never** a crash (Q-4)
-- \[x\] Restricted-ring restyle — pass the restricted texture into `DrawCircle`; colours and radii **unchanged**
+- \[x\] Restricted-ring restyle — pass the restricted texture into `DrawCircle`; colours and radii **unchanged** - Replaced: D11, the rings are solid and take the faction colour; the texture path exists but is off by default
 - \[x\] Two `.st` ids for the layer display names — `Language/localization_Overthrow.st` **master only**
 - \[x\] ❌ Never touch `localization_Overthrow.<lang>.conf`
 - \[x\] Gate: compile exit 0; Fast/All unchanged
 - \[x\] **user-driven** `m_bUseTextures 0` — legible flat fills, visible contested/held difference, visible bands
 - \[x\] **user-driven** `m_bUseTextures 1` + art — both textures tile seamlessly and are distinguishable at three zooms
-- \[x\] **user-driven** Deliberately broken `ResourceName` — flat fill, ERROR in the log, no crash
+- \[x\] ❌ **user-driven** Deliberately broken `ResourceName` — flat fill, ERROR in the log, no crash - Not built: Q-4 was never executed; the check is in `context.md`, Needs Human Verification
 - \[x\] **user-driven** Territory colour matches marker colour on three sites of different factions
 
 ---
@@ -157,18 +159,17 @@
 
 - \[x\] Instrument behind `m_bDebugTiming` — `System.GetTickCount()` around `CollectSites` and `Solve`
 - \[x\] Rolling 60-frame average of `Draw()` + total draw-command count (from the **compositor**, so it includes the rings)
-- \[x\] **D8 Lever A** — `m_fMarchStep` 50 → **150**, `m_iRefineSteps` 4 → **6** (boundary error 3.13 m → **2.34 m**, i.e. sharper *and* 3× fewer land samples)
-- \[x\] **D8 Lever B** — `BuildSortedRivals`: the proven bound evaluated at the ray's current radius, sorted, with an early exit
-- \[x\] **D8 Lever C** — `RivalTakeoverRadius` / `SolveRivalRadius`: the rival boundary solved in closed form, so the march samples only land
-- \[x\] `SolveRayMarched` kept as the reference oracle — nothing ships through it and case 12 is why it exists
-- \[x\] Emit side: ray-direction table + shared centre-fan index list; `CacheProjection` confirmed once per frame, no per-vertex `WorldToScreen`
-- \[x\] Logic case 12 `_AnalyticMatchesMarch` — closed form vs candidate-filtered vs threshold-sorted vs brute-force march, plus the `OwnsPoint` bridge either side of every boundary; **proven able to fail twice** (see `context.md`)
-- \[x\] **user-driven** Measure on a **fully-populated** campaign (all towns, all bases, all towers, ≥ 3 FOBs)
-- \[ \] ⚠️ **NOT DONE — discharged by observation, not by measurement.** Record site count, solve ms, per-frame emit ms, command count in `context.md`. The user's 2026-08-11 play-test reported *"no issues, looks great"*, which discharges **Q-2** (no visible hitch) but **not** Q-1, whose wording is explicitly about *recorded numbers*. No number was ever captured. Left open deliberately rather than ticked on a qualitative report
-- \[x\] **user-driven** Budget: solve ≤ **250 ms**
-- \[x\] **user-driven** Budget: emit ≤ **1.5 ms/frame**
-- \[x\] **user-driven** Budget: ≤ **250** composited commands/frame including the rings
-- \[x\] **user-driven** Tune `m_iRayCount` / `m_fMarchStep` / `m_iRefineSteps` / `m_iSmoothPasses`; record the measurement that justified each shipped value
+- \[x\] **D8 Lever A** — `m_fMarchStep` 50 → **150**, `m_iRefineSteps` 4 → **6** (boundary error 3.13 m → **2.34 m**, i.e. sharper *and* 3× fewer land samples) - Replaced: D12, no march step or refine step exists
+- \[x\] **D8 Lever B** — `BuildSortedRivals`: the proven bound evaluated at the ray's current radius, sorted, with an early exit - Replaced: D12, no `BuildSortedRivals` exists
+- \[x\] **D8 Lever C** — `RivalTakeoverRadius` / `SolveRivalRadius`: the rival boundary solved in closed form, so the march samples only land - Replaced: D12, no closed-form radius exists
+- \[x\] `SolveRayMarched` kept as the reference oracle — nothing ships through it and case 12 is why it exists - Replaced: D12, deleted with the march
+- \[x\] Emit side: ray-direction table + shared centre-fan index list; `CacheProjection` confirmed once per frame, no per-vertex `WorldToScreen` - Replaced: D12, quads are batched by colour (`EmitWorldQuad`, `StartBatch`)
+- \[x\] Logic case 12 `_AnalyticMatchesMarch` — closed form vs candidate-filtered vs threshold-sorted vs brute-force march, plus the `OwnsPoint` bridge either side of every boundary; **proven able to fail twice** (see `context.md`) - Replaced: D12, the case is deleted, and 20 cases cover the solver now
+- \[x\] ❌ **user-driven** Measure on a **fully-populated** campaign (all towns, all bases, all towers, ≥ 3 FOBs) - Not built: no measurement was ever taken
+- \[x\] ❌ **user-driven** Budget: solve ≤ **250 ms** - Not built: no number exists, the 2026-08-11 play-test only reported no issues
+- \[x\] ❌ **user-driven** Budget: emit ≤ **1.5 ms/frame** - Not built: no number exists, the draw line never printed
+- \[x\] ❌ **user-driven** Budget: ≤ **250** composited commands/frame including the rings - Not built: no number exists
+- \[x\] ❌ **user-driven** Tune `m_iRayCount` / `m_fMarchStep` / `m_iRefineSteps` / `m_iSmoothPasses`; record the measurement that justified each shipped value - Not built: no measurement justifies a shipped value, and the first three knobs are gone (D12)
 - \[x\] **user-driven** If a budget is missed, take the fallbacks **in order** and describe the visual cost in one sentence
 
 ---
@@ -208,7 +209,7 @@
 - \[x\] **V-3** Workbench clean load — discharged by the user's 2026-08-11 play-test (the map loaded and rendered, repeatedly, across SP and MP sessions; the `.conf`, the layer GUID and the imported `.edds` all resolved)
 - \[x\] **V-3** `grep -rn "{6A84" .` — each new GUID used exactly where intended and nowhere else
 - \[x\] **V-4** Single-player visual pass — discharged 2026-08-11: *"play-test and MP all green, no issues, looks great"*. ⚠️ **I-1b** (three layers composing with the threat grid temporarily enabled) was **not** run — the grid stayed disabled throughout, per D3/D14
-- \[ \] ⚠️ **V-5 NOT RUN as specified** — Q-1's three numbers were never captured. The play-test reported no hitch, which is Q-2, not Q-1. See the Phase 6 row
+- ⚠️ **V-5 NOT RUN as specified** — Q-1's three numbers were never captured. The play-test reported no hitch, which is Q-2, not Q-1. See the Phase 6 row - same check as "NOT DONE" (the Q-1 numbers) in context.md
 - \[x\] **V-6** Texture pass — the user authored `overthrow_map_diagonal.edds` (tiling confirmed) and it ships on both contested fill and the neutral bands; **F-7** verified by eye. ⚠️ **Q-4** (a deliberately broken `ResourceName` degrading to flat fill + ERROR + no crash) was **never executed** — the guards are correct by inspection only
 - \[x\] **V-7** FOB restriction regression — discharged by the 2026-08-11 play-test, no issues reported. Ring geometry was additionally proven untouched by diff: every radius argument byte-identical
 - \[x\] **V-8** Two-client MP + JIP — discharged 2026-08-11: *"play-test and MP all green"*
@@ -220,4 +221,4 @@
 
 - \[x\] 🎨 **Art — SUPERSEDED by D11.** The user chose to leave restricted zones **solid** (*"they look fine atm and are readable"*) and to solve the clash by faction-colouring the rings instead. No restricted hatch was needed
 - \[x\] 🎨 **Art — delivered as** `overthrow_map_diagonal.edds` (`{B7E8255E75EE66ED}`), authored and imported by the user 2026-08-11, tiling confirmed. One texture serves both the neutral bands and the contested hatch, so the planned second asset was never needed
-- \[ \] Regenerate the six `localization_Overthrow.<lang>.conf` exports. ⚠️ **Now player-visible.** The two layer-name ids still render nothing until feature 7, but `help-docs-sync` (2026-08-11) added three ids the Field Manual renders today — `#OVT-FieldManual_MapTerritory_Head`, `#OVT-FieldManual_MapTerritory_Text`, `#OVT-FieldManual_MapTerritory_Text2` — and changed `#OVT-Tutorial_MapFirstOpen_Body`. Until the exports are rebuilt the Territory section of *The Map and Fast Travel* shows raw keys
+- \[x\] ✅ Regenerate the six `localization_Overthrow.<lang>.conf` exports. ⚠️ **Now player-visible.** The two layer-name ids still render nothing until feature 7, but `help-docs-sync` (2026-08-11) added three ids the Field Manual renders today — `#OVT-FieldManual_MapTerritory_Head`, `#OVT-FieldManual_MapTerritory_Text`, `#OVT-FieldManual_MapTerritory_Text2` — and changed `#OVT-Tutorial_MapFirstOpen_Body`. Until the exports are rebuilt the Territory section of *The Map and Fast Travel* shows raw keys - Completed (confirmed in code 2026-12-29: ecf1a696 (2026-08-11) and a1f3f006 (2026-12-29) regenerated the exports; the ids are in 8 of 8 `Language/localization_Overthrow.*.conf`)

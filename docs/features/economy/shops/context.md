@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-02
 **Current Phase:** Retrospective Documentation
-**Status:** ✅ Documented (Existing Feature)
+**Status:** Complete - was: Documented (Existing Feature)
 
 ---
 
@@ -13,7 +13,7 @@
 - ✅ Retrospective documentation created (see implementation.md — 13 concrete issues catalogued)
 
 **What's Next:**
-- 📋 Highest-value fixes: server-authoritative sell, broken pagination (items unreachable in big shops), restock (lives in market)
+- 📋 Highest-value fixes: server-authoritative sell, broken pagination (items unreachable in big shops), restock (lives in market) (2026-12-29: out of date, BUG-019, BUG-020, and BUG-024 are closed)
 
 **Blockers:**
 - Shop stock persistence is blocked on the market's int resource IDs (need a resource-name-keyed format)
@@ -139,3 +139,11 @@ And in `vehiclePrices.conf`, **every** armed/illegal vehicle is authored `PARKIN
 ⚠ **Only these two prefabs have `m_bProcurement 1`** — verified by sweeping every prefab carrying an `OVT_ParkingComponent`. The sheds, fuel station and village houses have parking but no shop, so they are unaffected.
 
 `tools/compile-check.sh` exit 0 (6349 files). Workbench load + play-test owed: confirm the four bays read back correctly and that the illegal vehicles now list.
+
+---
+
+## Session Notes
+
+### 2026-12-29
+
+- /cleanup-docs: Documented (Existing Feature), 3/8 to Complete, 3/3 (the Open Bugs section stays out of the count)

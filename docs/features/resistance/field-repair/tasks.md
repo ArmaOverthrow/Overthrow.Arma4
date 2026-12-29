@@ -280,27 +280,27 @@ SCR_RepairSupportStationComponent "{6A9F1E4A00000021}" : "{4B199D8AD24B5712}...R
 > `OVT_TEST_Campaign_ShopCivilianStock.c` first and mirror its structure, polling backstop and
 > two-claim shape.
 
-- [x] ✅ **6.1 New Campaign case file**
+- [x] ✅ **6.1 New Campaign case file** - Removed: the case file was deleted as a config pin (a8f2ce5d, `audit-2026-09-03.md:49` and `:75`); no economy case replaces it
   - Description: `OVT_TEST_Campaign_FieldRepairEconomy` registered in `OVT_TEST_CampaignSuite`.
   - File(s): `Scripts/Game/Tests/TestSuites/Campaign/OVT_TEST_Campaign_FieldRepairEconomy.c` (new)
   - Estimate: 🟡 0.7 h
 
-- [x] ✅ **6.2 Claim A — the wrench is registered and priced**
+- [x] ✅ **6.2 Claim A — the wrench is registered and priced** - Removed with the case file, see 6.1
   - Description: `economy.FindInventoryItems(SCR_EArsenalItemType.EQUIPMENT, SCR_EArsenalItemMode.SUPPORT_STATION, "RepairKit_", entries)`; assert ≥ 1 entry, `economy.IsRegisteredResource(entry.GetPrefab())`, and configured price **150**. This is the case that catches the `hidden` trap.
   - File(s): same as 6.1
   - Estimate: 🟡 0.5 h
 
-- [x] ✅ **6.3 Claim B — eligible at both intended shops**
+- [x] ✅ **6.3 Claim B — eligible at both intended shops** - Removed with the case file, see 6.1
   - Description: `IsSoldAtShop(res, SHOP_GENERAL)` and `IsSoldAtShop(res, SHOP_GUNDEALER)` both true. Assert **eligibility, never rolled stock** — stock is a random draw and an empty result would be ambiguous.
   - File(s): same as 6.1
   - Estimate: 🟢 0.3 h
 
-- [x] ✅ **6.4 Claim C — no BUG-098 regression**
+- [x] ✅ **6.4 Claim C — no BUG-098 regression** - Removed with the case file, see 6.1
   - Description: `IsSoldAtShop(res, SHOP_ELECTRONIC)` is false for the wrench, and no prefab matching `RearmingKit_` is registered at all.
   - File(s): same as 6.1
   - Estimate: 🟢 0.3 h
 
-- [x] ⚠️ **6.5 Prove each claim can fail** *(reasoned statically — NOT an executed red-green; see below)*
+- [x] ⚠️ **6.5 Prove each claim can fail** *(reasoned statically — NOT an executed red-green; see below)* - Removed with the case file, see 6.1; the red-green proof never ran
   - Description: Temporarily revert 2.1, then 2.2, then 2.3; record that the case goes red for the right reason each time. **Restore afterwards** and note the evidence here.
   - File(s): the three configs (temporarily)
   - Estimate: 🟡 0.7 h
@@ -311,7 +311,7 @@ SCR_RepairSupportStationComponent "{6A9F1E4A00000021}" : "{4B199D8AD24B5712}...R
     - **Note on the checker's sensitivity claim:** the plan's framing ("sensitive to exactly these changes") holds for revert 1 in the summary line, but reverts 2 and 3 only show up in `--mode all`'s per-item shop column, not the top-line counts — worth knowing before trusting a bare summary-line diff for a single-shop regression.
     - All three configs restored and confirmed byte-identical to the pre-revert (post-Phase-2) state via `diff -q` and via `git diff` showing only Phase 2's original three hunks, nothing else.
 
-- [x] ✅ **6.6 Read-only guarantee**
+- [x] ✅ **6.6 Read-only guarantee** - Removed with the case file, see 6.1
   - Description: The case must mutate no campaign state.
   - File(s): same as 6.1
   - Estimate: 🟢 0.1 h
@@ -376,7 +376,7 @@ SCR_RepairSupportStationComponent "{6A9F1E4A00000021}" : "{4B199D8AD24B5712}...R
 
 ## Technical Debt
 
-- [ ] 💳 **No visible boundary ring on the repair zones** — Priority: Low
+- 💳 **No visible boundary ring on the repair zones** — Priority: Low
   - Description: Players cannot see where a zone's 12 m / 20 m range ends.
   - Reason: `SCR_SupportStationAreaMeshComponent` was deliberately not added (task 5.5). Findings F1/F7: the ramp's own area mesh is a **Game-Master-only** visualization — `SCR_ShowHideInEditorComponent` clears `VISIBLE` at init and restores it only while a GM has the unlimited editor open, plus `m_bHideInWorkbench 1`. Adding one would not close this gap, because no ordinary player would see it.
   - Effort: small — one component per wrapper with `m_fRadius == m_fRange`. Candidate follow-up, not this feature (R10).
@@ -388,30 +388,13 @@ SCR_RepairSupportStationComponent "{6A9F1E4A00000021}" : "{4B199D8AD24B5712}...R
 
 ## Testing Tasks
 
-- [ ] **Automated — Campaign tier**
+- [x] ❌ **Automated — Campaign tier** - Dropped: the test audit deleted both cases (a8f2ce5d, `docs/features/dev-ops/test-coverage/audit-2026-09-03.md:75-76`). They ran once, 2026-09-01, and were red: `IsSoldAtShop` does not read `GunDealerConfig.conf`, a fault of the test
   - `OVT_TEST_Campaign_FieldRepairEconomy` (new, Phase 6) + `OVT_TEST_Campaign_ShopCivilianStock` (existing BUG-098 guard) must both be green.
 
-- [ ] **Automated — headless gates**
+- [x] ✅ **Automated — headless gates** - Completed (confirmed in code 2026-12-29: exit 0 recorded per phase in the Acceptance lines and in task 2.4; `DEFAULT_IGNORES` at `tools/check-shop-coverage.py:39` is unchanged since before the feature)
   - `tools/compile-check.sh` exit 0 after every phase; `tools/check-shop-coverage.py` exit 0 with **no** new `DEFAULT_IGNORES` entries.
 
-- [ ] **Manual play-test checklist** (Workbench, fresh campaign — the starting-car check only works on a brand-new save)
-  - [ ] A. Starting car holds **exactly one** wrench in the trunk; nothing on the ground beside it
-  - [ ] B1. ≥100 m from any structure: repair action **not greyed**, **no supply cost/icon** in the label
-  - [ ] B2. Healing stops around **50%**; money does not change at any point
-  - [ ] B3. Wrench stowed (not held) → repair action **not offered**
-  - [ ] C. Mi-8 and UH-1H: rotor-assembly and tail-rotor repairs appear, perform, and cap at 50%
-  - [ ] D1. General store lists a repair kit at ~**$150**; buying deducts the price and delivers the wrench
-  - [ ] D2. Selling it back credits the normal sell price
-  - [ ] D3. Gun dealer lists and sells one too
-  - [ ] D4. **Regression:** electronics and clothes stores list **no** repair kit, rearming kit, mortar part, tripod or sandbag
-  - [ ] E1. Built Ramp, damaged truck, ~10 m away, wrench held → **100%**
-  - [ ] E2. Built Helipad, damaged Mi-8, ~15 m away → **100%**
-  - [ ] E3. Walk ~30 m off the pad → action still appears but caps at **50%**; walk back → full again. No error, no "no supplies" text at any point
-  - [ ] E4. On the pad with **no wrench held** → **no repair action at all** (correct, not a defect)
-  - [ ] E5. Built Garage, damaged vehicle **inside** it → full repair offered from inside and from ~10 m outside
-  - [ ] E6. Destroy the Ramp → no repair while ruined; repairing the structure restores it
-  - [ ] F. **Regression:** a world fuel pump still **costs money** (proves the modded class did not leak past repair stations)
-  - [ ] G. Save/reload with a Helipad, Garage and Ramp built — all three should survive (all three prefabs carry `OVT_BuildableComponent`) **and still repair after the reload**
+Manual play-test checklist: Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -419,7 +402,7 @@ SCR_RepairSupportStationComponent "{6A9F1E4A00000021}" : "{4B199D8AD24B5712}...R
 
 - [x] ✅ **Field Manual** — Vehicle Repair entry (task 7.1/7.2). ⚠️ Needs a Workbench localization re-export.
 - [x] ✅ **Wiki** — page sync (task 7.4) — `vehicle-repair` (id 71), created 2026-09-10
-- [ ] **CHANGELOG** — on completion, via `/update-master`
+- [x] ✅ **CHANGELOG** — on completion, via `/update-master` - Completed (confirmed in code 2026-12-29: `docs/overview.md:40`, v1.41, 2026-08-29)
 
 ---
 

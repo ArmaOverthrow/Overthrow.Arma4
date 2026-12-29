@@ -274,7 +274,7 @@
   - File(s): `Configs/Deployment/Deployment_ObjectiveRepair.conf` (NEW), `Configs/Deployment/Deployment_ObjectiveRepair.conf.meta` (NEW), `Configs/Deployment/overthrowDeployments.conf`
   - Estimate: 🟡 1-2 h
   - **Done 2026-08-20.** Named **"Base Repair Detail"** (the file keeps the plan's mandated path). Insertion → repair → reinforcement → base control; no objective condition, no composition module. `BASE` / `OCCUPYING_FACTION` / `m_bDirectorOnly 0` / priority **15** / chance 100 / max instances **1**. GUIDs `…0038`–`…003E`.
-- [x] ✅ **7.5 — Init case `OVT_TEST_Init_ObjectiveRepair`**
+- [x] ✅ **7.5 — Init case `OVT_TEST_Init_ObjectiveRepair`** - Removed: renamed to `OVT_TEST_Init_BaseRepair.c` (1490e65f), then deleted in the test clean-up (8ccb76cd); the Logic cases remain
   - Description: Config resolves, BASE-typed, `m_bRequireControl 1`, module order, group prefabs for `US` and `USSR`; target filter excludes intact / other-base / resistance-held; hold pauses, never resets. Mirror `OVT_TEST_Init_ObjectiveSabotage.c`.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_Init_ObjectiveRepair.c` (NEW)
   - Estimate: 🟡 2 h
@@ -360,7 +360,7 @@
 - [x] ✅ **PC.3 — Fuel Depot made deliberately fragile**
   - Description: 250 + 250, kinetic/fragmentation/explosive/incendiary/fire ×1, collision ×0.
   - File(s): `Prefabs/Structures/Military/FOB/OVT_FuelDepot.et`
-- [x] ✅ **PC.4 — Init cases E/F + weapons-path hit helper**
+- [x] ✅ **PC.4 — Init cases E/F + weapons-path hit helper** - Removed in part: the unit test audit deleted cases E and F (a8f2ce5d); the hit helper remains
   - Description: E — damage ruin → repair → full health → a rifle round is shrugged off (proven able to fail on both holes). F — live buildables config: a collision hit ruins nothing, five rifle rounds ruin only the depot and leave the rest untouched. Init suite 182/184 (pre-existing CompositionSlotGate red + E before its fix); E green standalone afterwards.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_Init_StructureDamage.c`
 - 🎯 **PC.U1 — user play-test** of the fix: tracked in `context.md` → "Needs human verification" (not a task — closed feature).

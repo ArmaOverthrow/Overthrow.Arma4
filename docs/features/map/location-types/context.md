@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-11
 **Current Phase:** ✅ **COMPLETE 2026-08-11.** Phase 7 verification discharged (everything green, MP included) and 7b closed the same day — the seven deferred findings are filed as **BUG-138 … BUG-144**.
-**Status:** ✅ **CLOSED** — built, verified, and every deferred finding handed off with an id
+**Status:** Complete - was: **CLOSED** — built, verified, and every deferred finding handed off with an id
 
 ---
 
@@ -239,7 +239,7 @@ explained only by a feature doc.
 
 **Resolved during the build:**
 
-- ✅ **Does vanilla's inherited bus-stop descriptor draw a duplicate icon?** **Yes, it did.** `MDT_BUSSTOP` is a _visible_ `SCR_DescriptorDefIcon` (`{552A8D0B1ADA90DF}`, vanilla `MapDescriptorDefaults.conf:89`) with `m_bIsDefaultInvisible` unset, at view layer 2. Suppressed with three lines in Overthrow's `MapOverthrow.conf` delta. **Still needs an on-screen confirmation of exactly one icon per stop (F-4).**
+- ✅ **Does vanilla's inherited bus-stop descriptor draw a duplicate icon?** **Yes, it did.** `MDT_BUSSTOP` is a _visible_ `SCR_DescriptorDefIcon` (`{552A8D0B1ADA90DF}`, vanilla `MapDescriptorDefaults.conf:89`) with `m_bIsDefaultInvisible` unset, at view layer 2. Suppressed with three lines in Overthrow's `MapOverthrow.conf` delta. **Still needs an on-screen confirmation of exactly one icon per stop (F-4).** | assumed OK 2026-12-29: released in v1.5.3
 
 **Resolved by the 2026-08-11 play-test:**
 
@@ -262,9 +262,13 @@ explained only by a feature doc.
   confirmed **on screen**, which is the only gate that applies to an art question. No layout edit was needed
   and no re-clipping risk: the glyph grew _wider_, and row height is driven by the text.
 
+---
+
+## Needs Human Verification
+
 **Live — need a human eye:**
 
-- [ ] **Do the caret bands produce all three levels in a real campaign** (R5), or does everything read neutral? Nothing was reported as wrong, but a _spread_ is not something a pass/fail play-test surfaces — it needs someone to look at several shops across a campaign and say "these all read the same". Left open honestly. If all-neutral, tighten the inner band — do **not** reintroduce shop-mean normalisation (K6).
+- [ ] **Do the caret bands produce all three levels in a real campaign** (R5), or does everything read neutral? Nothing was reported as wrong, but a _spread_ is not something a pass/fail play-test surfaces — it needs someone to look at several shops across a campaign and say "these all read the same". Left open honestly. If all-neutral, tighten the inner band — do **not** reintroduce shop-mean normalisation (K6). | keep open: BUG-143
 
 ---
 
@@ -292,8 +296,8 @@ explained only by a feature doc.
 
 _(Phase 5 additions — the earlier list is above under "Open Questions" in the plan document.)_
 
-- [ ] **Q:** Does the "Status" row duplicate the panel header for House and Warehouse?
-      **A:** _Partly, and knowingly._ The shell's `LocationType` subtitle is `GetLocationDescription`, which already returns "Owned"/"Rented"/"Your Home (Respawn Point)". The Status row restates it in the content area at 14pt. Dropping it would leave an **owned** house with zero rows (rent only renders when rented), i.e. a bare header — the exact defect Phase 5 exists to fix. `#OVT-Map_House_Home` is deliberately the short "Home" so the two lines are not word-for-word identical. **Confirm on screen during V-3 and cut the row if it reads as noise.**
+- [x] **Q:** Does the "Status" row duplicate the panel header for House and Warehouse?
+      **A:** _Partly, and knowingly._ The shell's `LocationType` subtitle is `GetLocationDescription`, which already returns "Owned"/"Rented"/"Your Home (Respawn Point)". The Status row restates it in the content area at 14pt. Dropping it would leave an **owned** house with zero rows (rent only renders when rented), i.e. a bare header — the exact defect Phase 5 exists to fix. `#OVT-Map_House_Home` is deliberately the short "Home" so the two lines are not word-for-word identical. **Confirm on screen during V-3 and cut the row if it reads as noise.** | tested 2026-08-11
 - [ ] **Q:** Why do POI panels show nothing?
       **A:** Because no POI prefab authors a description. `OVT_MapLocationPOI.BuildInfoRows` prints `SCR_UIInfo.GetDescription()` and nothing else — inventing a generic POI sentence would be exactly the "shipped a mechanic that does not exist" failure this project has had twice. All three shipped POI markers (`Garage_E_02`, `GarageMilitary_E_01_base`, `OVT_VehicleMaintenanceRamp`) set `Name`/`Icon`/`IconSetName` on their `OVT_MapMarkerComponent.m_UiInfo` but no `Description`. **Adding one line per prefab is authoring work and lights the row up with no code change.**
 
@@ -391,3 +395,9 @@ rule can reach them and nothing backfills the gap. A dealer really can sell a ri
 
 **Nothing else remains.** `/fix-bug BUG-138` … `/fix-bug BUG-144` are now the route for all seven, and
 none of them is this feature's to fix.
+
+---
+
+### 2026-12-29
+
+- /cleanup-docs: CLOSED, 42/42 to Complete, 42/42

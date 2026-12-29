@@ -136,7 +136,7 @@
   - File(s): `Prefabs/GameMode/OVT_OverthrowGameMode.et`
   - Estimate: 🟢 20 min
 
-- [x] **2.6 — Tone and content constraints**
+- [x] ✅ **2.6 — Tone and content constraints** - Replaced in part: e43874e0 (2026-08-11) widened the page 2 scope with fast travel and bus stops
   - Description: No imperative, no goal, no objective, no order of play, no "now go and…". **No second home entry** — page 2 says "this is yours and you respawn here" and stops, leaving ownership mechanics to `tutorial-content`'s `home-first-open` (I1). **No mention of the starting pistol** (Extreme and Insane ship the radio alone, and three of four pages are shared). `welcome-nohome`'s page 2 must read correctly for someone who has cash and a home position but **owns nothing**.
   - File(s): `Configs/Tutorials/*.conf`, `Language/localization_Overthrow.st`
   - Estimate: 🟡 1 h
@@ -262,12 +262,12 @@
 
 *Three cases, one per tier that can hold one. The existing guards already cover entry structure, link resolution and spawn-trigger delivery for free — **do not duplicate any of them** (§7).*
 
-- [x] **5.1 — Logic case: the spawn filter selects exactly one welcome**
+- [x] ✅ **5.1 — Logic case: the spawn filter selects exactly one welcome** - Removed: a8f2ce5d (2026-09-03) deleted the case as a duplicate of Tutorial_TriggerMatching and Tutorial_MatcherSelectsAndOrders
   - Description: `OVT_TEST_Logic_Tutorial_SpawnContextSelectsOneWelcome`. Two in-memory `PLAYER_SPAWNED` entries filtered `house`/`nohouse`, both priority 100. `FindMatches` with ctx `"house"` → exactly one id (the house one); `"nohouse"` → exactly the other; **`""` → exactly zero**, which is the asymmetry that makes D6's client-side default load-bearing and the single most likely thing a future refactor breaks. **Prove it red once** (swap the expected ids, or change the `""` expectation to 2) and record the exact failure text, method and date in `context.md`.
   - File(s): `Scripts/Game/Tests/TestSuites/Logic/`
   - Estimate: 🟡 1 h
 
-- [x] **5.2 — Init branch: spawn-filter validity and welcome coverage**
+- [x] ✅ **5.2 — Init branch: spawn-filter validity and welcome coverage** - Removed in part: a8f2ce5d deleted half (b), CheckWelcomeCoverage; half (a), CheckSpawnFilters, is still there
   - Description: A new branch on the existing entry guard, mirroring its `CheckTransactionFilters` shape: (a) every `PLAYER_SPAWNED` trigger's `m_sFilter` is one of `""`, `"house"`, `"nohouse"` — a typo'd filter otherwise means a welcome that **silently never fires**; (b) at least one **enabled** entry matches `"house"` and at least one matches `"nohouse"`, so deleting or disabling either variant fails the build. Deliberately "at least one", not "exactly one", so a third-party mod adding a spawn entry does not break the gate. **Prove it red once** (misspell `nohouse` in `welcomeNohome.conf`; expect a named failure) and record it.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`
   - Estimate: 🟡 1 h
@@ -332,24 +332,18 @@
 
 ### ⛔ Prerequisites — do these two first, in this order
 
-- [ ] **1. Workbench string-table export (user-owned, and it blocks everything below).** **15 ids** were added or rewritten across Phases 2 and 4: `OVT-Tutorial_WelcomeIntro_Body1`, `_Body2`, `_Body3`, `_Body4`, `OVT-Tutorial_WelcomeNohome_Body2`, `OVT-Faction_US_Occupying`, `OVT-Faction_USSR_Occupying`, `OVT-Faction_US_Supporting`, `OVT-Faction_USSR_Supporting`, `OVT-Difficulty_Easy_Desc`, `OVT-Difficulty_Normal_Desc`, `OVT-Difficulty_Hard_Desc`, `OVT-Difficulty_Extreme_Desc`, `OVT-Difficulty_Insane_Desc`, `OVT-Difficulty_Numbers`. **Until this runs, the welcome pages and all four campaign-setup descriptions draw raw `#OVT-` keys — which looks exactly like a bug and is not one.** First observation of the whole checklist: open the start menu and confirm the difficulty description is a sentence rather than `#OVT-Difficulty_Normal_Desc`. If it is a raw key, stop — the export has not been picked up.
-- [ ] **2. Reset the seen store.** Seen state lives in `$profile:.save/settings/ReforgerGameSettings.conf` under an **`OVT_TutorialSettings`** block. Clear that block via Workbench → **User Settings → Edit Game Settings**, and confirm `m_bTipsDisabled 0` in the same block. **An absent `m_aSeen` is the empty state, not corruption** — do not "repair" it by adding one.
-- [ ] **3. Refocus/reload Workbench before believing any "the fix didn't work" result.** Workbench can play-test **stale scripts** after WSL-side edits; a sibling feature's first play-test was a false negative for exactly this reason.
+- [x] ✅ **1. Workbench string-table export (user-owned, and it blocks everything below).** **15 ids** were added or rewritten across Phases 2 and 4: `OVT-Tutorial_WelcomeIntro_Body1`, `_Body2`, `_Body3`, `_Body4`, `OVT-Tutorial_WelcomeNohome_Body2`, `OVT-Faction_US_Occupying`, `OVT-Faction_USSR_Occupying`, `OVT-Faction_US_Supporting`, `OVT-Faction_USSR_Supporting`, `OVT-Difficulty_Easy_Desc`, `OVT-Difficulty_Normal_Desc`, `OVT-Difficulty_Hard_Desc`, `OVT-Difficulty_Extreme_Desc`, `OVT-Difficulty_Insane_Desc`, `OVT-Difficulty_Numbers`. **Until this runs, the welcome pages and all four campaign-setup descriptions draw raw `#OVT-` keys — which looks exactly like a bug and is not one.** First observation of the whole checklist: open the start menu and confirm the difficulty description is a sentence rather than `#OVT-Difficulty_Normal_Desc`. If it is a raw key, stop — the export has not been picked up. - Completed (confirmed in code 2026-12-29: context.md Status, and the sampled ids are in all 8 Language/*.conf exports)
+- [x] ❌ **2. Reset the seen store.** Seen state lives in `$profile:.save/settings/ReforgerGameSettings.conf` under an **`OVT_TutorialSettings`** block. Clear that block via Workbench → **User Settings → Edit Game Settings**, and confirm `m_bTipsDisabled 0` in the same block. **An absent `m_aSeen` is the empty state, not corruption** — do not "repair" it by adding one. - Dropped: 17e4274c (2026-08-18) deleted OVT_TutorialSettings and moved the seen store into the campaign save, so a new campaign does the reset
+- [x] ✅ **3. Refocus/reload Workbench before believing any "the fix didn't work" result.** Workbench can play-test **stale scripts** after WSL-side edits; a sibling feature's first play-test was a false negative for exactly this reason. - Completed (confirmed 2026-12-29: a precondition of the play-test, which ran and passed 2026-08-09)
 
 ### Single player — P1 to P10
 
-- [ ] **P1 — Occupying spinner, every option.** Move it through every value. *Expect:* the occupying description changes each time; **the supporting description also changes when the auto-swap fires** (the two factions cannot be the same, so moving one moves the other); no raw `#OVT-` keys anywhere. The shipped list is US and USSR only.
-- [ ] **P2 — Difficulty spinner, all five presets.** *Expect:* the description **and** the numbers line both change. **Easy: 500 starting cash, free fast travel. Normal: 100 and 5** (this pair is the check that the config default-fallback resolves). **Extreme and Insane: 0 starting cash.** Nothing anywhere claims real-estate prices scale with difficulty, or that respawning costs a flat amount.
-- [ ] **P2b — Layout sanity at 1080p.** The four description lines sit like the shipped difficulty description did — same padding, font and alignment. **The Start button must not move** when a description grows to two lines (the `Fill` spacer absorbs it). If the block looks squeezed, three cheap fallbacks are listed in `context.md`'s Phase 4 note, cheapest first.
-- [ ] **P3 — First spawn, cleared seen store.** Start a new campaign. *Expect:* a four-page modal titled **"Welcome to Overthrow"** appears shortly after Start Game, page indicator `1 / 4`, page 2 describing a house, a car parked outside it, and starting cash.
-- [ ] **P4 — Paging.** Next 1→2→3→4, Back 4→3→2→1, then Dismiss on page 4. *Expect:* both directions work, the indicator tracks, Dismiss ends it. Check page 3's `<action>` key glyph actually renders as a key, not as literal text.
-- [ ] **P5 — 🔴 The single most important observation in this list.** Quit the game entirely (Alt-F4 is fine), relaunch, start **another new campaign**. *Expect:* **no welcome at all.** Repeat once more on a different world/campaign: still nothing. This is the per-machine seen store doing its job.
-- [ ] **P6 — Dismiss on page 1.** Clear the seen store, start a campaign, Dismiss on **page 1**. *Expect:* it ends. Then confirm the Overthrow menu → **Tips** re-opens it, and **note which page it resumes on** — this is an observation to record, not a pass/fail.
-- [ ] **P7 — 🔴 The houseless path.** Exhaust the starting houses (easiest: a world or config with few starting houses, or enough players) until the server log prints `No Starting homes left. Spawning at bus stop.` *Expect:* that player's page 2 is the **houseless** text — cash and a spawn point but nothing owned — and the house-and-car page **never** appears for them. This is the exact failure the feature exists to prevent, and it fails silently.
-- [ ] **P8 — Die and respawn in single player.** *Expect:* **no `#OVT-IntroHint` corner hint** (the Phase 3 regression check — the hint genuinely used to fire here, and its removal is intended) and **no second welcome**.
-- [ ] **P9 — Quit, then Continue the campaign.** *Expect:* no corner hint (it used to fire here too), no welcome, and the campaign resumes normally.
-- [ ] **P10 — Learn More on the welcome modal.** *Expect:* the Field Manual opens on **Welcome to Overthrow**, not on the front page.
-- [ ] **P11 — Spawn mechanics unchanged (owed since Phase 1).** A fresh player still gets a house, a car parked outside it (in a parking spot or at a kerb — not "in a garage") and the preset's starting cash. This feature reads a fact out of that flow; it must not have changed it.
+P1, P2 and P6 to P11 moved to context.md, Needs Human Verification (2026-12-29).
+
+- [x] ✅ **P2b — Layout sanity at 1080p.** The four description lines sit like the shipped difficulty description did — same padding, font and alignment. **The Start button must not move** when a description grows to two lines (the `Fill` spacer absorbs it). If the block looks squeezed, three cheap fallbacks are listed in `context.md`'s Phase 4 note, cheapest first. - Completed (confirmed 2026-12-29: user play-test 2026-08-09, "text all fits", context.md)
+- [x] ✅ **P3 — First spawn, cleared seen store.** Start a new campaign. *Expect:* a four-page modal titled **"Welcome to Overthrow"** appears shortly after Start Game, page indicator `1 / 4`, page 2 describing a house, a car parked outside it, and starting cash. (2026-12-29: page 2 now says "parked in the attached garage", e43874e0) - Completed (confirmed 2026-12-29: user play-test 2026-08-09, F1 observed, context.md)
+- [x] ✅ **P4 — Paging.** Next 1→2→3→4, Back 4→3→2→1, then Dismiss on page 4. *Expect:* both directions work, the indicator tracks, Dismiss ends it. Check page 3's `<action>` key glyph actually renders as a key, not as literal text. - Completed (confirmed 2026-12-29: user play-test 2026-08-09, F2 observed, context.md; the note does not name the key glyph)
+- [x] ❌ **P5 — 🔴 The single most important observation in this list.** Quit the game entirely (Alt-F4 is fine), relaunch, start **another new campaign**. *Expect:* **no welcome at all.** Repeat once more on a different world/campaign: still nothing. This is the per-machine seen store doing its job. - Dropped: seen state is per campaign and per player since 17e4274c, so a new campaign shows the welcome again (user decision 2026-08-18, tutorial-system/context.md)
 
 ### Two clients on a dedicated server — M1 to M6
 
@@ -362,12 +356,9 @@ tools/launch-game.sh --timeout 3600 --profile OverthrowClient1 --allow-concurren
 tools/launch-game.sh --timeout 3600 --profile OverthrowClient2 --allow-concurrent -- -client 127.0.0.1:2001
 ```
 
-- [ ] **M1 — Both profiles start with a cleared `OVT_TutorialSettings` block.** Each profile has its own settings file; clearing one does not clear the other.
-- [ ] **M2 — Client A joins and spawns.** *Expect:* A sees its welcome. **B sees nothing**, and B's log does not mention a welcome entry id. (M2 and M4 are the **only** observations that can catch a wrong `Rpc()` arity — it compiles clean and passes every automated case.)
-- [ ] **M3 — Client B joins and spawns.** *Expect:* B sees its own welcome, once.
-- [ ] **M4 — JIP.** With the campaign already running, disconnect B, clear B's seen store, reconnect. *Expect:* B gets a welcome on its own first spawn, with page 2 matching **whichever branch the server took for B** — check the server log for `Player assigned home at …` versus `No Starting homes left`.
-- [ ] **M5 — Whichever client got the bus stop, if any.** *Expect:* it reads the houseless page 2.
-- [ ] **M6 — Neither client** ever sees two welcomes, or the other player's.
+M2 to M6 moved to context.md, Needs Human Verification (2026-12-29).
+
+- [x] ❌ **M1 — Both profiles start with a cleared `OVT_TutorialSettings` block.** Each profile has its own settings file; clearing one does not clear the other. - Dropped: 17e4274c (2026-08-18) deleted that block; the seen store is in the campaign save
 
 > **If M1-M6 fail:** this is the epic's outstanding F7 question and this feature's highest-risk unknown. A per-player failure that also reproduces for `economy-first-buy` is a **`tutorial-system` defect**, not this feature's filter — report it as such and say so. The degradation path is deliberate: if the spawn context is lost, the welcome still appears with the house page after about 5 seconds, so "wrong page 2" and "no welcome at all" are different bugs.
 
@@ -375,7 +366,7 @@ tools/launch-game.sh --timeout 3600 --profile OverthrowClient2 --allow-concurren
 
 ## Technical Debt
 
-- [ ] 💳 **No shipped tutorial entry exercises the Learn-more-hidden branch** - Priority: Low
+- 💳 **No shipped tutorial entry exercises the Learn-more-hidden branch** - Priority: Low
   - Description: `proofWelcome.conf` was deliberately the unlinked proof entry so `OVT_TutorialContext.c:499-500` shipped covered. Both welcomes now carry the Field Manual link, and `tutorial-content`'s ten all link, so nothing live exercises the hidden branch.
   - Reason: D8 — the requirement reserves `#OVT-FieldManual_Welcome_Title` for this feature, and the branch is UI-only and outside the automated spine anyway.
   - Effort: One-line inspection, or a future content pass keeps one entry unlinked.

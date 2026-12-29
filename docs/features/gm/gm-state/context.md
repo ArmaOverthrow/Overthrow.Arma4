@@ -3,7 +3,7 @@
 **Feature:** gm/gm-state (epic `gm`, feature 1 of 5 — the data spine for overthrow-panel, hud-icons, waypoint-viz, gm-map)
 **Last Updated:** 2026-08-16
 **Current Phase:** Complete
-**Status:** ✅ Complete — MP play-test confirmed by user 2026-08-16 (exercised in the epic's batched test session with overthrow-panel + hud-icons; all tests green; log measurements not recorded separately)
+**Status:** Complete — MP play-test confirmed by user 2026-08-16 (exercised in the epic's batched test session with overthrow-panel + hud-icons; all tests green; log measurements not recorded separately)
 
 ---
 
@@ -266,6 +266,9 @@ your desktop):
   helper in `OVT_BaseUpgrade.c` / `OVT_SpawnGroupJobStage.c`.
 - Everything left **uncommitted** on `v1.5` per the autorun no-git contract.
 - Next session: user runs the Phase 5 MP checklist; then `overthrow-panel`.
+
+### 2026-12-29
+- /cleanup-docs: Complete 28/28 to Complete 28/28 (implementation.md said Ready for Review)
 
 ---
 

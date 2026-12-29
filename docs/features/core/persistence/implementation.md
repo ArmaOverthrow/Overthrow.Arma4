@@ -1,7 +1,7 @@
 # Vanilla Persistence Migration - Implementation Plan (v2)
 
 **Feature Name:** persistence (epic: core)
-**Status:** Ready for Review — built and gate-verified 2026-08-02 (overnight autorun); awaiting manual play-test
+**Status:** Complete - was: built and gate-verified 2026-08-02 (overnight autorun); awaiting manual play-test
 **Priority:** High (dev-ops epic complete; this is the epic's next feature per build order)
 **Plan v1:** written 2025-11-09 against a nonexistent API; superseded in full. Do **not** resurrect v1 code samples from git history — every API call in them is unverified or wrong.
 

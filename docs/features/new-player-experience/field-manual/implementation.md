@@ -1,6 +1,6 @@
 # Field Manual — Implementation Plan
 
-**Status:** ✅ **COMPLETE** (all 9 phases · play-test passed 2026-08-08 · string-table exported · all 12 tiles delivered and wired · 24/24 Definition of Done)
+**Status:** Complete (all 9 phases · play-test passed 2026-08-08 · string-table exported · all 12 tiles delivered and wired · 24/24 Definition of Done)
 **Started:** 2026-08-08
 **Target Completion:** TBD
 **Last Updated:** 2026-08-08 20:40

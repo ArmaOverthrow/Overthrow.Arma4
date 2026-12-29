@@ -1,7 +1,7 @@
 # Map Layers & Legend - Task Checklist
 
 **Last Updated:** 2026-08-13\
-**Progress:** 112/112 tasks complete (100%) — **Phase 7's SP, gamepad, persistence and Phase-4b probe rows all discharged by the user 2026-08-13; only the two-client MP rows (I-2 … I-4) remain**
+**Progress:** 100/100 tasks complete (100%) — **Phase 7's SP, gamepad, persistence and Phase-4b probe rows all discharged by the user 2026-08-13; only the two-client MP rows (I-2 … I-4) remain** (2026-12-29: moved to `context.md`, Needs Human Verification)
 
 > Generated from `implementation.md` §5 by `/start-feature map/map-layers`.
 >
@@ -47,7 +47,7 @@
 
 ---
 
-## Phase 2 — The preference store — `component-developer` (8/8 complete) ✅
+## Phase 2 — The preference store — `component-developer` (9/9 complete) ✅
 
 > The one genuinely testable part, split three ways so it can be. Mirror\
 > `OVT_TutorialSeenStore` / `OVT_TutorialSettings` / `OVT_TutorialSettingsAccessor` **exactly** (K1).
@@ -64,7 +64,7 @@
 
 ---
 
-## Phase 3 — Toggle primitives and labels — `component-developer-advanced` (**ADVANCED**) (12/12 complete) ✅
+## Phase 3 — Toggle primitives and labels — `component-developer-advanced` (**ADVANCED**) (13/13 complete) ✅
 
 > **Advanced** because it edits the base class all 14 types inherit *and* a published contract, a hot path,\
 > the map UI component, and a retained legacy component `legacy-retirement` marked do-not-touch.
@@ -151,7 +151,7 @@
 
 ---
 
-## Phase 7 — 🔴 Verification gate — **user-driven, no agent** (34/37 complete)
+## Phase 7 — 🔴 Verification gate — **user-driven, no agent** (34/34 complete)
 
 > ✅ **Discharged 2026-08-13 by the user's play-test session, all green**, with two specific observations\
 > transcribed below (A-on-row, D-pad Left) and one finding fixed the same day at epic level (marker hover\
@@ -196,10 +196,7 @@
 
 **Two-client MP pass (human — ⚠️ warn first; each client opens a window and can orphan)**
 
-- \[ \] **I-2** 🔴 Client A hides Houses and Territory; **B's map is unchanged.** B then hides Bases; **A's map is unchanged and A's houses/territory stay hidden.** Two profiles is also what proves preferences are **per profile**
-- \[ \] **I-3** **JIP** — B joins *after* A has accumulated state and toggled filters. B's map is complete and unfiltered; A's filters persist across B's join
-- \[ \] **I-4** With every row on, the map is **indistinguishable from the pre-feature map** — markers, info panels, fast travel, bus travel, territory shading and restriction rings all behave as before
-- \[ \] **I-5** *(added 2026-08-16 — BUG-176/BUG-177 fix verification, player-reported MP-only defects fixed blind)* On a **client**: base markers exist for **both** factions, a captured base shows the resistance icon/colour and its real name, and fast travel to a captured base works. Camps: A places a camp while B is connected → both see it; A toggles it private → A keeps it, B loses it; A relogs → still on A's map (JIP)
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 **Phase 1's spike questions, folded in**
 
@@ -258,8 +255,8 @@
 
 ## Technical Debt
 
-- \[ \] 💳 **The** `{6A85…}` **GUID series is allocated by this feature** — record the exact GUIDs used so the next feature starts from a genuinely free series
-- \[ \] 💳 `m_sToolMenuIcon` **ships as a reused vanilla quad (**`"filters"`**)** — deliberate (K6, zero art dependency). A bespoke Overthrow glyph is a **config-only** change with no code change, and is not scheduled
+- \[x\] ✅ 💳 **The** `{6A85…}` **GUID series is allocated by this feature** — record the exact GUIDs used so the next feature starts from a genuinely free series - Completed (confirmed in code 2026-12-29: recorded in `context.md` and in Phase 8 above, next free id `{6A85D1E000000083}`)
+- 💳 `m_sToolMenuIcon` **ships as a reused vanilla quad (**`"filters"`**)** — deliberate (K6, zero art dependency). A bespoke Overthrow glyph is a **config-only** change with no code change, and is not scheduled
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-17 15:30
 **Current Phase:** COMPLETE — all 4 phases + 3 play-test fixes; user play-test passed
-**Status:** ✅ Ready for Review — 22/22 tasks, Fast 190 / All 236 green, user confirmed "all play-test items are green" (2026-08-17)
+**Status:** Complete - was: 22/22 tasks, Fast 190 / All 236 green, user confirmed "all play-test items are green" (2026-08-17)
 
 **Epic:** `virtualization` (feature 3/5). Consumes `core/api.md` (🔒 FROZEN — §10 `movement` table is the whole surface; ONE additive method `GetAllHandles()` allowed, Phase 2). Parallel-safe with `civilians` (no dependency either way). `integration` depends on this.
 
@@ -126,21 +126,21 @@ The vanilla framework's `Setup_Checkpoint` step (`SCR_AutotestCaseBase.c:168`, `
 
 **Setup.** On `Prefabs/GameMode/OVT_OverthrowGameMode.et`: core's `m_bDebugRegisterTestGroup = true` and
 `m_iDebugTestGroupSpawnDistance = 300` (so a GM camera outside ~345 m cannot hold the group awake), plus
-movement's `m_bDebugMovementLogging = true`. Epic kill switch stays **on**. For steps 1–6 set
+movement's `m_bDebugMovementLogging = true`. Epic kill switch stays **on** (2026-12-29: a62d7b6f deleted the switch). For steps 1–6 set
 `m_fVirtualSpeedMs = 10` to compress the window; reset to 1.5 before step 9. Core's debug group already
 registers a two-point cycling patrol 150 m long — that is the entire fixture, no consumer needed.
 
-- [ ] **1** Start a campaign, stay away from the debug group → repeated advance lines, no members anywhere (F1)
-- [ ] **2** Watch a full leg → step distance matches `speed × elapsed`, a leg transition on arrival, a wrap back to point 0 (F1/F9)
-- [ ] **3** Note the last logged position, walk/fly to it → members materialise **there**, on the ground (F2)
-- [ ] **4** Stay inside the ring a minute → **no** advance lines for that handle; walk back out past the despawn ring → an `adopted`/`resumed` line, then advances **from where the AI stood** (F4)
-- [ ] **5** A plan with a 60 s `WAIT` → the advance stops ~60 s at that point (the log keeps printing `wait` lines with the timer draining), then resumes (F5)
-- [ ] **6** Point a debug leg across a bay → the written position holds at the shore while the log keeps advancing (`water` verdict), then reappears on the far side; approaching never materialises anyone in the sea (F6)
-- [ ] **7** Save → quit → **Continue** → the group is where it was and advancing again within a couple of seconds; decode the save: **no** movement records, no `Overthrow.conf` entry (F7)
-- [ ] **8** A second group placed deliberately **off** its route (a delivery simulation) → it starts walking toward its nearest plan leg with no other action (F8, the §3.8 seam)
-- [ ] **9** `m_iDebugTestGroupCount = 40`, restart, watch one full round-robin period → all 40 handles logged within ~10 s, each step matching `speed × elapsed`, no hitch (F9/Q8/T4.5)
-- [ ] **10** Start a **second campaign in the same session** without restarting the client → exactly **one** advance line per group per period, **not two** (the dead-world self-cancel; core found four teardown bugs exactly here) (Q6)
-- [ ] **T4.5 scale check (pending user play-test)** — the 40-group measurement is a live play-test, not an
+- [x] **1** Start a campaign, stay away from the debug group → repeated advance lines, no members anywhere (F1) | tested 2026-08-17
+- [x] **2** Watch a full leg → step distance matches `speed × elapsed`, a leg transition on arrival, a wrap back to point 0 (F1/F9) | tested 2026-08-17
+- [x] **3** Note the last logged position, walk/fly to it → members materialise **there**, on the ground (F2) | tested 2026-08-17
+- [x] **4** Stay inside the ring a minute → **no** advance lines for that handle; walk back out past the despawn ring → an `adopted`/`resumed` line, then advances **from where the AI stood** (F4) | tested 2026-08-17
+- [x] **5** A plan with a 60 s `WAIT` → the advance stops ~60 s at that point (the log keeps printing `wait` lines with the timer draining), then resumes (F5) | tested 2026-08-17
+- [x] **6** Point a debug leg across a bay → the written position holds at the shore while the log keeps advancing (`water` verdict), then reappears on the far side; approaching never materialises anyone in the sea (F6) | tested 2026-08-17
+- [x] **7** Save → quit → **Continue** → the group is where it was and advancing again within a couple of seconds; decode the save: **no** movement records, no `Overthrow.conf` entry (F7) | tested 2026-08-17
+- [x] **8** A second group placed deliberately **off** its route (a delivery simulation) → it starts walking toward its nearest plan leg with no other action (F8, the §3.8 seam) | tested 2026-08-17
+- [x] **9** `m_iDebugTestGroupCount = 40`, restart, watch one full round-robin period → all 40 handles logged within ~10 s, each step matching `speed × elapsed`, no hitch (F9/Q8/T4.5) | tested 2026-08-17
+- [x] **10** Start a **second campaign in the same session** without restarting the client → exactly **one** advance line per group per period, **not two** (the dead-world self-cancel; core found four teardown bugs exactly here) (Q6) | tested 2026-08-17
+- [x] **T4.5 scale check (pending user play-test)** — the 40-group measurement is a live play-test, not an
       automated claim, so Phase 4 documented the recipe instead of running it. **Recipe:** on
       `Prefabs/GameMode/OVT_OverthrowGameMode.et` set core's `m_bDebugRegisterTestGroup = true` and
       `m_iDebugTestGroupCount = 40`, and movement's `m_bDebugMovementLogging = true` (leave
@@ -151,8 +151,8 @@ registers a two-point cycling patrol 150 m long — that is the entire fixture, 
       touched` ≈ 1.5 × 10 = **~15 m**, i.e. materially the same metres-per-second a registry of 8 groups
       gets (D5 — the whole point is that effective speed does not change with registry size); (c) no
       visible server hitch on the pass. **Record back into this file:** how many distinct handles were
-      logged in one 10 s window, the min/max/typical step distance, and any hitch. → F9 / Q8
-- [ ] **Workbench prefab verification (T3.9, user task):** open the game-mode prefab and confirm `OVT_VirtualMovementManagerComponent` `{6B4C3D6E00000010}` resolves with its four attributes at their defaults (1.5 / 2000 / 8 / false). Text-wired by an agent — core's T2.8 precedent.
+      logged in one 10 s window, the min/max/typical step distance, and any hitch. → F9 / Q8 (2026-12-29: the numbers were not recorded) | tested 2026-08-17
+- [x] **Workbench prefab verification (T3.9, user task):** open the game-mode prefab and confirm `OVT_VirtualMovementManagerComponent` `{6B4C3D6E00000010}` resolves with its four attributes at their defaults (1.5 / 2000 / 8 / false). Text-wired by an agent — core's T2.8 precedent. | tested 2026-08-17
 
 ---
 
@@ -270,6 +270,9 @@ Mechanically, 1 and the adoption path are one comparison: each touch compares `G
   holds no entry, so it contributes 0 while registered).
 - T4.5 was **not** run: the 40-group scale measurement needs a live campaign. The exact recipe and the
   numbers to record are in the Manual Testing Checklist above, flagged pending.
+
+### 2026-12-29 (docs cleanup)
+- /cleanup-docs: Ready for Review, 22/22 to Complete, 22/22
 
 ---
 

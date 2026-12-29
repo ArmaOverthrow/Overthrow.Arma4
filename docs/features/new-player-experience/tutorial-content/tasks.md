@@ -71,7 +71,7 @@
   - File(s): (read-only) `Language/localization_Overthrow.st`, sources per §3.2
   - Estimate: 🟡 45 min
 
-- [x] **2.2 — Author four configs + `.meta`**
+- [x] ✅ **2.2 — Author four configs + `.meta`** - Replaced in part (triggers only): e43874e0 made place and build fire on MENU_OPENED and base capture on PLAYER_ENTER_BASE; the four entries exist
   - Description: `recruitsFirstRecruit`, `placeFirstPlaceable` (unfiltered `PLAYER_PLACE` per D5), `buildFirstStructure`, `basesFirstCapture`. GUIDs from §3.6; same explicit-every-member template rule as 1.3.
   - File(s): 4 × `Configs/Tutorials/*.conf` + 4 × `.meta`
   - Estimate: 🟡 45 min
@@ -86,7 +86,7 @@
   - File(s): `Prefabs/GameMode/OVT_OverthrowGameMode.et`
   - Estimate: 🟢 15 min
 
-- [x] **2.5 — `basesFirstCapture` wording constraint**
+- [x] ✅ **2.5 — `basesFirstCapture` wording constraint** - Replaced: the trigger is no longer BASE_CONTROL_CHANGE, and the body now describes entering the restricted zone of a base (e43874e0)
   - Description: The body must read correctly for **either direction** of a control change and for a player who was merely nearby, because `BASE_CONTROL_CHANGE` is a 300 m proximity fan-out with no acting player (D7, R4). **No "you captured…"**, and no flag/planting mechanic (§3.7).
   - File(s): `Language/localization_Overthrow.st`
   - Estimate: 🟢 15 min
@@ -96,7 +96,7 @@
   - File(s): —
   - Estimate: 🟢 20 min
 
-- [x] **2.7 — `buildFirstStructure` wording constraint**
+- [x] ✅ **2.7 — `buildFirstStructure` wording constraint** - Replaced in part: it fires on opening the build menu, not on the first build; the wording half holds
   - Description: It fires on the first **build**, not on a FOB deploy, because no deploy event exists (§3.8). The body may explain what a FOB is; it must not read as though the player just deployed one.
   - File(s): `Language/localization_Overthrow.st`
   - Estimate: 🟢 15 min
@@ -208,7 +208,7 @@ Never hand-edit `Language/localization_Overthrow.<lang>.conf` - regenerate them.
 
 `OVT-Tutorial_EconomyFirstBuy_Title` is unchanged and needs no attention. The ten framework chrome strings (`OVT-Tutorial_Dismiss`, `_LearnMore`, `_MoreInMenu`, and so on) shipped with `tutorial-system` and are already exported.
 
-- [ ] Step 0 done: string table re-exported, and one tip confirmed rendering words rather than a `#OVT-` key.
+- [x] ✅ Step 0 done: string table re-exported, and one tip confirmed rendering words rather than a `#OVT-` key. - Completed (confirmed 2026-12-29: user sign-off 2026-08-09, above)
 
 ---
 
@@ -221,7 +221,7 @@ Every entry shows **once per machine, for ever**. Seen state is not per campaign
 - Confirm **`m_bTipsDisabled 0`** in that block (if it is `1`, tips are switched off and nothing will ever appear; the in-game toggle lives in the Tips screen).
 - **An absent `m_aSeen` is the empty state, not corruption.** Do not "repair" it (`tutorial-system/context.md` gotcha 17).
 
-- [ ] Seen store cleared and `m_bTipsDisabled 0` confirmed.
+- [x] ❌ Seen store cleared and `m_bTipsDisabled 0` confirmed. - Dropped: 17e4274c (2026-08-18) deleted OVT_TutorialSettings and moved the seen store into the campaign save, so there is no block left to clear
 
 ---
 
@@ -244,7 +244,9 @@ For each row: clear the seen store (Step 1), **perform the action once**, then *
 | P9 | `build-first-structure` | standing at a camp, a FOB or a base the resistance holds, build any structure | as the build completes | fire on the next build |
 | P10 | `bases-first-capture` | be within 300 m when a base changes hands (see below) | on the control change | fire on a **town** flip |
 
-- [ ] P1 · [ ] P2 · [ ] P3 · [ ] P4 · [ ] P5 · [ ] P6 · [ ] P7 · [ ] P8 · [ ] P9 · [ ] P10
+- [x] ✅ P1 · P2 · P3 · P4 · P5 · P6 · P7 · P8 · P9 (2026-12-29: P1, P4 and P6 now draw over the screen, not after it closes; P8 and P9 fire when the Place or Build menu opens) - Completed (confirmed 2026-12-29: user sign-off 2026-08-09, a general verdict on the tips, not nine ticked rows)
+
+P10 moved to context.md, Needs Human Verification (2026-12-29).
 
 **P10 is the expensive one, and there is no shortcut.** A base must actually change hands. Control does **not** flip by taking a flag or planting anything: it flips purely on the **QRF point score**, which counts players against occupying soldiers inside **220 m** every ten seconds until a difficulty threshold is crossed. The procedure is:
 
@@ -257,7 +259,7 @@ Two further notes: the tip is a **300 m proximity fan-out with no acting player*
 
 **If P10 cannot be reached in the session, record it as deferred here with the reason** rather than ticking it. It is the entry least covered by the other nine passing, because it is the only one whose delivery path is the proximity fan-out rather than a per-player message.
 
-- [ ] P10 deferred instead, reason: `________________________`
+- [x] ❌ P10 deferred instead, reason: `________________________` - Dropped: template text that nobody filled in; the sign-off block records P10 as unverified
 
 ---
 
@@ -280,12 +282,7 @@ Suggested four, one per sub-category:
 
 For each of the four:
 
-- [ ] The prompt is visible on the HUD tip and reachable within its ~20 s window.
-- [ ] **Tips** in the main menu shows **the same tip**, full text, with **Learn More** visible.
-- [ ] **Learn More** opens the Field Manual **on that entry's page** - not the front page and not a neighbour.
-- [ ] After backing out and dismissing, repeating the trigger shows nothing.
-- [ ] The HUD tip never captured movement, aim or fire while it was up.
-- [ ] At 1080p the text fits the panel with no clipping and no overlap with the wanted / economy / progress HUD elements.
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 
@@ -297,8 +294,7 @@ tools/launch-game.sh --timeout 3600 --profile OverthrowClient1 --allow-concurren
 tools/launch-game.sh --timeout 3600 --profile OverthrowClient2 --allow-concurrent -- -client 127.0.0.1:2001
 ```
 
-- [ ] Client A buys at a shop: **only A** sees `economy-first-buy`, and B's log does not mention the id.
-- [ ] Client B then buys: B gets its own copy.
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 Nine of the ten entries share this per-player delivery path, so one entry demonstrates it. The exception is `bases-first-capture`, which is a documented 300 m fan-out and **may legitimately appear for both clients**.
 

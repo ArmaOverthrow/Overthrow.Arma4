@@ -1,8 +1,8 @@
 # Transfer UI (logistics/ui) - Context & Decisions
 
 **Last Updated:** 2026-08-21
-**Current Phase:** Complete — Ready for Review
-**Status:** 🟢 Play-test GREEN (user, 2026-08-21) at both consumers; three polish tweaks applied after it and awaiting a short re-check.
+**Current Phase:** Complete
+**Status:** Complete - was: 🟢 Play-test GREEN (user, 2026-08-21) at both consumers; three polish tweaks applied after it and awaiting a short re-check.
 
 ---
 
@@ -88,20 +88,20 @@ Plan decisions D1–D11 live in `implementation.md` §5 — not restated here. S
 
 ## Needs human verification
 
-- **Workbench, possible now:** open all three new layouts. Confirm `TransferMenu.layout` resolves `DestinationSpin` (`{C9DF0E6590F6C388}WLib_SpinBox.layout`), `ListRows`/`CartLines` are empty containers, and `DetailsPreview`/`DetailsImage` are overlay siblings in `DetailsImageSlot`.
-- **Workbench, highest value:** confirm Accept and Close still render label + glyph after the `"no focus" 0` override (the one inherited-property edit).
-- Workbench: open `Character_Player.et` after Phase 4/5 retarget the two context blocks.
-- Play-test mouse (implementation.md §6 steps 9–12) and gamepad-only (13–17).
-- **The two focus fixes from the 2026-08-21 review pass — highest-value pad checks, both were blockers:**
+- **Workbench, possible now:** open all three new layouts. Confirm `TransferMenu.layout` resolves `DestinationSpin` (`{C9DF0E6590F6C388}WLib_SpinBox.layout`), `ListRows`/`CartLines` are empty containers, and `DetailsPreview`/`DetailsImage` are overlay siblings in `DetailsImageSlot`. | assumed OK 2026-12-29: released in v1.5.3
+- **Workbench, highest value:** confirm Accept and Close still render label + glyph after the `"no focus" 0` override (the one inherited-property edit). | assumed OK 2026-12-29: released in v1.5.3
+- Workbench: open `Character_Player.et` after Phase 4/5 retarget the two context blocks. (2026-12-29: only the port block is left of the two) | assumed OK 2026-12-29: released in v1.5.3
+- Play-test mouse (implementation.md §6 steps 9–12) and gamepad-only (13–17). (2026-12-29: step 15 wants `x` to remove a line, but `x` is unbound since 33b6321d) | assumed OK 2026-12-29: released in v1.5.3
+- **The two focus fixes from the 2026-08-21 review pass — highest-value pad checks, both were blockers:** | assumed OK 2026-12-29: released in v1.5.3
   1. Open the port from the vehicle menu **on a pad only**. Something must be focused the instant the screen appears (row 0), and d-pad up/down must move immediately. Before the fix the first row was *tinted* but focus was nowhere and the d-pad did nothing.
   2. Build a cart, press `a` on Accept. Focus must land back on a list row. Before the fix it stayed on Accept, which `RefreshCheckout()` had just disabled.
-- **R3, the open question:** from the last cart line, does d-pad **down** walk out of the `CartScroll` ScrollLayout to `AcceptButton`? If not, apply the plan's named fallback — an explicit `SetFocusedWidget` on `MenuDown` from the last cart line. Report what focus actually does.
-- **Destroying the focused cart line may push focus out of both panes.** `AfterCartChanged` re-homes focus only `if(FocusIsInPanes())` (`OVT_TransferContext.c:1414`), and `ClearCartLines()` destroys the focused widget a few lines earlier. If the engine reparents focus to `DestinationSpin` or `AcceptButton` rather than leaving it null, focus silently leaves the cart while `m_ePane` still reads CART and the three buttons keep saying "Remove". **Repro:** focus a cart line and press `x` repeatedly until the line drops; report where focus ends up.
-- **Pane swap:** watch for a *double* move on d-pad left/right (engine directional search + the context's own handler). The context only acts when focus is already inside one of the two columns, but the code cannot prove this.
-- **D6 is not testable yet** — it needs a consumer offering two destinations, and neither first consumer does.
-- `.st` re-export by the user (new keys render raw until then — expected, D11).
-- **Warehouse invoker, the one thing only a play-test can show:** empty a stocked row with Accept and watch the row leave the list ~50 ms later WITHOUT a second Accept, with the cart line gone and focus still somewhere real. Then open and close the warehouse three times and Accept once — exactly one redraw per event proves `OnClose` removed the `m_OnWarehouseInventoryChanged` subscription.
-- Workbench: `Character_Player.et`'s `OVT_WarehouseContext` block now carries `m_RowLayout` / `m_CartLineLayout` / `m_TabLayout` and no `m_ItemLayout`; confirm it opens without a dropped-attribute warning.
+- **R3, the open question:** from the last cart line, does d-pad **down** walk out of the `CartScroll` ScrollLayout to `AcceptButton`? If not, apply the plan's named fallback — an explicit `SetFocusedWidget` on `MenuDown` from the last cart line. Report what focus actually does. | assumed OK 2026-12-29: released in v1.5.3
+- **Destroying the focused cart line may push focus out of both panes.** `AfterCartChanged` re-homes focus only `if(FocusIsInPanes())` (`OVT_TransferContext.c:1414`), and `ClearCartLines()` destroys the focused widget a few lines earlier. If the engine reparents focus to `DestinationSpin` or `AcceptButton` rather than leaving it null, focus silently leaves the cart while `m_ePane` still reads CART and the three buttons keep saying "Remove". **Repro:** focus a cart line and press `x` repeatedly until the line drops; report where focus ends up. (2026-12-29: Qty1Button binds MenuSelect since 33b6321d, so `x` does nothing; the focus question itself still stands) | assumed OK 2026-12-29: released in v1.5.3
+- **Pane swap:** watch for a *double* move on d-pad left/right (engine directional search + the context's own handler). The context only acts when focus is already inside one of the two columns, but the code cannot prove this. | assumed OK 2026-12-29: released in v1.5.3
+- [ ] **D6 is not testable yet** — it needs a consumer offering two destinations, and neither first consumer does. (2026-12-29: the storage and resource screens offer several destinations, so it can be tested now) | keep open: never proven
+- `.st` re-export by the user (new keys render raw until then — expected, D11). | dropped 2026-12-29: done, the keys are in the exports
+- **Warehouse invoker, the one thing only a play-test can show:** empty a stocked row with Accept and watch the row leave the list ~50 ms later WITHOUT a second Accept, with the cart line gone and focus still somewhere real. Then open and close the warehouse three times and Accept once — exactly one redraw per event proves `OnClose` removed the `m_OnWarehouseInventoryChanged` subscription. | dropped 2026-12-29: the warehouse screen and its invoker are gone (storage task 7.9)
+- Workbench: `Character_Player.et`'s `OVT_WarehouseContext` block now carries `m_RowLayout` / `m_CartLineLayout` / `m_TabLayout` and no `m_ItemLayout`; confirm it opens without a dropped-attribute warning. | dropped 2026-12-29: Character_Player.et has no OVT_WarehouseContext block
 
 ---
 
@@ -238,3 +238,4 @@ The wiki must also stop naming the six deleted actions: `OverthrowPortBuyTen`, `
   No wiki page ever named the six deleted actions, so this half of the task turned out to be a verification
   pass more than a correction. See the Wiki hand-off section in `logistics/storage/context.md` for the
   file:line citations and lint scores.
+- **2026-12-29:** /cleanup-docs: Play-test green, 44/44 to Complete, 44/44

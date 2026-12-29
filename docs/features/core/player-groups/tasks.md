@@ -212,20 +212,21 @@
 
 ## Technical Debt
 
-- [ ] 💳 **`OVT_PlayerData.IsOffline()` tests `id == 0` while disconnect sets `id = -1`** - Priority: Medium
+- [x] ✅ 💳 **`OVT_PlayerData.IsOffline()` tests `id == 0` while disconnect sets `id = -1`** - Priority: Medium - Completed (confirmed in code 2026-12-29: `IsOffline()` returns `id <= 0`, `Scripts/Game/Data/OVT_PlayerData.c:122-125`)
   - Belongs to `core/player-manager`. This feature deliberately does **not** consume it (D9) and says so in a code comment.
-- [ ] 💳 **`OVT_RecruitManagerComponent.FindRecruitEntity` mid-iteration removal hazard (`:1587`)** - Priority: Medium
+- [x] ✅ 💳 **`OVT_RecruitManagerComponent.FindRecruitEntity` mid-iteration removal hazard (`:1587`)** - Priority: Medium - Completed (confirmed in code 2026-12-29: stale ids are collected and removed after the loop, `OVT_RecruitManagerComponent.c:2241-2278`)
   - Belongs to `resistance/recruits`. Contained here by snapshotting ids (T6.7), not fixed.
-- [ ] 💳 **Vanilla-update check-list** — the three `modded class` overrides (`JoinSelectedGroup`/`AcceptInvite`, `RequestJoinGroup`, `MovePlayerToGroup`) each mirror a vanilla file:line and will break silently on a vanilla rewrite (R10). List them in `context.md`.
+- [x] ✅ 💳 **Vanilla-update check-list** — the three `modded class` overrides (`JoinSelectedGroup`/`AcceptInvite`, `RequestJoinGroup`, `MovePlayerToGroup`) each mirror a vanilla file:line and will break silently on a vanilla rewrite (R10). List them in `context.md`. - Completed (confirmed in code 2026-12-29: the table is in `context.md`, Vanilla-update check-list)
 
 ---
 
 ## Testing Tasks
 
-- [ ] **Logic tier** — `OVT_TEST_Logic_GroupRecruits` (T4.6), Fast group, every case proven able to fail
-- [ ] **Init tier** — manager-resolves assertion (T3.5), proven able to fail
-- [ ] **Manual, two clients on a dedicated server** — the 16 numbered steps in `implementation.md` §6 Verification Method are the procedure. Per-phase gates: P2 → 1, 5, 14 · P3 → 1, 9, 10, 14 · P4 → 2, 6, 7, 8, 9 · P5 → 3, 4, 12, 13, 16 · P6 → 11, 15
-- [ ] **Solo regression** — re-run steps 1-2 and 13 in single-player
+- [x] ✅ **Logic tier** — `OVT_TEST_Logic_GroupRecruits` (T4.6), Fast group, every case proven able to fail - Completed (confirmed in code 2026-12-29: copy of ticked T4.6, `OVT_TEST_Logic_GroupRecruits.c:124-543`)
+- [x] ✅ **Init tier** — manager-resolves assertion (T3.5), proven able to fail - Completed (confirmed in code 2026-12-29: copy of ticked T3.5, `OVT_TEST_InitSuite.c:1568`)
+- [x] ✅ **Manual, two clients on a dedicated server** — the 16 numbered steps in `implementation.md` §6 Verification Method are the procedure. Per-phase gates: P2 → 1, 5, 14 · P3 → 1, 9, 10, 14 · P4 → 2, 6, 7, 8, 9 · P5 → 3, 4, 12, 13, 16 · P6 → 11, 15 - Completed (confirmed in the docs 2026-12-29: dedicated-server play-test green 2026-08-06, `context.md`; the step 15 measurement stays open there)
+
+Solo regression: Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 

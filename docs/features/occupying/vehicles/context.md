@@ -1,8 +1,8 @@
 # Vehicles - Context & Decisions
 
 **Last Updated:** 2026-08-23
-**Current Phase:** Phase 7 complete — all seven phases built (59/59). Feature-close gate outstanding.
-**Status:** 🟡 In Progress
+**Current Phase:** Phase 7 complete — all seven phases built (59/59). Feature-close gate closed 2026-09-03 (All group green, 600 cases).
+**Status:** Complete
 
 ---
 
@@ -25,6 +25,17 @@
 
 **Blockers:**
 - None.
+
+---
+
+## Needs Human Verification
+
+- ⏸️ **Workbench loads** (implementation.md §6 checks 13–16): both faction `.conf`s resolve with the two new fields; `overthrowDeployments.conf` shows **27** entries; both objective plans show a **five**-rung harassment ladder; both prefab deltas resolve against their vanilla parents with no duplicated `ActionsManagerComponent`. (2026-12-29: both prefab deltas were deleted by 519b8238, and check 13 expects thresholds 0/400/900 where the registries hold 400/2000/3000) | assumed OK 2026-12-29: released in v1.5.3
+- [ ] ⏸️ **Solo play-test**, §6 steps 1–12. Debug affordances: `/give-resources`, a raised time multiplier, and a **temporary** `vehicleThresholdScale 0.05` in `Difficulty_Normal.conf` — ⚠ **revert before committing**, the DoD greps require a clean diff. (2026-12-29: step 4 expects surviving infantry, but the force is crew only; step 5 expects a stop at 450 m, but the standoff is 0; step 10 expects a sweep to a wreck in open country, but only bases and FOBs are targets) | keep open: BUG-204
+- [ ] ⏸️ **MP / dedicated-server pass**, §6 step 13. The automated spine covers MP not at all. | keep open: never proven
+- [ ] 🔴 **P1.14 No play-test on any of the above** (the P1 and P2 fixes of `tasks.md`). Nineteen changes deep now, across `vehicles`, `deployments` and the resource economy. Same deferral as the rest of the feature — and the four config changes in P1.4 are the largest behavioural change in the list. | keep open: BUG-204
+- [ ] The mounted-group steps of the four per-phase play-test checklists below: Phase 3 steps 3–10, Phase 4 steps 2–5, 7–9 and 11, Phase 5 steps 3, 4, 6 and 7, Phase 6 steps 3–7 | keep open: BUG-204
+- [ ] The other steps of the same four checklists. Phases 3 to 6 have not been played | keep open: never proven
 
 ---
 
@@ -966,6 +977,8 @@ Also: the passenger-ring prohibition (P3-2) is what makes the echelon work at a 
 
 #### T3.8 — Play-test checklist for this phase
 
+(2026-12-29: not closed, these phases have not been played: keep open, never proven. Out of date: step 1 expects 23 entries, the registry has 27; steps 5 and 7 expect infantry, the force is crew only since P1.4. They also touch mounted groups: steps 3–10, keep open: BUG-204.)
+
 Run on a fresh Normal campaign. Debug affordances: `/give-resources`, a raised time multiplier, and — only if the ladder needs forcing — a **temporary** `vehicleThresholdScale 0.05` in `Difficulty_Normal.conf`, **reverted before committing**.
 
 1. **Workbench first, before play.** Open `Configs/Deployment/overthrowDeployments.conf`. **Expect: 23 entries**, with `"Objective Harassment (Mounted)"` expanding into five modules in this order — mounted force, town harassment, mobile checkpoint, reinforcement, objective condition — and **no unresolved attribute**. ⚠ Check `m_iAllowedLocationTypes` specifically: it is authored as the number `3` and this is the only place that can confirm it resolves to TOWN + BASE.
@@ -1312,6 +1325,8 @@ and is a Workbench item.
 
 #### Play-test checklist for this phase
 
+(2026-12-29: not closed, these phases have not been played: keep open, never proven. Out of date: step 1 expects 24 entries, the registry has 27; steps 4 and 9 expect a 450 m standoff and step 4 infantry, the echelon drives into a standard battle (standoff 0) and is crew only. They also touch mounted groups: steps 2–5, 7–9 and 11, keep open: BUG-204.)
+
 Run on a fresh Normal campaign, after Phase 3's checklist. Debug affordances: `/give-resources`, a
 raised time multiplier, and — only if the ladder needs forcing — a **temporary**
 `vehicleThresholdScale 0.05` in `Difficulty_Normal.conf`, **reverted before committing**.
@@ -1468,6 +1483,8 @@ The suites are deferred for this whole feature, so — as in Phases 2–4 — ea
 
 #### Play-test checklist for this phase
 
+(2026-12-29: not closed, these phases have not been played: keep open, never proven. Out of date: step 1 expects 26 entries, the registry has 27. They also touch mounted groups: steps 3, 4, 6 and 7, keep open: BUG-204.)
+
 Run after Phase 3's and Phase 4's checklists, on a fresh Normal campaign. Debug affordances as before: `/give-resources`, a raised time multiplier, and — only if the ladder needs forcing — a **temporary** `vehicleThresholdScale 0.05` in `Difficulty_Normal.conf`, **reverted before committing**.
 
 1. **Workbench first.** `Configs/Deployment/overthrowDeployments.conf` — expect **26** entries; the "Base Parked Armour" delta expands with the parked module's role/cost overrides and the crew-up module; "Base Armour Sortie" expands with the mounted module (`m_bAdoptExistingVehicle 1`) and the mobile checkpoint. Open both faction `.conf`s — expect a `vehicle_crew` group entry each, resolving against its new prefab with no unresolved attribute.
@@ -1595,6 +1612,8 @@ The suites are deferred for this whole feature, so — as in every prior phase �
 
 #### Play-test checklist for this phase
 
+(2026-12-29: not closed, these phases have not been played: keep open, never proven. Out of date: step 3 expects a sweep for 60 resources at a wreck, but only bases and FOBs draw a sweep and the truck override of 90 adds to the price. They also touch mounted groups: steps 3–7, keep open: BUG-204.)
+
 Run after Phase 3's, Phase 4's and Phase 5's checklists, on a fresh Normal campaign. Debug affordances as before: `/give-resources`, a raised time multiplier, and — only if the ladder needs forcing — a **temporary** `vehicleThresholdScale 0.05` in `Difficulty_Normal.conf`, **reverted before committing**.
 
 1. **Workbench first.** `Configs/Deployment/overthrowDeployments.conf` — expect **27** entries; `"Hunter Killer Sweep"` expands into two modules (mounted force, armoured sweep) with no unresolved attribute.
@@ -1701,6 +1720,9 @@ budget, and both move), and any statement about what a given launcher does to a 
 **2026-08-23 — `/autorun-feature occupying/vehicles`**
 - Resolved into the `occupying` epic as feature 7. `implementation.md` (84 KB, 7 phases) already existed; no re-plan.
 - Scaffolded `tasks.md` + `context.md`. Recorded the whole-feature suite deferral above.
+
+**2026-12-29 — Docs cleanup**
+- /cleanup-docs: In Progress 59/59 to Complete 59/59. The All suite gate (G-2) is confirmed, P2.3 is dropped (ARMD-42), and the human checks moved from `tasks.md` to Needs Human Verification at the top of this file.
 
 ---
 

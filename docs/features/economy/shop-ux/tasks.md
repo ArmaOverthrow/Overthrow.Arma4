@@ -78,7 +78,7 @@
 
 ## Phase 3: Server-authoritative sell ⚠️ ADVANCED (6/6 complete) ✅
 
-- [x] ✅ **3.1 `OVT_SellableItemScanner`**
+- [x] ✅ **3.1 `OVT_SellableItemScanner`** - Replaced (the cargo half only): `CollectCargoItems` has no caller; the trunk sale reads the storage ledger, `ExecuteSellLedger` (`OVT_ShopTransactionComponent.c:818`, logistics/storage)
   - Description: CollectUnequippedItems (PURPOSE_DEPOSIT), CollectCargoItems (SCR_VehicleInventoryStorageManagerComponent), IsEquipped chain — one impl for client + server
   - File(s): `Scripts/Game/Components/Economy/OVT_SellableItemScanner.c` (NEW)
   - Estimate: 🟡 Medium
@@ -88,7 +88,7 @@
   - File(s): `Scripts/Game/Components/Controller/OVT_ShopTransactionComponent.c` (NEW)
   - Estimate: 🔴 Large
 
-- [x] ✅ **3.3 Prefab + accessor registration**
+- [x] ✅ **3.3 Prefab + accessor registration** - Replaced (the accessor half only): core/controller-migration (819cb2fd) deleted `OVT_Global.GetShopTransactions()`; use `OVT_ControllerComponent<OVT_ShopTransactionComponent>.Get()`
   - Description: Add component to `OVT_OverthrowController.et` (fresh GUID) + `OVT_Global.GetShopTransactions()`
   - File(s): `Prefabs/GameMode/OVT_OverthrowController.et`, `Scripts/Game/Global/OVT_Global.c`
   - Estimate: 🟢 Small
@@ -194,12 +194,12 @@
   - File(s): see description
   - Estimate: 🟡 Medium
 
-- [x] ✅ **7.2 Alphabetical sort for port + warehouse**
+- [x] ✅ **7.2 Alphabetical sort for port + warehouse** - Replaced: d9be4d40 deleted `OVT_WarehouseContext.c`; the sort lives in `OVT_TransferContext.c:542`, which the port and storage contexts extend
   - Description: Reuse Phase 1 sort helper in both Refresh() methods
   - File(s): `Scripts/Game/UI/Context/OVT_PortContext.c`, `OVT_WarehouseContext.c`
   - Estimate: 🟢 Small
 
-- [x] ✅ **7.3 Warehouse "Take All"**
+- [x] ✅ **7.3 Warehouse "Take All"** - Replaced: logistics/ui (5150daf9) removed the button; the cart screen has `QtyAll` (`OverthrowTransferQtyAll`)
   - Description: Button beside 1/10/100; take RPC already accepts quantity
   - File(s): `Scripts/Game/UI/Context/OVT_WarehouseContext.c` + layout
   - Estimate: 🟢 Small
@@ -209,7 +209,7 @@
   - File(s): `Scripts/Game/UI/Context/OVT_RealEstateContext.c`
   - Estimate: 🟡 Medium
 
-- [x] ✅ **7.5 Warehouse stale-refresh fix**
+- [x] ✅ **7.5 Warehouse stale-refresh fix** - Replaced: `OVT_WarehouseContext` and `m_OnWarehouseInventoryChanged` are gone; `OVT_StorageContext.c:465-474` subscribes to the storage events
   - Description: Refresh on warehouse-data update (invoker pattern), not immediately after async ask
   - File(s): `Scripts/Game/UI/Context/OVT_WarehouseContext.c`
   - Estimate: 🟢 Small
@@ -238,8 +238,8 @@
 
 ## Technical Debt
 
-- [ ] 💳 **Int resource ids stay the wire format** — epic-level debt, explicitly out of scope (D7); `IsRegisteredResource` mitigates
-- [ ] 💳 **`RpcAsk_SellDrugs` has the same GetItems(PURPOSE_ANY) shape** — out of scope, separate work
+- 💳 **Int resource ids stay the wire format** — epic-level debt, explicitly out of scope (D7); `IsRegisteredResource` mitigates
+- 💳 **`RpcAsk_SellDrugs` has the same GetItems(PURPOSE_ANY) shape** — out of scope, separate work
 
 ---
 
@@ -247,7 +247,8 @@
 
 - [x] ✅ **Logic tier:** 5 new cases in `OVT_TEST_Logic_ShopUX.c`, each proven red once (2026-08-04)
 - [x] ✅ **Campaign tier:** OVT_TEST_Campaign_ShopUXSeams (4 claims), proven red once (2026-08-04)
-- [ ] **Manual play-test checklist** — implementation.md "Verification Method" steps A1–H26 (UI, MP/JIP, trunk action, equipped-item safety) — **human gate, not automatable**
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 

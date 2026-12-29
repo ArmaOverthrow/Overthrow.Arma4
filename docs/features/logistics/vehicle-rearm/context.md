@@ -1,8 +1,8 @@
 # logistics/vehicle-rearm - Context & Decisions
 
 **Last Updated:** 2026-09-01 23:40
-**Current Phase:** Phase 7 - Localization, help & wiki sync
-**Status:** 🟡 In Progress
+**Current Phase:** Complete, all 7 phases
+**Status:** Complete
 
 ---
 
@@ -19,7 +19,7 @@
 - ✅ Phase 6 (2026-09-01, parallel session): the civilian Mi-8 delta + price entry
 
 **What's Next:**
-- 🔄 Phase 7: localization (4 `.st` keys), help sync, review (Tests: **skipped** - docs/`.st` only)
+- Nothing. Phase 7 is done (localization, help sync, review)
 
 **Blockers:**
 - None
@@ -82,10 +82,11 @@ Per phase, see implementation.md §4/§7. Logic tier for pure rules; Init tier `
 
 ## Needs human verification
 
-- **MP, both branches of the quote reply.** Case F proves only the listen-host/SP short circuit (`ShouldRespondLocally` -> direct call). The wire branch (`Rpc(RpcDo_RearmQuote, ...)` to a remote owner) has no automated coverage at all - DoD play-test C-27/C-29 are the only proof it works.
-- **Two vehicles parked together** (DoD F1/§3.5): the quote's `RplId` filter and "a mismatch must not unsubscribe" are reasoned, not tested.
-- **The label flip within one cache window** after a nearby truck's stock changes (DoD C-27, 2 s).
+- [ ] **MP, both branches of the quote reply.** Case F proves only the listen-host/SP short circuit (`ShouldRespondLocally` -> direct call). The wire branch (`Rpc(RpcDo_RearmQuote, ...)` to a remote owner) has no automated coverage at all - DoD play-test C-27/C-29 are the only proof it works. | keep open: never proven
+- [ ] **Two vehicles parked together** (DoD F1/§3.5): the quote's `RplId` filter and "a mismatch must not unsubscribe" are reasoned, not tested. | keep open: never proven
+- **The label flip within one cache window** after a nearby truck's stock changes (DoD C-27, 2 s). | assumed OK 2026-12-29: released in v1.5.3
 - (plus the play-tests owed at the end)
+- [x] **Play-tests owed (human)** — LAV-25 repro; field rearm free with ledger ammo; buy path at garage/helipad/FOB; heli storage save/load; civ Mi-8 unlimited · ⏸️ | assumed OK 2026-12-29: released in v1.5.3
 
 ---
 
@@ -267,6 +268,9 @@ Every number in the new page was re-checked against the shipped code
 first `create_page` call, while `wikijs_connection_status` stayed healthy the whole time. That reads
 as a bad slug or a transient fault, not lost authentication. The retry, a plain `wikijs_create_page`
 call after `wikijs_create_nested_page` kept failing, landed clean with no orphan page left behind.
+
+### 2026-12-29 (docs cleanup)
+- /cleanup-docs: In Progress, 30/31 to Complete, 31/31 (closed by the user)
 
 ### 2026-09-01 (cross-phase review + help sync)
 - Review verdict: ship-ready. Fixed in main thread: (1) CollectRearmStores now prepends the vehicle's own store only when PlayerMayDrawFrom passes (locked-vehicle seam); (2) IsItemHiddenInInventory no longer caches a verdict derived past an unreadable ancestry level (out cacheable); (3) toast wording magazine(s)→item(s). INFO items accepted: stale-low label window (D3 trade), vehiclePriceMultiplier==0 degenerate, F3 second-holder + dedicated wire = play-test only.

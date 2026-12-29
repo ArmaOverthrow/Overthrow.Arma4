@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-04
 **Current Phase:** Phase 7 (live-session agent debug bridge) — planned, not started; core (Phases 1-6) complete
-**Status:** 🟡 Extension planned (core ✅ shipped 2026-08-01)
+**Status:** In Progress - was: Extension planned (core ✅ shipped 2026-08-01)
 **Epic:** dev-ops (feature #1 of 5 — foundational; nothing else in the epic starts until this lands)
 
 ---
@@ -117,6 +117,9 @@ No bash test framework — fixed manual checklist T1–T24 in `implementation.md
 ---
 
 ## Session Notes
+
+### 2026-12-29
+- /cleanup-docs: Extension planned 56/63 to In Progress 56/63
 
 ### 2026-08-01 21:45 — Phase 1 complete ✅ (+ tree fixed)
 - Phase 1 (15/15 tasks) done by advanced-tier agent; full evidence in `findings.md`; plan gate applied — see "✅ GATE APPLIED" block in implementation.md Phase 1

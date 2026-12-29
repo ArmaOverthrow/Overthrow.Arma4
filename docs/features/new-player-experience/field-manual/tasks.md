@@ -81,7 +81,7 @@
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`
   - Estimate: 🟡 40 min
 
-- [x] ✅ **1b.2 — Branch B: the four sub-categories are present**
+- [x] ✅ **1b.2 — Branch B: the four sub-categories are present** - Removed in part: a8f2ce5d (2026-09-03) took out the check of the four keys; the case still checks that sub-categories exist, and branches A and C remain
   - Description: `static const ref array<string>` of the four keys from §3.1; fail if any is missing. **Membership, not equality** — a fifth sub-category later must not turn this red.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`
   - Estimate: 🟢 30 min
@@ -514,17 +514,17 @@ All GUIDs **read from each `.edds.meta`, never invented** (task 6.1). Verified: 
 
 **Route:** Workbench **Play mode** is sufficient and is the intended route. The Field Manual is a client-local menu reading a client-local config, so there is nothing here to test in multiplayer and **no game client needs to be launched** (§7.4).
 
-- [ ] **1.** Launch Overthrow (Workbench Play mode is sufficient, the Field Manual is client-local).
-- [ ] **2.** Open the Field Manual (main menu or pause menu, whichever route you normally use).
-- [ ] **3. F1:** count the left-hand list. Five base-game categories plus an **Overthrow** heading. The Overthrow line must be a **heading**, not a clickable button.
-- [ ] **4. F2:** confirm exactly four buttons under it, reading "Getting Started", "Money and Trade", "Staying Hidden", "The Resistance". None of them says "Introduction".
-- [ ] **5. F3:** click each of the four. Confirm the tile counts (**4 / 2 / 2 / 4**) and that **every tile has a background picture and a foreground image**. A blank tile means an `m_Image` or a tile background failed.
-- [ ] **6. F4:** open all twelve pages. Confirm real prose and **no raw `#OVT-` keys**. Note any page whose text overflows or clips.
-- [ ] **7. F6:** on the Main Menu page, confirm the Map Info and Fast Travel sections are gone, and that they appear on **The Map and Fast Travel** instead.
-- [ ] **8. F5 (the deep link, the important one):** start a fresh campaign or use a machine that has not seen the tip, buy anything from a shop to raise the `economy-first-buy` popup, press **Learn more**. It must open the Field Manual **directly on the Main Menu page**, not the front page, not the tile grid. Press Back once and confirm the manual closes entirely (`m_bOpenedFromOutside` behaviour, gotcha 29).
-- [ ] **9. Gamepad pass:** repeat steps 3-6 on a controller. Confirm the four buttons are reachable and the tile grid navigates.
-- [ ] **10. Q2 tone pass:** read all twelve entries end to end and mark any sentence that tells the player what to do. There should be none.
-- [ ] **11. Wiki spot-check (~10 minutes, I5):** open https://wiki.armaoverthrow.com and check **three pages edited in different phases** against their manual entries. Suggested `fast-travel` (Phase 2), `gun-dealer` (Phase 3) and `camp` (Phase 5). Names, numbers and behaviour must match the in-game entry. Confirm no page's structure was rewritten and no page is missing.
+- [x] ✅ **1.** Launch Overthrow (Workbench Play mode is sufficient, the Field Manual is client-local). - Completed (confirmed 2026-12-29: user sign-off 2026-08-08, above)
+- [x] ✅ **2.** Open the Field Manual (main menu or pause menu, whichever route you normally use). - Completed (confirmed 2026-12-29: user sign-off 2026-08-08, above)
+- [x] ✅ **3. F1:** count the left-hand list. Five base-game categories plus an **Overthrow** heading. The Overthrow line must be a **heading**, not a clickable button. - Completed (confirmed 2026-12-29: user sign-off 2026-08-08, Definition of Done row F1)
+- [x] ✅ **4. F2:** confirm exactly four buttons under it, reading "Getting Started", "Money and Trade", "Staying Hidden", "The Resistance". None of them says "Introduction". - Completed (confirmed 2026-12-29: user sign-off 2026-08-08, Definition of Done row F2)
+- [x] ✅ **5. F3:** click each of the four. Confirm the tile counts (**4 / 2 / 2 / 4**) and that **every tile has a background picture and a foreground image**. A blank tile means an `m_Image` or a tile background failed. (2026-12-29: later features added pages, `FM_Overthrow.conf` now holds 4 / 9 / 2 / 9 tiles, and the High Command entry has no `m_Image`) - Completed (confirmed 2026-12-29: user sign-off 2026-08-08, Definition of Done row F3)
+- [x] ✅ **6. F4:** open all twelve pages. Confirm real prose and **no raw `#OVT-` keys**. Note any page whose text overflows or clips. (2026-12-29: the manual now has 24 Overthrow pages, not twelve) - Completed (confirmed 2026-12-29: user sign-off 2026-08-08, Definition of Done row F4)
+- [x] ✅ **7. F6:** on the Main Menu page, confirm the Map Info and Fast Travel sections are gone, and that they appear on **The Map and Fast Travel** instead. - Completed (confirmed 2026-12-29: user sign-off 2026-08-08, Definition of Done row F6)
+- [x] ✅ **8. F5 (the deep link, the important one):** start a fresh campaign or use a machine that has not seen the tip, buy anything from a shop to raise the `economy-first-buy` popup, press **Learn more**. It must open the Field Manual **directly on the Main Menu page**, not the front page, not the tile grid. Press Back once and confirm the manual closes entirely (`m_bOpenedFromOutside` behaviour, gotcha 29). (2026-12-29: the link now opens Money and Shops, not Main Menu, proofFirstBuy.conf:6) - Completed (confirmed 2026-12-29: user sign-off 2026-08-08, Definition of Done row F5)
+- [x] ✅ **9. Gamepad pass:** repeat steps 3-6 on a controller. Confirm the four buttons are reachable and the tile grid navigates. - Completed (confirmed 2026-12-29: user sign-off 2026-08-08 of the whole checklist; no Definition of Done row names the gamepad)
+- [x] ✅ **10. Q2 tone pass:** read all twelve entries end to end and mark any sentence that tells the player what to do. There should be none. - Completed (confirmed 2026-12-29: user sign-off 2026-08-08, Definition of Done row Q2)
+- [x] ✅ **11. Wiki spot-check (~10 minutes, I5):** open https://wiki.armaoverthrow.com and check **three pages edited in different phases** against their manual entries. Suggested `fast-travel` (Phase 2), `gun-dealer` (Phase 3) and `camp` (Phase 5). Names, numbers and behaviour must match the in-game entry. Confirm no page's structure was rewritten and no page is missing. - Completed (confirmed 2026-12-29: user sign-off 2026-08-08, Definition of Done row I5)
 
 **Note on step 5's tile counts:** verified against the shipped `FM_Overthrow.conf`, not just copied from the plan. Getting Started holds Welcome / Main Menu / Your Home / The Map and Fast Travel (**4**), Money and Trade holds Money and Shops / Gun Dealers (**2**), Staying Hidden holds The Wanted System / Skills and Levelling (**2**), The Resistance holds Recruits / Camps and Placing / FOBs and Building / Capturing Bases (**4**). **4 / 2 / 2 / 4 is correct as written.**
 

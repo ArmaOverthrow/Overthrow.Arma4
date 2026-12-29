@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-06 (MP play-test GREEN — feature COMPLETE)
 **Current Phase:** — none. Built, gate-verified and play-test-verified.
-**Status:** ✅ **COMPLETE.** Automated gates green (compile-check exit 0 · Fast 38 · All 66) **and the dedicated-server MP play-test passed with zero defects found** (user, 2026-08-06). The runtime gate the automated spine cannot reach is discharged.
+**Status:** Complete - was: Automated gates green (compile-check exit 0 · Fast 38 · All 66) **and the dedicated-server MP play-test passed with zero defects found** (user, 2026-08-06). The runtime gate the automated spine cannot reach is discharged.
 
 **Epic:** `core` (feature #6) · **Addresses:** GitHub issue **#147** (second half) + the MP play-test of 2026-08-06
 
@@ -34,7 +34,7 @@ The verification items previously listed below were superseded by this pass and 
 ---
 
 **Remaining housekeeping (not blocking — the feature is done):**
-- ⏸️ **One more Workbench localization export pass** — 2 Phase 6 keys (`OVT-Msg-GroupJoinRefusedFull`, `OVT-Msg-GroupAiBudgetExceeded`) are `.st`-only and, being notification presets, have **no code fallback**; they render as raw `#OVT-Msg-…` keys in the notification strip until exported. Both sit on rare paths (a join refused because the group filled up first; the AI-budget warning, which is dormant while the budget is 0), which is why the play-test would not have surfaced them. The 9 Phase 5 UI keys were already caught by the user's 21:52 export.
+- ⏸️ **One more Workbench localization export pass** — 2 Phase 6 keys (`OVT-Msg-GroupJoinRefusedFull`, `OVT-Msg-GroupAiBudgetExceeded`) are `.st`-only and, being notification presets, have **no code fallback**; they render as raw `#OVT-Msg-…` keys in the notification strip until exported. Both sit on rare paths (a join refused because the group filled up first; the AI-budget warning, which is dormant while the budget is 0), which is why the play-test would not have surfaced them. The 9 Phase 5 UI keys were already caught by the user's 21:52 export. (2026-12-29: both keys are in `Language/localization_Overthrow.en-us.conf`) | assumed OK 2026-12-29: released in v1.5.3
 - ⏸️ **The AI-density number is still unmeasured** — `MAX_SLAVE_AI_PER_GROUP` ships at **0 = disabled**, so nothing warns and nothing is capped. The knob, the warning notifications and the Logic-pinned arithmetic are all in place; only the number is missing. Procedure below. Worth doing if large shared groups ever become common.
 
 **Blockers:**
@@ -469,6 +469,9 @@ Plus one *deliberate non-override* to re-check: `RPC_ConfirmJoinPrivateGroup` (`
 
 *(running list — items an agent cannot verify; the user runs these)*
 
+- [ ] **§6 step 15 — THE AI-DENSITY MEASUREMENT (goal G11, task T6.2).** The procedure is in the Phase 6 gate below. | keep open: never proven
+- [x] **Solo regression** — re-run steps 1-2 and 13 in single-player | assumed OK 2026-12-29: released in v1.5.3
+
 - ⏸️ **Phase 1 confirm/refute the code-reading verdict** — two clients (A and B) on a **dedicated server**, both spawned, each open the player list → **Groups** tab. No instrumentation was shipped, so these are all naked-eye observations:
   1. **Tiles appear on both clients.** Expect **at least one tile per connected player** (plus possibly one stray empty group — see the verdict). Zero tiles on a client ⇒ the verdict is wrong and the fault is client-side registration (`SCR_AIGroup.RplLoad:2763-2772`); report the tile count on each client.
   2. **Tile contents.** Each tile shows a **callsign** ("Alpha-1"-style), a frequency, and a player count — **not** the owner's player name. That confirms the `SetName` finding (`OVT_SpawnLogic.c:878`). If names *do* appear, say so; the finding is wrong.
@@ -650,3 +653,6 @@ Plus one *deliberate non-override* to re-check: `RPC_ConfirmJoinPrivateGroup` (`
 - Explicitly included the highest-risk uncovered case: **a group leader with joined players and recruits disconnecting** → new leader promoted, and that new leader had command of the group's recruits. That exercises leader promotion, recruit ownership and the T6.3 disconnect pull-out simultaneously — the scenario R9 called a grief vector and the one the automated spine cannot touch at all.
 - Feature marked **COMPLETE**. Remaining items are housekeeping only: one Workbench export for 2 notification keys with no code fallback, and the optional AI-density measurement (budget still shipped at 0 = disabled).
 - Nothing was changed in code by this session — the play-test found nothing to fix.
+
+### 2026-12-29 — Doc cleanup
+- /cleanup-docs: Complete, 31/31 to Complete, 31/31

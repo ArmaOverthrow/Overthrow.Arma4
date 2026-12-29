@@ -4,7 +4,7 @@
 **Progress:** 73/73 tasks complete (100%)
 
 > Phases 2, 7 and 9 are **ADVANCED** (`component-developer-advanced`). Task numbering matches `implementation.md` §4.
-> Phases 1-8 shipped 2026-08-14 (57/57). **Phase 9 is a post-ship extension** and is the only outstanding work.
+> Phases 1-8 shipped 2026-08-14 (57/57). **Phase 9 is a post-ship extension** and is complete too (16/16).
 
 ---
 
@@ -325,7 +325,7 @@
 
 ---
 
-## Phase 9: Buy equipped recruits at the tent (0/16 complete) — `component-developer-advanced` ⚠️ ADVANCED
+## Phase 9: Buy equipped recruits at the tent (16/16 complete) ✅ — `component-developer-advanced` ⚠️ ADVANCED
 
 > Post-ship extension. T9.12 → `ui-developer`, T9.16 → `help-docs-sync`. GUID series continues at `{6B4C00000000007X}` (01-6E consumed).
 
@@ -428,7 +428,7 @@
 
 ## Technical Debt
 
-- (none yet)
+- *(follow-up, optional)* Live status-icon refresh in roster rows (invoker on `OVT_RecruitCommandComponent`). The rows read the flags at build time (`OVT_RecruitsContext.c:397-405`).
 
 ---
 
@@ -440,13 +440,13 @@
 
 ### Discovered New Tasks
 - [x] ✅ **Deferred regression gate** — All group run 2026-08-14 after the user's session ended: **159/159 green, exit 0**.
-- [ ] **Workbench localization re-export** (user) — 24 new `.st` items; tutorials/Field Manual/reasons render raw `#OVT-…` keys until then.
-- [ ] **Manual play-test pass** — per-phase checklists in context.md session notes + implementation.md §6 steps 1–22 (groups, roster pad-nav, map layer, swap invariant, MP/JIP, save/continue).
-- [ ] *(follow-up, optional)* Live status-icon refresh in roster rows (invoker on `OVT_RecruitCommandComponent`); BUG-167 dialog count fix.
+- [x] ✅ **Workbench localization re-export** (user) — 24 new `.st` items; tutorials/Field Manual/reasons render raw `#OVT-…` keys until then. - Completed (confirmed in code 2026-12-29: context.md session note 2026-08-15; keys in `localization_Overthrow.en-us.conf:943` and `:1221`)
+- [x] ✅ **Manual play-test pass** — per-phase checklists in context.md session notes + implementation.md §6 steps 1–22 (groups, roster pad-nav, map layer, swap invariant, MP/JIP, save/continue). - Completed (confirmed 2026-12-29: context.md session note 2026-08-15, "Play-test PASSED (all green, user-attested)")
+- [x] ✅ *(follow-up, optional)* BUG-167 dialog count fix. - Completed (confirmed in code 2026-12-29: `docs/bugs/BUG-167.md` closed by 2ccc0a4d; its record says the player-groups wiki page still has the old wording). The other half of this line, the live status-icon refresh, is under Technical Debt.
 
 ### Planned (2026-08-14) — Phase 9, post-ship extension
-- [ ] **Phase 9 (T9.1–T9.16)** — buy a recruit at the tent with one of your own saved loadouts already applied, priced from the shop catalog × a server-configurable convenience fee (default 1.5). Plan: implementation.md §P9.1–P9.9, D17–D23, R12–R17, DoD F13–F18 / Q10–Q14 / play-test steps 23–29.
-- [ ] **File the AI-regroup bug** discovered while planning it (see Bugs & Issues above) — not fixed by Phase 9.
+- [x] ✅ **Phase 9 (T9.1–T9.16)** — buy a recruit at the tent with one of your own saved loadouts already applied, priced from the shop catalog × a server-configurable convenience fee (default 1.5). Plan: implementation.md §P9.1–P9.9, D17–D23, R12–R17, DoD F13–F18 / Q10–Q14 / play-test steps 23–29. - Completed (confirmed in code 2026-12-29: the 16 ticked boxes of Phase 9; `OVT_BuyEquippedRecruitAction` on `OVT_RecruitmentTent.et:160`, quote and buy RPCs at `OVT_RecruitCommandComponent.c:798` and `:852`)
+- [x] ✅ **File the AI-regroup bug** discovered while planning it (see Bugs & Issues above) — not fixed by Phase 9. - Completed (confirmed 2026-12-29: filed as `docs/bugs/BUG-171.md`, closed 2026-09-03, did not reproduce)
 
 ---
 

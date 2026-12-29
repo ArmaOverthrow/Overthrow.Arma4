@@ -47,7 +47,7 @@
   - File(s): `Scripts/Game/Tests/TestSuites/Logic/OVT_TEST_Logic_ObjectiveScaling.c` (new)
   - Estimate: 1 h
 
-- [x] **T1.8 Init-tier: the difficulty inversion**
+- [x] **T1.8 Init-tier: the difficulty inversion** - Removed (2026-12-29): the case file was deleted by the unit test audit, a8f2ce5d (2026-09-03)
   - Description: Five shipped presets load and `objectiveSabotageMissionsRequired` is non-increasing Easy → Insane with at least one strict step (G11).
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`
   - Estimate: 1 h
@@ -66,7 +66,7 @@
   - File(s): `Scripts/Game/GameMode/Objectives/OVT_ObjectiveSelection.c`, `.../OVT_ObjectivePhaseRules.c` (new)
   - Estimate: 3 h
 
-- [x] **T2.2 Records and enums**
+- [x] **T2.2 Records and enums** - Replaced in part (2026-12-29): `OVT_EObjectivePhase` is gone, a phase is an authored name now (objectives T7.1-T7.3). The other records remain in `OVT_ObjectiveRecords.c`
   - Description: `OVT_EObjectiveKind`, `OVT_EObjectivePhase`, `OVT_ObjectiveRecord`, `OVT_ObjectiveFOBRecord`, `OVT_ObjectiveBlacklistEntry`. ⚠ Enum integers ride the GM snapshot from Phase 8 — never renumber.
   - File(s): `Scripts/Game/GameMode/Objectives/` (new)
   - Estimate: 1 h
@@ -255,12 +255,12 @@
   - File(s): `Configs/Deployment/`, `docs/features/occupying/counter-attacks/context.md`
   - Estimate: 1.5 h
 
-- [x] **T5.8 Director wiring: `TickHarassment()`**
+- [x] **T5.8 Director wiring: `TickHarassment()`** - Replaced (2026-12-29): `OVT_SendDeploymentObjectiveOperation.c:100` does it (objectives T4.2, T4.8)
   - Description: One operation per `objectiveHarassmentIntervalMinutes` up to the concurrency cap, rung from `HarassmentLadderIndex`; a recapture operation per resistance-held affecting tower; **`SubtractFactionResources` immediately after every successful create** (G5). `OnHarassmentSuccess()` increments and re-checks the Phase 2 gate.
   - File(s): `Scripts/Game/GameMode/Objectives/OVT_ObjectiveDirectorComponent.c`
   - Estimate: 2.5 h
 
-- [x] **T5.9 Init-tier: configs, plans, fire-once, clone fidelity, modifier index**
+- [x] **T5.9 Init-tier: configs, plans, fire-once, clone fidelity, modifier index** - Removed in part (2026-12-29): the config, ramp and modifier-is-last cases were deleted by a8f2ce5d (2026-09-03). The hold and clone cases remain
   - Description: Both configs resolve and validate; the harassment plan is movable; `EvaluateHold`/`EvaluateRecapture` fire once and never twice; every new module's clone is complete; the new modifier is **last** in its config.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`
   - Estimate: 2 h
@@ -298,7 +298,7 @@
   - File(s): `Configs/Deployment/Deployment_ObjectiveSabotage.conf` (new)
   - Estimate: 1 h
 
-- [x] **T6.6 Director wiring for a BASE objective**
+- [x] **T6.6 Director wiring for a BASE objective** - Replaced (2026-12-29): the base plan sends sabotage through `OVT_SendDeploymentObjectiveOperation` (`Configs/Objective/Objective_BaseOffensive.conf:41`)
   - Description: Same cadence and the same pool debit; `OnSabotageSuccess()` increments and re-checks the Phase 2 gate.
   - File(s): `Scripts/Game/GameMode/Objectives/OVT_ObjectiveDirectorComponent.c`
   - Estimate: 1.5 h
@@ -331,7 +331,7 @@
   - File(s): `Prefabs/Bases/OVT_OccupyingFOB.et` (new)
   - Estimate: 2 h
 
-- [x] **T7.3 Site selection — generated path first**
+- [x] **T7.3 Site selection — generated path first** - Replaced in part (2026-12-29): the world half moved from the director to `OVT_RaiseForwardBaseObjectiveOperation.c:622`. `OVT_FOBSiting.c` remains
   - Description: `OVT_FOBSiting` (pure) + the director's world work: bounded-attempt generation on the source→objective line, ocean check, `TraceBox` clearance, road preference; **then** authored markers, which win when they exist. ⚠ The attempt bound is a named constant with its reason.
   - File(s): `Scripts/Game/GameMode/Objectives/OVT_FOBSiting.c` (new), `OVT_ObjectiveDirectorComponent.c`
   - Estimate: 4 h
@@ -355,7 +355,7 @@
   - File(s): `Scripts/Game/GameMode/Objectives/`
   - Estimate: 1.5 h
 
-- [x] **T7.8 Starvation**
+- [x] **T7.8 Starvation** - Replaced (2026-12-29): the director's starvation tick is now `OVT_AssetStarvedObjectiveAbort.c:48`
   - Description: Three inputs each tick → `IsFOBStarved` → tick the counter → tear down at `objectiveStarvationMinutes`; recovery zeroes it; log both transitions.
   - File(s): `Scripts/Game/GameMode/Objectives/OVT_ObjectiveDirectorComponent.c`
   - Estimate: 1.5 h
@@ -390,7 +390,7 @@
 
 ---
 
-## Phase 8: Phase 3 — the counter-QRF, the daylight gate, and the GM panel (13/14 complete) — ADVANCED
+## Phase 8: Phase 3 — the counter-QRF, the daylight gate, and the GM panel (14/14 complete) — ADVANCED
 
 - [x] **T8.1 Read-only survey: re-verify C4 still holds**
   - Description: The LZ globals gone, the trace fixed, the wrap fixed. If a concurrent session re-introduced any, the phase's design changes.
@@ -407,7 +407,7 @@
   - File(s): `Scripts/Game/Controllers/OccupyingFaction/`, `OVT_QRFControllerComponent.c`
   - Estimate: 2 h
 
-- [x] **T8.4 Director wiring: fire the QRF, poll its end**
+- [x] **T8.4 Director wiring: fire the QRF, poll its end** - Replaced (2026-12-29): the director no longer fires the battle. `OVT_StartBattleObjectiveOperation.c:188` and `:211` do
   - Description: `StartBaseQRF`/`StartTownQRF` on the gate; observe the end by **polling `m_CurrentQRF` going null** on the director's tick — never a second `m_OnFinished` subscriber (D8: the manager deletes the entity inside the dispatch).
   - File(s): `Scripts/Game/GameMode/Objectives/OVT_ObjectiveDirectorComponent.c`
   - Estimate: 1.5 h

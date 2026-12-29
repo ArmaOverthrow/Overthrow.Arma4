@@ -182,7 +182,7 @@
   - File(s): `Scripts/Game/Components/Controller/OVT_TutorialComponent.c`
   - Estimate: 🟡 2 h
 
-- [x] ✅ **3.2 — Register on the controller prefab + `OVT_Global.GetTutorials()`**
+- [x] ✅ **3.2 — Register on the controller prefab + `OVT_Global.GetTutorials()`** - Replaced in part: the `OVT_Global.GetTutorials()` half is gone, callers use `OVT_ControllerComponent<OVT_TutorialComponent>.Get()`; the prefab registration holds
   - Description: Fresh GUID from the reserved `6B3A0000…` block.
   - File(s): `Prefabs/GameMode/OVT_OverthrowController.et`, `Scripts/Game/Global/OVT_Global.c`
   - Estimate: 🟢 30 min
@@ -202,7 +202,7 @@
   - File(s): `Scripts/Game/Components/Controller/OVT_TutorialComponent.c`
   - Estimate: 🟡 1 h
 
-- [x] ✅ **3.6 — Client-local trigger hooks**
+- [x] ✅ **3.6 — Client-local trigger hooks** - Removed in part: first-spawn retired the kept `#OVT-IntroHint` call on 2026-08-09, as planned; the hooks hold
   - Description: `SCR_MapEntity.GetOnMapOpen()`, an `OVT_UIContext.ShowLayout` notification for `MENU_OPENED`, and `OVT_OverthrowGameMode.OnPlayerSpawnedLocal` for `PLAYER_SPAWNED`. **Leave the existing `#OVT-IntroHint` call in place** — removing it is `first-spawn`'s task (I7).
   - File(s): `Scripts/Game/UI/OVT_UIContext.c`, `Scripts/Game/GameMode/OVT_OverthrowGameMode.c`
   - Estimate: 🟡 2 h
@@ -230,27 +230,27 @@
 
 *Task 4.4 is a hard gate: do not build UI on an unverified store.*
 
-- [x] ✅ **4.1 — `OVT_TutorialSettings : ModuleGameSettings`**
+- [x] ✅ **4.1 — `OVT_TutorialSettings : ModuleGameSettings`** - Replaced: deleted in 17e4274c (2026-08-18, user decision); the state lives in `OVT_PlayerData.m_aSeenTutorials`, saved by `OVT_PlayerManagerSerializer`
   - Description: `m_iVersion`, `m_bTipsDisabled`, `ref array<ref OVT_SeenTutorialEntry> m_aSeen` (D7 — the `SCR_FilterSetStorage` shape, which has direct base-game precedent).
   - File(s): `Scripts/Game/Global/OVT_TutorialSettings.c`
   - Estimate: 🟢 30 min
 
-- [x] ✅ **4.2 — `OVT_TutorialSettingsAccessor`**
+- [x] ✅ **4.2 — `OVT_TutorialSettingsAccessor`** - Replaced: deleted by the same decision; `RpcAsk_MarkTutorialSeen` and `PushTutorialState` do the job
   - Description: get-module null guard, `WriteToInstance` LOAD, **mandatory** lazy array allocation, `ReadFromInstance` SAVE, `UserSettingsChanged()` + `SaveUserSettings()` (D8), `System.IsConsoleApp()` early-out. **No parallel arrays, ever.**
   - File(s): `Scripts/Game/Global/OVT_TutorialSettingsAccessor.c`
   - Estimate: 🟡 2 h
 
-- [x] ✅ **4.3 — Version handling**
+- [x] ✅ **4.3 — Version handling** - Replaced: the version check went with the store; the player manager serializer version covers it
   - Description: On `m_iVersion` mismatch, clear `m_aSeen` and rewrite at the current version (Q2).
   - File(s): `Scripts/Game/Global/OVT_TutorialSettingsAccessor.c`
   - Estimate: 🟢 30 min
 
-- [x] ✅ **4.4 — 🚧 SERIALIZATION GATE (R1) — PASSED**
+- [x] ✅ **4.4 — 🚧 SERIALIZATION GATE (R1) — PASSED** - Replaced: the settings case went with the store; `TutorialSeen_SurvivesSaveAndReload` (OVT_TEST_PersistenceRoundTripSuite.c:587) covers the new one
   - Description: Prove the nested-struct array round-trips through the real `BaseContainer` store. Automatable half: an engine-tier test case that writes two ids + the flag, saves, re-reads, and asserts; then inspect the on-disk `ReforgerGameSettings.conf` for the `OVT_TutorialSettings` block. Cross-restart half is a human play-test. If the shape does not round-trip, fall back per R1 (`array<ResourceName>` → delimited string → enum array) before continuing.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`, `$profile:.save/settings/ReforgerGameSettings.conf`
   - Estimate: 🔴 3 h
 
-- [x] ✅ **4.5 — Wire the accessor into `OVT_TutorialComponent`**
+- [x] ✅ **4.5 — Wire the accessor into `OVT_TutorialComponent`** - Replaced: the component writes through server RPCs now (OVT_TutorialComponent.c:340-405)
   - Description: Load once on first use, mark-seen on dismiss, write the tips-disabled flag on toggle.
   - File(s): `Scripts/Game/Components/Controller/OVT_TutorialComponent.c`
   - Estimate: 🟡 1 h
@@ -541,7 +541,7 @@ Re-measured identically after 7.2 and 7.3 (6 / 8 / 141).
   - Description: Non-modal, one page, `PLAYER_BUY` trigger, field-manual link, id `economy-first-buy`. Phase 2's placeholder was complete but *implicit*: it relied on attribute defaults for `m_ePresentation`, `m_iPriority` and `m_bEnabled`. All three are now written out, because this file is the template §5 tells `tutorial-content` to copy and a template should not teach by omission.
   - File(s): `Configs/Tutorials/proofFirstBuy.conf`
 
-- [x] ✅ **8.2 — `Configs/Tutorials/proofWelcome.conf`**
+- [x] ✅ **8.2 — `Configs/Tutorials/proofWelcome.conf`** - Replaced: first-spawn made `welcome-intro` four pages with a Field Manual link and a house filter, and added `welcomeNohome.conf`
   - Description: `welcome-intro` — `MODAL`, **two** pages, `m_iPriority 100`, one `PLAYER_SPAWNED` trigger, and deliberately **no** `m_sFieldManualTitleKey`. Content is sandbox-preserving: page 1 explains that there is no mission list and no required order, page 2 explains the tip system itself and where to read more. Neither page assigns a goal.
   - File(s): `Configs/Tutorials/proofWelcome.conf` (+ `.meta`)
 
@@ -764,6 +764,8 @@ Every number matches the Phase 7 baseline except the two test counts, which are 
   - Reason: pre-existing; not introduced here. Not fixed because it is outside the tutorial-system scope and needs its own play-test to confirm.
   - Effort: small fix, but wants a host-vs-client play-test to confirm the symptom first. **Filed as BUG-090** (medium, linked to this feature) — the fix shape is already proven in `OVT_TutorialComponent.Notify()`. Symptom is a code-reading prediction, not yet observed; BUG-090 carries the verification steps.
 
+- 💳 ⚠️ **Watch the log on a busy join.** The push retries 20 x 500 ms while the controller is unregistered and then gives up **silently**. If a tip repeats for one player and not another, that retry expiring is the first suspect — it has no log line by design. (OVT_OverthrowGameMode.c:1389-1392)
+
 ---
 
 ## Needs Human Verification
@@ -771,144 +773,101 @@ Every number matches the Phase 7 baseline except the two test counts, which are 
 Runtime/visual items the harness structurally cannot reach. Populated as phases complete.
 
 ### From Phase 0 — the four managers must behave identically (Q6)
-- [ ] Commit a crime from wanted 0 in view of an OPFOR patrol — the existing "you are wanted" notification appears **once**, not twice.
-- [ ] Escalate again while already wanted (2→3) — no extra notification (the invoker fires; the notification correctly does not).
-- [ ] Let wanted decay to 0 — no event-driven side effects during decay (the decay path must not fire the new invoker).
-- [ ] Open the character sheet, buy a skill point — the sheet redraws immediately; close and reopen it and confirm no duplicate-refresh or stale listener.
-- [ ] Buy and sell at a shop — XP still awarded on both, stability/support modifiers still move.
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ### From Phase 5 — the HUD overlay (nothing here is reachable by the harness)
-- [ ] **Export the string table first.** Workbench → string-table export, or the popup's button reads `#OVT-Tutorial_MoreInMenu` instead of "Overthrow Menu". New key list is in the session note.
-- [ ] Trigger `economy-first-buy` (buy anything at a shop on a fresh seen store). The popup appears on the **left edge, vertically centred**, after the shop menu closes.
-- [ ] **1080p and 4K**: title and body legible, body wraps inside the 460 px panel, nothing clipped, the 4 px countdown bar drains left to right over 20 s.
-- [ ] **No overlap** with the wanted stars / undercover icons (top right), the money panel (top right), the QRF and notification panels (top centre) or the transfer-progress panel (top centre, 180 px down).
-- [ ] **F3 — genuinely non-modal.** While it is up: walk, sprint, aim, fire, crouch, prone, lean, reload, cycle fire mode, open and close the inventory, cycle weapons with Back+d-pad. Every one behaves exactly as it does with no popup. Repeat **on a gamepad**.
-- [ ] **The prompt renders a glyph on both devices** — `U` on keyboard, the d-pad-down glyph on a pad — and pressing it opens the Overthrow main menu *and* retires the popup.
-- [ ] Let one time out untouched (~20 s). It disappears; buying again does not bring it back.
-- [ ] Reset the seen store, trigger again, and open the **map** while it is up → it disappears immediately and never returns. Repeat with the **Overthrow main menu**, a **shop**, and the **Escape pause menu**.
-- [ ] Trigger it, then **die** while it is up. No script error, and after respawn the same tip is still available (this path deliberately does *not* mark it seen).
-- [ ] With the popup up, enter **placement mode** from the Place menu — confirm the popup is already gone by the time the ghost appears, and that LB/RB still rotate normally.
-- [ ] Confirm the popup renders at all on a **first spawn** (the display subscribes with a retry because the controller assignment is async — a popup that never appears in the first minute of a session is that retry failing).
+The open checks moved to context.md, Needs Human Verification (2026-12-29).
+- [x] ✅ **Export the string table first.** Workbench → string-table export, or the popup's button reads `#OVT-Tutorial_MoreInMenu` instead of "Overthrow Menu". New key list is in the session note. - Completed (confirmed in code 2026-12-29: Language/localization_Overthrow.en-us.conf:565, 1195-1237 and :122 hold every id)
+- [x] ✅ Confirm the popup renders at all on a **first spawn** (the display subscribes with a retry because the controller assignment is async — a popup that never appears in the first minute of a session is that retry failing). - Completed (confirmed in code 2026-12-29: user play-test 2026-08-09 in tutorial-content/tasks.md, HUD tips rendered in a live campaign; retry in OVT_TutorialInfo.c TrySubscribe)
 
 ### From Phase 5 — the overlay (nothing here is machine-checkable)
-- [ ] **Export the string table in Workbench first**, or the prompt button renders the raw key.
-- [ ] Buy at a shop on a fresh seen store — popup appears left edge, vertically centred, **after** the shop menu closes.
-- [ ] **1080p and 4K**: title/body legible, body wraps inside the 460 px panel, nothing clipped, the 4 px orange bar drains over 20 s.
-- [ ] **No overlap** with wanted stars / undercover (top right), money (top right), QRF + notifications (top centre), transfer progress (top centre +180 px).
-- [ ] **F3 on a gamepad with no mouse**: walk, sprint, aim, fire, crouch, prone, lean, reload, cycle fire mode, inventory, Back+d-pad weapon switch — all unchanged with the popup up.
-- [ ] Prompt shows `U` on keyboard and the **d-pad-down glyph** on a pad; pressing it opens the Overthrow menu *and* retires the popup.
-- [ ] Let one time out untouched; buy again — it must not return.
-- [ ] Reset the store, trigger, open the **map** → gone instantly, never returns. Repeat with main menu, a shop, and the Escape pause menu.
-- [ ] Trigger it then **die** — no script error; after respawn the same tip is still available (that path intentionally does not mark seen).
-- [ ] First spawn of a session: confirm a popup appears at all — the display subscribes with a 60 × 1 s retry against async controller assignment, and a permanently blank popup is that retry failing.
-- [ ] **R7 sweep:** open, navigate and close all 16 existing Overthrow menus on keyboard **and** pad.
+- [x] ✅ **Export the string table in Workbench first**, or the prompt button renders the raw key. - Completed (confirmed in code 2026-12-29: same evidence as the export box above)
+- Buy at a shop on a fresh seen store — popup appears left edge, vertically centred, **after** the shop menu closes. - same check as "Trigger `economy-first-buy`" in context.md
+- **1080p and 4K**: title/body legible, body wraps inside the 460 px panel, nothing clipped, the 4 px orange bar drains over 20 s. - same check as "1080p and 4K" in context.md
+- **No overlap** with wanted stars / undercover (top right), money (top right), QRF + notifications (top centre), transfer progress (top centre +180 px). - same check as "No overlap" in context.md
+- **F3 on a gamepad with no mouse**: walk, sprint, aim, fire, crouch, prone, lean, reload, cycle fire mode, inventory, Back+d-pad weapon switch — all unchanged with the popup up. - same check as "F3 — genuinely non-modal" in context.md
+- Prompt shows `U` on keyboard and the **d-pad-down glyph** on a pad; pressing it opens the Overthrow menu *and* retires the popup. - same check as "The prompt renders a glyph on both devices" in context.md
+- Let one time out untouched; buy again — it must not return. - same check as "Let one time out untouched" in context.md
+- Reset the store, trigger, open the **map** → gone instantly, never returns. Repeat with main menu, a shop, and the Escape pause menu. - same check as "Reset the seen store, trigger again, and open the map" in context.md
+- Trigger it then **die** — no script error; after respawn the same tip is still available (that path intentionally does not mark seen). - same check as "Trigger it, then die while it is up" in context.md
+- [x] ✅ First spawn of a session: confirm a popup appears at all — the display subscribes with a 60 × 1 s retry against async controller assignment, and a permanently blank popup is that retry failing. - Completed (confirmed in code 2026-12-29: same evidence as the first-spawn box above)
+- **R7 sweep:** open, navigate and close all 16 existing Overthrow menus on keyboard **and** pad. - same check as "Open, navigate and close all 17 Overthrow menus" in context.md
 
 ### From Phase 6 — the modal popup (nothing here is machine-checkable)
 
-- [ ] **Export the string table in Workbench first**, or every button on the modal renders a raw `#OVT-` key. Ten new ids, listed in the session note.
-- [ ] **Reach it.** Trigger any MODAL or multi-page tip (Phase 8 ships `welcome-intro`; until then, flip `m_ePresentation` to MODAL on `Configs/Tutorials/proofFirstBuy.conf` or add a second page). The popup should open centred, over a blurred backdrop, with the HUD hidden.
-- [ ] **Mouse:** click Close, Next, Back, Don't Show Tips Again. Each does what its label says.
-- [ ] **Keyboard:** `Esc` closes · `E` next / finish · `Q` back · `N` don't-show · `F` learn-more (only on a linked entry). Each button's chrome shows the right key.
-- [ ] **Gamepad, with the mouse unplugged — this is the acceptance test.** Left stick and d-pad move focus between the footer buttons; `A` activates the focused one; `B` closes. The glyph row reads `B` / `Y` / `X` / `R3` / `RB`, not keyboard letters.
-- [ ] **Sequence:** on a two-page entry the header shows `1 / 2`; `Next` goes to page 2 and relabels to **Finish**; `Back` returns to page 1 and greys itself out; pressing Back again on page 1 does nothing and does **not** strand gamepad focus (focus should jump to Next). Finish on the last page closes.
-- [ ] **Single-page entry:** Next and Back are absent entirely, and their shortcuts (`E`/`Q`, `Y`/`X`) do nothing.
-- [ ] **Learn more is absent** on an entry with no `m_sFieldManualTitleKey`. On one that has a key (`economy-first-buy` now has one), pressing it opens the Field Manual on the Overthrow page **and closes the popup** — Phase 7 replaced the placeholder warning.
-- [ ] **Seen:** close the modal, re-trigger the same action — it must not come back. Restart the game and re-trigger — still nothing.
-- [ ] **Don't Show Tips Again:** press it, then trigger a different entry — nothing appears. Restart the game, trigger again — still nothing. Then clear `m_bTipsDisabled` in the profile and confirm tips return (the toggle is two-way).
-- [ ] **Die with the modal open** (have someone shoot you, or `#kill`). No script error, and after respawn the same tip is still available — a death-close deliberately does not mark it seen.
+The open checks moved to context.md, Needs Human Verification (2026-12-29).
+- [x] ✅ **Export the string table in Workbench first**, or every button on the modal renders a raw `#OVT-` key. Ten new ids, listed in the session note. - Completed (confirmed in code 2026-12-29: Language/localization_Overthrow.en-us.conf:565, 1195-1237 and :122 hold every id)
+- [x] ✅ On one that has a key (`economy-first-buy` now has one), pressing it opens the Field Manual on the Overthrow page **and closes the popup** — Phase 7 replaced the placeholder warning. (The other half of "Learn more is absent") - Completed (confirmed in code 2026-12-29: user play-test 2026-08-08, field-manual/tasks.md; the link now goes to the Shops page)
+- [x] ❌ Then clear `m_bTipsDisabled` in the profile and confirm tips return (the toggle is two-way). (The other half of "Don't Show Tips Again") - Dropped: the profile store was deleted in 17e4274c; the way back is the ResetTips button, OVT_TutorialContext.c:811-830 (BUG-133)
 
 ### From Phase 6 — 6.7, the place/build gate (this is the fix, verify it)
 
-- [ ] Reset the seen store. Buy something at a shop to arm the `economy-first-buy` tip, then **immediately enter placement mode** from the Place menu. The popup must **not** appear over the ghost; it should appear only after you cancel placement (`Esc` / `B`).
-- [ ] With a popup already on screen, enter placement mode — it must disappear at once, and `LB`/`RB` must still rotate the ghost normally.
-- [ ] Repeat both with **Build** mode and with **removal mode** (both Place → Remove and Build → Remove).
-- [ ] Regression: placing and building themselves must behave exactly as before — rotate, next/prev item, confirm, cancel.
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ### From Phase 6 — the main-menu Tips route
 
-- [ ] Open the Overthrow main menu with no tip ever shown: **Tips is greyed out** (like Options).
-- [ ] Trigger a HUD tip, press its prompt (`U` / d-pad-down). The main menu opens and the popup goes away. **Tips is now enabled**; pick it and the same tip opens in the modal, unmarked-as-seen until you close the modal.
-- [ ] Pick Tips while in placement mode (open the main menu with `U` while a ghost is up): the modal must refuse and show the "No tip to show right now" hint rather than opening on top of the ghost.
-- [ ] Navigate to Tips **on a gamepad** — it is a normal entry in the same vertical list, between Character Sheet and Save.
+The open checks moved to context.md, Needs Human Verification (2026-12-29).
+- [x] ❌ Open the Overthrow main menu with no tip ever shown: **Tips is greyed out** (like Options). - Dropped: Tips is always enabled since BUG-133, OVT_MainMenuContext.c:170-185
 
 ### From Phase 6 — 6.6, the R7 sweep (mandatory, the shared `ShowLayout()` changed)
 
-- [ ] Open, navigate and close **all 17** Overthrow menus on keyboard **and** on a gamepad: main menu, place, map info, shop, resistance, jobs, build, base, manage vehicle, real estate, vehicle menu, warehouse, FOB, camp, port, character sheet, recruits, loadouts, and the new tutorial popup. Ten debug `Print()` calls were removed from the code path every one of them opens through; one of them was calling `CanShowLayout()` a second time.
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ### From Phase 7 — the Field Manual (the config is asserted; the SCREEN is not)
 
 *What the harness already proves, so do not re-check it by eye: the merged root has 6 categories, 8 tile backgrounds and 141 entries; the Overthrow sub-category is titled `#OVT-FieldManual_Category_GettingStarted_Title`; and `economy-first-buy`'s deep link resolves to a real page. `OVT_TEST_Init_FieldManual_DeltaMergesAndLinksResolve` fails the build if any of that stops being true. Everything below is what only a running screen can answer.*
 
-- [ ] **Export the string table in Workbench first**, or the new sub-category button renders the raw key `#OVT-FieldManual_Category_GettingStarted_Title`. One new id.
-- [ ] **I1, from the MAIN MENU.** Main menu → Field Manual. The left-hand list shows **six** headings: Introduction, Editor, Multiplayer, Gameplay, Equipment **and Overthrow**. **Tile art renders** behind the cards (a missing background is the `m_aTileBackgrounds` canary, and it would be a script error, not a blank tile).
-- [ ] **I1, from the PAUSE MENU.** `Esc` → Field Manual, in a running campaign. Same six headings, same tiles. This route also removes the menu background instead of the blur, so check it separately.
-- [ ] **No second "Introduction".** Under the **Overthrow** heading the button reads **Getting Started**. There must be exactly one button named Introduction in the whole list.
-- [ ] **The Overthrow page still works.** Click Getting Started → one tile ("Main Menu") → open it. The big Overthrow image, the main-menu paragraph, and the Map Info / Fast Travel / Resistance headings all render, and the `<action name="OverthrowMainMenu"/>` glyph inside the first paragraph draws as a key/pad glyph, not as raw text.
-- [ ] **Vanilla is untouched.** Open one page in each of Introduction, Editor, Multiplayer, Gameplay and Equipment. Search for something in the searchbar. Use the breadcrumbs. All exactly as before.
-- [ ] **I2 — the deep link, the acceptance test.** Reset the seen store, buy something at a shop to arm `economy-first-buy`, press the HUD prompt to escalate it, then in the modal press **Learn more**. The Field Manual must open **directly on the Overthrow "Main Menu" page** — reading view, not the tile grid, not the front page — and **the tutorial popup must be gone**. (Landing on the front page instead is the specific symptom of the `OnMenuShow` → `SetCurrentEntry(null)` ordering trap; the code navigates after `OpenMenu` returns precisely to avoid it.)
-- [ ] **Gamepad, mouse unplugged, for that same route.** Reach Learn more with the stick/d-pad, press `A`. The manual opens on the page; **`B` closes the whole manual** (not back to the grid — `m_bOpenedFromOutside` is set on purpose); focus is somewhere usable in the manual, and the tutorial popup does **not** eat `B` from underneath it.
-- [ ] **I2 — a wrong key must be harmless.** Temporarily set `m_sFieldManualTitleKey` in `Configs/Tutorials/proofFirstBuy.conf` to `#OVT-FieldManual_NoSuchPage`, repeat the Learn-more route: the manual opens **on its front page**, a `[Overthrow.FieldManual]` WARNING names the key in the log, and there is no error and no crash. Put the key back afterwards.
-- [ ] **Learn more is still absent** on an entry with no link (temporarily blank `m_sFieldManualTitleKey`), and its shortcut (`F` / `RB`) does nothing while it is hidden.
-- [ ] *(Expected, not a bug — confirm it looks acceptable rather than filing it.)* Opening the manual this way leaves the **Overthrow HUD visible behind it**: closing the popup restores the HUD, and the Field Manual dialog does not hide it. This is exactly what the base game's own hint deep link does — `SCR_HintManagerComponent.OpenContext` (`:231-240`) calls `SCR_FieldManualUI.Open` straight from gameplay, and only the *pause* menu hides the HUD (`SCR_PauseMenuUI.c:397`). If it reads badly, the fix belongs in a follow-up, not here.
+The open checks moved to context.md, Needs Human Verification (2026-12-29).
+- [x] ✅ **Export the string table in Workbench first**, or the new sub-category button renders the raw key `#OVT-FieldManual_Category_GettingStarted_Title`. One new id. - Completed (confirmed in code 2026-12-29: all 56 Tutorial_/FieldManual_Category ids of the .st are in Language/localization_Overthrow.en-us.conf)
+- [x] ✅ **No second "Introduction".** Under the **Overthrow** heading the button reads **Getting Started**. There must be exactly one button named Introduction in the whole list. - Completed (confirmed in code 2026-12-29: FM_Overthrow.conf:5; field-manual/tasks.md step 4, signed off 2026-08-08)
+- [x] ❌ **The Overthrow page still works.** Click Getting Started → one tile ("Main Menu") → open it. The big Overthrow image, the main-menu paragraph, and the Map Info / Fast Travel / Resistance headings all render, and the `<action name="OverthrowMainMenu"/>` glyph inside the first paragraph draws as a key/pad glyph, not as raw text. - Dropped: 06e39276 moved Map Info and Fast Travel to their own page, and Getting Started holds four tiles, not one. The user signed off the new page 2026-08-08 (field-manual/tasks.md)
+- [x] ✅ **I2 — the deep link, the acceptance test.** Reset the seen store, buy something at a shop to arm `economy-first-buy`, press the HUD prompt to escalate it, then in the modal press **Learn more**. The Field Manual must open **directly on the Overthrow "Main Menu" page** — reading view, not the tile grid, not the front page — and **the tutorial popup must be gone**. (Landing on the front page instead is the specific symptom of the `OnMenuShow` → `SetCurrentEntry(null)` ordering trap; the code navigates after `OpenMenu` returns precisely to avoid it.) - Completed (confirmed in code 2026-12-29: field-manual/tasks.md step 8, signed off by the user 2026-08-08; the link now goes to Money and Shops, proofFirstBuy.conf:6)
 
 ### From Phase 6 — the modal (nothing here is machine-checkable)
-- [ ] **Export the string table first** or every button renders a raw key.
-- [ ] **Gamepad with the mouse unplugged.** Left stick + d-pad move focus across the footer; `A` activates; `B` closes; the glyph row reads `B` / `Y` / `X` / `R3` / `RB`.
-- [ ] **Sequence:** two-page entry shows `1 / 2`; Next → page 2 and relabels to **Finish**; Back → page 1 and greys out; Back again does nothing **and focus jumps to Next** (a deliberate rescue — `SCR_InputButtonComponent.SetEnabled` disables the widget itself and can strand pad focus). Finish closes.
-- [ ] **Single-page entry:** Next and Back absent, and `E`/`Q`/`Y`/`X` do nothing.
-- [ ] **6.7, the actual fix:** arm a tip, then enter placement immediately — the popup must **not** appear over the ghost, and must appear after you cancel. With a popup up, entering placement must retire it instantly while `LB`/`RB` still rotate. Repeat for Build and **both** removal modes.
-- [ ] **Tips route:** greyed with no tip; enabled after pressing the HUD prompt; refuses with a hint if picked mid-placement.
-- [ ] **Die with the modal open** — no script error, and the tip is still available after respawn.
-- [ ] **R7 sweep — now mandatory.** Open, navigate and close **all 17** menus on keyboard and pad. The shared `ShowLayout()` changed for every one of them (task 6.6).
+- [x] ✅ **Export the string table first** or every button renders a raw key. - Completed (confirmed in code 2026-12-29: same evidence as the export box of the modal popup above)
+- **Gamepad with the mouse unplugged.** Left stick + d-pad move focus across the footer; `A` activates; `B` closes; the glyph row reads `B` / `Y` / `X` / `R3` / `RB`. - same check as "Gamepad, with the mouse unplugged" in context.md
+- **Sequence:** two-page entry shows `1 / 2`; Next → page 2 and relabels to **Finish**; Back → page 1 and greys out; Back again does nothing **and focus jumps to Next** (a deliberate rescue — `SCR_InputButtonComponent.SetEnabled` disables the widget itself and can strand pad focus). Finish closes. - same check as "Sequence" in context.md
+- **Single-page entry:** Next and Back absent, and `E`/`Q`/`Y`/`X` do nothing. - same check as "Single-page entry" in context.md
+- **6.7, the actual fix:** arm a tip, then enter placement immediately — the popup must **not** appear over the ghost, and must appear after you cancel. With a popup up, entering placement must retire it instantly while `LB`/`RB` still rotate. Repeat for Build and **both** removal modes. - same check as "6.7, the place/build gate" (three lines) in context.md
+- [x] ❌ **Tips route:** greyed with no tip; - Dropped: Tips is always enabled since BUG-133, OVT_MainMenuContext.c:170-185
+- **Tips route:** enabled after pressing the HUD prompt; refuses with a hint if picked mid-placement. - same check as "the main-menu Tips route" in context.md
+- **Die with the modal open** — no script error, and the tip is still available after respawn. - same check as "Die with the modal open" in context.md
+- **R7 sweep — now mandatory.** Open, navigate and close **all 17** menus on keyboard and pad. The shared `ShowLayout()` changed for every one of them (task 6.6). - same check as "Open, navigate and close all 17 Overthrow menus" in context.md
 
 ### From Phase 7 — the field manual (config half is asserted; do NOT re-count by eye)
-- [ ] **Export the string table first**, or the new category button renders the raw key.
-- [ ] **Main menu → Field Manual: six headings draw** — Introduction, Editor, Multiplayer, Gameplay, Equipment **and Overthrow** — and **tile art renders** behind the cards.
-- [ ] **Pause menu → Field Manual: same six.** A separate check — that route strips the blur instead of the background.
-- [ ] **Exactly one button named "Introduction".** Under the Overthrow heading it must read **Getting Started**.
-- [ ] The Overthrow page still renders: image, main-menu paragraph with a live `<action name="OverthrowMainMenu"/>` glyph, and the Map Info / Fast Travel / Resistance headings.
-- [ ] **Vanilla untouched** — open a page in each of the five base categories, use the searchbar and the breadcrumbs.
-- [ ] **I2, the acceptance test.** Fresh seen store → buy at a shop → press the HUD prompt → **Learn more**. The manual must open **directly on the Overthrow "Main Menu" page** (reading view, not the grid, not the front page) and the popup must be gone. Front page instead = the `OnMenuShow` → `SetCurrentEntry(null)` ordering trap has bitten.
-- [ ] **Gamepad, mouse unplugged, same route.** Stick/d-pad to Learn more, `A` to activate; **`B` closes the whole manual** (intended — `m_bOpenedFromOutside` is set, matching vanilla's hint deep link) and the tutorial context must not eat `B` from underneath.
-- [ ] **Wrong key is harmless.** Temporarily set the link to `#OVT-FieldManual_NoSuchPage`: front page, one `[Overthrow.FieldManual]` WARNING naming the key, no error.
-- [ ] ℹ️ **Expected, not a bug:** the Overthrow HUD stays visible behind the manual on this route. Vanilla does the same — `SCR_HintManagerComponent.OpenContext` (`:231-240`) opens it straight from gameplay, and only the pause menu hides the HUD.
+- [x] ✅ **Export the string table first**, or the new category button renders the raw key. - Completed (confirmed in code 2026-12-29: same evidence as the first Phase 7 export box)
+- **Main menu → Field Manual: six headings draw** — Introduction, Editor, Multiplayer, Gameplay, Equipment **and Overthrow** — and **tile art renders** behind the cards. - same check as "I1, from the MAIN MENU" in context.md
+- **Pause menu → Field Manual: same six.** A separate check — that route strips the blur instead of the background. - same check as "I1, from the PAUSE MENU" in context.md
+- [x] ✅ **Exactly one button named "Introduction".** Under the Overthrow heading it must read **Getting Started**. - Completed (confirmed in code 2026-12-29: same evidence as "No second Introduction")
+- [x] ❌ The Overthrow page still renders: image, main-menu paragraph with a live `<action name="OverthrowMainMenu"/>` glyph, and the Map Info / Fast Travel / Resistance headings. - Dropped: same reason as "The Overthrow page still works"
+- **Vanilla untouched** — open a page in each of the five base categories, use the searchbar and the breadcrumbs. - same check as "Vanilla is untouched" in context.md
+- [x] ✅ **I2, the acceptance test.** Fresh seen store → buy at a shop → press the HUD prompt → **Learn more**. The manual must open **directly on the Overthrow "Main Menu" page** (reading view, not the grid, not the front page) and the popup must be gone. Front page instead = the `OnMenuShow` → `SetCurrentEntry(null)` ordering trap has bitten. - Completed (confirmed in code 2026-12-29: same evidence as "I2 — the deep link")
+- **Gamepad, mouse unplugged, same route.** Stick/d-pad to Learn more, `A` to activate; **`B` closes the whole manual** (intended — `m_bOpenedFromOutside` is set, matching vanilla's hint deep link) and the tutorial context must not eat `B` from underneath. - same check as "Gamepad, mouse unplugged, for that same route" in context.md
+- **Wrong key is harmless.** Temporarily set the link to `#OVT-FieldManual_NoSuchPage`: front page, one `[Overthrow.FieldManual]` WARNING naming the key, no error. - same check as "I2 — a wrong key must be harmless" in context.md
+- ℹ️ **Expected, not a bug:** the Overthrow HUD stays visible behind the manual on this route. Vanilla does the same — `SCR_HintManagerComponent.OpenContext` (`:231-240`) opens it straight from gameplay, and only the pause menu hides the HUD. - same check as "Expected, not a bug" in context.md
 
 ### From Phase 8 — the two proof entries (do these FIRST; everything else builds on them)
 
-- [ ] **Export the string table in Workbench before anything else.** Seventeen new ids, listed in the Phase 8 table above. Without it every popup renders raw `#OVT-` keys and no visual check below is meaningful.
-- [ ] **`welcome-intro`, the sequence (F6).** Clear the `OVT_TutorialSettings` block, start a campaign and spawn. The **two-page modal** opens: header `1 / 2`, Next → page 2 + button relabels to **Finish**, Back → page 1 + Back greys out, Back again does nothing and focus jumps to Next, Finish closes. It must **not** reappear on a second spawn, a second campaign, or after a restart.
-- [ ] **`welcome-intro` has no Learn more** — the button must be absent entirely, and its shortcut (`F` / `RB`) must do nothing. This is the branch that previously needed a shipped key temporarily blanked; it now ships covered.
-- [ ] **`economy-first-buy` still has Learn more** and it opens the manual on the Overthrow page (I2).
-- [ ] **Priority (F9).** Spawn (welcome queues at priority 100) and buy something almost immediately (buy tip at 0). The welcome must show first, and the buy tip only after the welcome is dismissed — never both at once.
-- [ ] **Content read (the whole point).** Read both entries as a new player would. Neither may read as an instruction: no "you must", no "your objective is", no implied mission list. If either does, it is a string edit in the `.st` and a re-export — no code change.
-- [ ] **F11 duplicate-id check.** Temporarily add a second `m_aTutorialEntries` element pointing at `proofFirstBuy.conf`, start a campaign: the log must carry `[Overthrow.Tutorial] Duplicate tutorial entry id 'economy-first-buy' at index 2` at ERROR, and **no** tip should fire that session (validation is terminal by design). Revert the prefab afterwards.
+The open checks moved to context.md, Needs Human Verification (2026-12-29).
+- [x] ✅ **Export the string table in Workbench before anything else.** Seventeen new ids, listed in the Phase 8 table above. Without it every popup renders raw `#OVT-` keys and no visual check below is meaningful. - Completed (confirmed in code 2026-12-29: all 56 Tutorial_/FieldManual_Category ids of the .st are in Language/localization_Overthrow.en-us.conf)
+- [x] ❌ **`welcome-intro`, the sequence (F6).** Clear the `OVT_TutorialSettings` block, start a campaign and spawn. The **two-page modal** opens: header `1 / 2`, Next → page 2 + button relabels to **Finish**, Back → page 1 + Back greys out, Back again does nothing and focus jumps to Next, Finish closes. It must **not** reappear on a second spawn, a second campaign, or after a restart. - Dropped: the entry has four pages since 332cb9bf, and 17e4274c deleted the OVT_TutorialSettings block and made the tip return in a second campaign. The user saw the four pages work on 2026-08-09 (first-spawn/context.md)
+- [x] ❌ **`welcome-intro` has no Learn more** — the button must be absent entirely, and its shortcut (`F` / `RB`) must do nothing. This is the branch that previously needed a shipped key temporarily blanked; it now ships covered. - Dropped: 332cb9bf gave the entry a link, Configs/Tutorials/proofWelcome.conf:6
+- [x] ✅ **`economy-first-buy` still has Learn more** and it opens the manual on the Overthrow page (I2). - Completed (confirmed in code 2026-12-29: same evidence as "I2 — the deep link")
+- [x] ✅ **Content read (the whole point).** Read both entries as a new player would. Neither may read as an instruction: no "you must", no "your objective is", no implied mission list. If either does, it is a string edit in the `.st` and a re-export — no code change. - Completed (confirmed in code 2026-12-29: user sign-offs 2026-08-09 in first-spawn/context.md and tutorial-content/tasks.md; both texts were edited again in e43874e0)
 
 ### From the 2026-08-11 change set — tips over screens, the HUD Learn more, and PLAYER_ENTER_BASE
 
 *Everything here is rendering, input or a server tick — none of it is reachable by the harness. Do these on a profile with the tutorial reset (Overthrow menu → Tips → Reset), since all five entries are once-ever.*
 
-**Tips drawn over the screen they are about (the whole point of the change):**
-- [ ] Open the map for the first time → the tip appears **over the map**, within about a second, and does **not** vanish when it does. It should still time out on its own after 20 s.
-- [ ] Same for the **place menu**, the **real estate menu** and the **skills/character sheet**. Each tip must be legible against that screen's own art — the popup is a fixed 460 px panel on the left edge, vertically centred, and none of these four screens has been seen behind it before.
-- [ ] ⚠️ **The regression risk of this change is every other Overthrow menu.** `OVT_UIContext` no longer calls `hud.SetVisible(false)` — it hides all HUD layers except ALWAYS_TOP. Open **all 17** menus and confirm the HUD still disappears behind each one exactly as it used to: no money readout, no wanted stars, no transfer progress bleeding through.
-- [ ] A tip that does **not** set the flag (buy something, then immediately open a menu) must still behave the old way: it disappears and does not come back.
-- [ ] The place tip now fires on **opening the place menu**, not after placing. Confirm it no longer appears after a placement, and that it does appear the first time the menu opens.
+The open checks moved to context.md, Needs Human Verification (2026-12-29).
 
-**The Learn more prompt on the non-modal tip:**
-- [ ] With a tip up, press **F5** (keyboard) → the Field Manual opens **on that entry's page**, and the tip is gone. Then press F5 with no tip on screen → nothing at all happens.
-- [ ] On a gamepad, the prompt reads **LT + Y**, and the chord opens the manual. Expect LT and Y to *also* do their normal jobs on the way through — that is the accepted trade, not a bug.
-- [ ] An entry with no `m_sFieldManualTitleKey` shows **no** Learn more prompt, and F5 / LT+Y do nothing while it is up. (`welcome-intro` is modal, so pick or temporarily blank a non-modal entry's key to check this.)
-- [ ] The old **Overthrow Menu** prompt still sits beside it on a normal tip (buy something) and still escalates to the Tips screen.
-- [ ] On the four **show-over-UI** tips that prompt must be **absent**, leaving Learn more alone in the footer — and pressing the main-menu key with one up must still open the Overthrow menu as usual, just without handing the tip over.
-- [ ] Learn more must be reachable over all four screens above, where a menu is already eating input.
+**Tips drawn over the screen they are about (the whole point of the change):**
+- [x] ✅ The place tip now fires on **opening the place menu**, not after placing. Confirm it no longer appears after a placement, and that it does appear the first time the menu opens. - Completed (confirmed in code 2026-12-29: placeFirstPlaceable.conf:15 is MENU_OPENED, no entry uses PLAYER_PLACE; the user saw it on 2026-08-13, docs/bugs/BUG-159.md)
 
 **PLAYER_ENTER_BASE:**
-- [ ] Walk toward a base the occupying faction holds → the base tip fires **on the way in**, once, and not once per second while inside. Leave and re-enter: it must not fire again (seen store).
-- [ ] Do the same **disguised**, and again on a server with the wanted system **off** — both must still fire, which is the reason the check sits above those guards.
-- [ ] Bring a **recruit** into a base's range: no tip for them, and none duplicated for you.
-- [ ] Capture a base the old way (win a QRF): the tip must **not** fire on the outcome any more.
-- [ ] ⚠️ **Read the tip's art against the new moment.** `bases-first-capture-ui.edds` was shot for a tip about a base *changing hands*; the tip now fires on *arrival*. If the screenshot shows an outcome, it is now a picture that contradicts its own page — the same fault first-spawn caught with the car-in-a-garage header.
-- [ ] The body text is **owed a rewrite** (see the scratchpad note) and still describes the old event until the `.st` merge is resolved.
+- [x] ✅ Capture a base the old way (win a QRF): the tip must **not** fire on the outcome any more. - Completed (confirmed in code 2026-12-29: basesFirstCapture.conf:15 is PLAYER_ENTER_BASE, no file in Configs/Tutorials uses BASE_CONTROL_CHANGE)
+- [x] ✅ ⚠️ **Read the tip's art against the new moment.** `bases-first-capture-ui.edds` was shot for a tip about a base *changing hands*; the tip now fires on *arrival*. If the screenshot shows an outcome, it is now a picture that contradicts its own page — the same fault first-spawn caught with the car-in-a-garage header. - Completed (confirmed in code 2026-12-29: UI/Textures/Tutorial/bases-first-capture-ui.png shows a barracks under a Soviet flag, a base the occupier holds, not an outcome)
+- [x] ✅ The body text is **owed a rewrite** (see the scratchpad note) and still describes the old event until the `.st` merge is resolved. - Completed (confirmed in code 2026-12-29: e43874e0 rewrote the body)
 
 ### ~~From Phase 4 — the settings store's cross-restart half (Q3)~~ RETIRED 2026-08-18
 *The per-machine profile store was deleted outright (it was re-showing tips on every load in practice — the user's report). Seen state now rides the campaign save via `OVT_PlayerManagerSerializer` v4; the checks below replace this block.*
@@ -919,33 +878,19 @@ Runtime/visual items the harness structurally cannot reach. Populated as phases 
 `OVT_TEST_Campaign_Tutorial_StatePushReachesClient`; everything below is the call-site half, which no
 tier can reach.*
 
-- [ ] **Run the suites first** — Fast `{6A6E29FF47ECB840}` and All `{6A6E2A002F53A581}`. The new Campaign case must pass, and it has never been proven red.
-- [ ] **The reported failure, on the dedicated server.** Dismiss several tips (at least one menu tip and one shop tip), let the server save, **restart the server**, log back in: not one dismissed tip may return. This is the exact case that was broken.
-- [ ] **Reconnect inside one session.** Dismiss a tip, disconnect, reconnect without restarting the server — still gone. (The push now runs on the already-finalized early return too.)
-- [ ] **Single player / listen host.** Same check across a save + quit + Continue. SP takes the same call site and had the same defect.
-- [ ] **A brand-new player still gets everything.** Fresh persistent id on the same server: the welcome modal fires and the tips behave as they always did — the push must not suppress an empty record.
-- [ ] **"Don't show tips again" survives a restart** for a returning player, and Reset still turns them back on.
-- [ ] **Two-client:** A dismisses a tip and reconnects (no re-show); B, who never dismissed it, still gets theirs. This is the same per-player isolation the epic still owes an observation of.
-- [ ] ⚠️ **Watch the log on a busy join.** The push retries 20 x 500 ms while the controller is unregistered and then gives up **silently**. If a tip repeats for one player and not another, that retry expiring is the first suspect — it has no log line by design.
+The open checks moved to context.md, Needs Human Verification, and the note on the busy join to Technical Debt (2026-12-29).
+- [x] ✅ **Run the suites first** — Fast `{6A6E29FF47ECB840}` and All `{6A6E2A002F53A581}`. The new Campaign case must pass, and it has never been proven red. - Completed (confirmed in code 2026-12-29: the case shipped in 519b8238, and All was green on 2026-09-03, 600 cases, test-coverage/audit-2026-09-03.md:22; no red run is noted)
 
 ### From the 2026-08-18 change set — campaign-persisted seen store, real modality, BUG-159
 
 **Before anything: close Workbench and run the suites** — `tools/compile-check.sh` (already 0), `tools/run-tests.sh` Fast `{6A6E29FF47ECB840}` and All `{6A6E2A002F53A581}`. The new `OVT_TEST_PersistenceRoundTrip_TutorialSeen_SurvivesSaveAndReload` case must pass, and it has never been proven red.
 
 **Seen state in the campaign save:**
-- [ ] Fresh campaign, dismiss the welcome and one buy tip, **save and quit, Continue** — neither returns. (This is the exact user-reported failure of the old store.)
-- [ ] Start a **new campaign** on the same machine — the welcome shows again (accepted consequence, confirm it reads as intended).
-- [ ] Press "Don't show tips again", save/quit/Continue — still off. Reset tips from the menu, save/quit/Continue — still on.
-- [ ] **Two-client MP:** A dismisses a tip; B still gets theirs (per-player record). A reconnects — no re-show (the `PushTutorialState` push on rejoin).
-- [ ] **Pre-v4 save:** Continue a campaign saved before this build — loads clean, tips simply show again (the `version < 4` clear).
+- Fresh campaign, dismiss the welcome and one buy tip, **save and quit, Continue** — neither returns. (This is the exact user-reported failure of the old store.) - same check as "Single player / listen host" in context.md
+- Press "Don't show tips again", save/quit/Continue — still off. Reset tips from the menu, save/quit/Continue — still on. - same check as ""Don't show tips again" survives a restart" in context.md
+- **Two-client MP:** A dismisses a tip; B still gets theirs (per-player record). A reconnects — no re-show (the `PushTutorialState` push on rejoin). - same check as "Two-client" in context.md
 
-**The modal is modal:**
-- [ ] Welcome opens on spawn: **no movement, no aim, no fire** while it is up; every button works on keyboard AND pad (`Esc`/`E`/`Q`/`N`, `B`/`Y`/`X`/`R3`); controls return the instant it closes.
-- [ ] Die-with-modal-open still restores controls after respawn (the disable is per-character and the close path re-enables).
-
-**BUG-159:**
-- [ ] Gamepad: open the place menu on a fresh profile — the place tip draws over it and the **d-pad keeps driving the menu the whole 20 s**.
-- [ ] A modal tip closed while a menu is open puts focus back where it was.
+The other checks of this heading, with **The modal is modal** and **BUG-159**, moved to context.md, Needs Human Verification (2026-12-29).
 
 **Still owed from before:** the two stale `BasesFirstCapture` authoring Comments in `localization_Overthrow.st` (they still describe the old BASE_CONTROL_CHANGE trigger; the shipped body text is already correct).
 

@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-20 (BUG-187 NULL-UUID identity corruption: guard + tripwire + adoption; see the latest session note. Main's BUG-183, renumbered on this branch — v1.5 had already claimed BUG-183…186.)
 **Current Phase:** ✅ **SHIPPED** — maintenance only
-**Status:** ✅ **COMPLETE.** All build phases done and gate-verified; **SP play-test green 2026-08-03 (items 1–15)** and the **MP/dedicated half (section D) green**, with every linked bug closed — BUG-002, BUG-006, BUG-018, BUG-085, BUG-086 (and BUG-087 next door on `controller-migration`). Compile clean (5924 files, Overthrow addon only). Fast 38 · All **68**. Zero `EPF_`/`EDF_` references repo-wide.
+**Status:** Complete - was: All build phases done and gate-verified; **SP play-test green 2026-08-03 (items 1–15)** and the **MP/dedicated half (section D) green**, with every linked bug closed — BUG-002, BUG-006, BUG-018, BUG-085, BUG-086 (and BUG-087 next door on `controller-migration`). Compile clean (5924 files, Overthrow addon only). Fast 38 · All **68**. Zero `EPF_`/`EDF_` references repo-wide. **Correction 2026-12-29:** BUG-018 is open for AI corpses: they do not survive a save. Player corpses do.
 **Post-ship:** BUG-104 fixed 2026-08-08 (SP/listen-host Continue: the session ID maps were never rebuilt after the world transition, so the HUD read $0). BUG-184 + BUG-185 fixed 2026-08-18 (vehicles rotated after load on top of persisted objects; reserved bodies visible on clients). BUG-187 fixed 2026-08-20 on main (backend handed out the NULL UUID as an identity — whole campaign keyed to 00000000-…; guard + tripwire + adoption, All 182/182 on main). Play-test re-checks owed — see the session notes.
 
 ---
@@ -74,7 +74,24 @@ The dividing line for "should this entity persist?" is not "is it important" but
 
 ---
 
+## Needs Human Verification
+
+Collected 2026-12-29 from the "Owed" lines of the session notes below.
+
+- [x] BUG-104: the real thing — save → restart → Continue, then check the balance, a shop purchase, and the camp/recruit menus (which ride the controller). | assumed OK 2026-12-29: released in v1.5.3
+- [x] BUG-184 ramp play-test (park on ramp, save, restart, continue — expect the `snapped back` log line if drift occurred) | assumed OK 2026-12-29: released in v1.5.3
+- [x] BUG-185 dedicated play-test (watcher sees the body vanish on disconnect, JIP client never sees it, reconnect restores it; same for a locked vehicle) | assumed OK 2026-12-29: released in v1.5.3
+- [x] BUG-187: start a fresh session, confirm identity is non-zero (`Setting up player:` line) | assumed OK 2026-12-29: released in v1.5.3
+- [x] BUG-187: continue the orphaned playthrough005 in Workbench and confirm the adoption log line fires and money/home/body come back | dropped 2026-12-29: that save now holds both records, so adoption skips it
+- [ ] BUG-187: the adoption of a zero-keyed save — verification needs a fresh flake-written save or manual record surgery | keep open: never proven
+
+---
+
 ## Session Notes
+
+### 2026-12-29 — Doc cleanup
+
+- /cleanup-docs: Complete, 59/60 to Complete, 60/60
 
 ### 2026-08-20 (BUG-187 FIXED, on main as BUG-183) — the backend handed out the NULL UUID as an identity, and a whole campaign was keyed to it
 

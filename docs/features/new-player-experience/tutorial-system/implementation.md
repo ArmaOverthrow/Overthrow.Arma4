@@ -1,7 +1,7 @@
 # Tutorial System — Implementation Plan
 
 **Epic:** new-player-experience (feature #1 of 5)
-**Status:** 🟢 Build complete (all 9 phases) · ⏳ play-test and string-table export owed
+**Status:** Complete - was: all 9 phases built, play-test and string-table export owed
 **Started:** 2026-08-07
 **Completed (build):** 2026-08-07
 **Last Updated:** 2026-08-07 (Phase 8 — §5 corrected against shipped code; DoD verdict in `tasks.md`)

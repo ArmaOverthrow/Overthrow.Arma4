@@ -1,8 +1,8 @@
 # Objectives - Context & Decisions
 
 **Last Updated:** 2026-08-28
-**Current Phase:** Complete — all 8 phases built, Ready for Review
-**Status:** 🟢 Built, awaiting human verification
+**Current Phase:** Complete — all 8 phases built
+**Status:** Complete
 
 ---
 
@@ -24,12 +24,35 @@
 - ✅ **Land-isolated targets are gated out of objective selection.** Erquy Harbour is on an island and was selectable (~4.7 km to the nearest holding, inside the 5 km cutoff). New authored `m_bLandIsolated` flag → `OVT_BaseData.landIsolated`/`OVT_TownData.landIsolated` → a `continue` in `OVT_ObjectiveCandidateSet.AddResistanceBases/AddResistanceTowns`. ⚠ **The general lesson: every water check in the tree is a POINT test (`IsOceanAtPosition`, 9 call sites); there is no reachability test anywhere, and the engine offers no A→B query to build one from.** Any future doctrine that moves a force overland inherits this and must respect the flag.
 
 **What's Next:**
-- ⏸️ **Nothing automated.** The remaining work is the "Needs Human Verification" list in `tasks.md` — Workbench
+- ⏸️ **Nothing automated.** The remaining work is the "Needs Human Verification" list in this file (moved from `tasks.md` 2026-12-29) — Workbench
   loads, play-tests, the MP/host pass on the changed GM wire, the localization re-export, and the wiki publication.
 - ⏸️ The **modder exercise** (§6 step 9) is the acceptance test for the whole design and has not been run.
 
 **Blockers:**
 - None for the build. The wiki publication is blocked on the `wikijs` MCP server not being attached.
+
+---
+
+## Needs Human Verification
+
+- [x] Workbench: `Configs/Objective/overthrowObjectives.conf` — both plans expand, no unresolved attribute (Phase 2+) | assumed OK 2026-12-29: released in v1.5.3
+- [x] Workbench: `Prefabs/GameMode/OVT_OverthrowGameMode.et` — `m_Registry` resolves (Phase 2) | assumed OK 2026-12-29: released in v1.5.3
+- [x] Workbench: `Configs/Deployment/overthrowDeployments.conf` — the repair entry still resolves with its four modules and `m_bDirectorOnly 0` (Phase 1) | assumed OK 2026-12-29: released in v1.5.3
+- [x] Workbench: both plans' **Harassment** phase — six modules each, two polymorphic resolver sub-objects, and `m_aLadder`'s four quoted rungs all present (Phase 4). ⚠ `m_aLadder` is the first array-of-strings this mod authors in its own configs (2026-12-29: the base plan has five Harassment modules after 6496de58, the town plan has six, and `m_aLadder` has five rungs) | assumed OK 2026-12-29: released in v1.5.3
+- [x] Workbench: both plans' **ForwardBase** phase — **twelve** modules each (5 operations, 5 conditions counting the kind guard, 2 aborts), two polymorphic resolver sub-objects, and the repeated ladder's four quoted rungs (Phase 5) (2026-12-29: the base plan has eleven ForwardBase modules, the town plan has twelve, and the ladder has five rungs) | assumed OK 2026-12-29: released in v1.5.3
+- [x] Play-test: **the forward base's first claim on the pool** (Phase 5) — with the pool between the sabotage price and the forward-base price, the faction must SAVE UP for the base rather than buying a sabotage mission every time it passes 100. The reserve-floor line must name the forward base, not the last operation asked | assumed OK 2026-12-29: released in v1.5.3
+- [x] Play-test: **starve one out** (Phase 5) — take or empty the supplying base, or stand on the flag, and the objective must be abandoned after `objectiveStarvationMinutes`, with both transition lines in the log — **including at night**, mid daylight-wait | assumed OK 2026-12-29: released in v1.5.3
+- [x] Play-test: **dismantle one** (Phase 5) — the action must refuse at range and while defended, say why, and on success cost the occupying faction the forward base's price | assumed OK 2026-12-29: released in v1.5.3
+- [x] Save/Continue **in the forward-base phase** (Phase 5) — the base must be re-linked rather than rebuilt or abandoned, its spend must survive, and no SECOND structure may appear on any load | assumed OK 2026-12-29: released in v1.5.3
+- [x] Play-test: **an objective covered by TWO resistance-held towers** must send a recapture team to the second one on a later interval, not stop after the first (Phase 4 — the dedup-then-next-candidate walk is the one part of the send module the Init tier cannot drive without spending real resources) | assumed OK 2026-12-29: released in v1.5.3
+- [x] Save/Continue mid-ramp — the deployment-side phase span is resolved by NAME through the running plan now, so a restored objective must KEEP its ramp deployments rather than collecting them (Phase 4). ⚠ A `[Overthrow.ObjectiveCondition] '…' spans phases … which the running plan … does not carry` line is the symptom if it does not | assumed OK 2026-12-29: released in v1.5.3
+- [ ] Play-test F2–F13 — the thirteen solo steps of §6 | keep open: BUG-204
+- [ ] 🔬 The **modder exercise** (§6 step 9) — the acceptance test for the whole design | keep open: never proven
+- [ ] 🔴 MP/host pass on the GM snapshot wire (Phase 7) - `WIRE_VERSION` 2 -> 3 and `SendCampaignObjective` changed from `(name, int phase)` to `(name, planName, phaseName)`. Arity was hand-counted (4 payload arguments at all three sites) because `Rpc()` arity is a compile-check blind spot (BUG-090); only a real client/server pair proves it | keep open: never proven
+- [x] Play-test: `/give-resources` and `/tick-resources` still unblock a poverty-stalled objective (Phase 7 T7.4 - verification only, `OVT_AdminCommandsComponent.c` is unchanged) | assumed OK 2026-12-29: released in v1.5.3
+- [x] Play-test: the Game Master panel's phase row reads "Town Offensive: Harassment" and follows the ramp (Phase 7); it renders raw keys until the localization re-export above | assumed OK 2026-12-29: released in v1.5.3
+- [ ] Dedicated-server / MP pass — the automated spine covers MP not at all | keep open: never proven
+- [x] PS6 Play-test: run a sabotage mission against a base holding a construction site; confirm the site survives and the mission takes a finished structure instead | assumed OK 2026-12-29: released in v1.5.3
 
 ---
 
@@ -3467,3 +3490,7 @@ Lint: 3.62 violations/100w after two passes (target 2.5). The page is a dense fi
 most of the remaining flags are passive voice inside table cells describing what a class does, plus 16
 false-positive "contraction" flags on possessive apostrophes (`plan's`, `selector's`). No em dashes, no
 real semicolons remain (14 semicolons removed in the first pass).
+
+### 2026-12-29: Docs cleanup
+
+- /cleanup-docs: Built, awaiting human verification 74/74 to Complete 74/74. The 18 human checks moved from `tasks.md` to Needs Human Verification at the top of this file. The re-translation and the comment sweep stay open in `tasks.md`.

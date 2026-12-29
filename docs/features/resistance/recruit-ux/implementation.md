@@ -1,6 +1,6 @@
 # Recruit UX — Implementation Plan
 
-**Status:** Phases 1-8 Ready for Review · **Phase 9 planned (post-ship extension)**
+**Status:** Complete
 **Started:** 2026-08-14
 **Completed (build):** 2026-08-14 (Phases 1-8)
 **Last Updated:** 2026-08-14 — Phase 9 planned

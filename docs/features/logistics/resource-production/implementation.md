@@ -1,8 +1,8 @@
 # Resource Production — Implementation Plan
 
-**Status:** ✅ Ready for Review
+**Status:** Complete
 **Started:** 2026-08-22
-**Target Completion:** Built 2026-08-22 — 8 phases + a cross-phase review. **The five-suite sweep never ran** (the harness refused `run-tests.sh`); play-tests A/B/C owed.
+**Target Completion:** Built 2026-08-22 — 8 phases + a cross-phase review. **The five-suite sweep never ran** (the harness refused `run-tests.sh`); play-tests A/B/C owed. (2026-12-29: the sweep ran on 2026-09-01.)
 **Last Updated:** 2026-08-22
 
 **Epic:** `logistics` (feature #5 — see `docs/features/logistics/epic-overview.md`; this plan adds the row)

@@ -44,7 +44,7 @@ play-tested green, the caret art redraw landed, and the seven deferred findings 
   - File(s): `Scripts/Game/UI/Map/LocationTypes/OVT_MapLocationBusStop.c` (NEW), `Configs/Map/OverthrowMap.conf`
   - Estimate: 🟡 1-2 hours
 
-- [x] ✅ **Retire `GetNearestBusStop` / `FindBusStop`; re-point the caller**
+- [x] ✅ **Retire `GetNearestBusStop` / `FindBusStop`; re-point the caller** - Replaced (the re-point half only): `map/fast-travel` moved the caller from `OVT_MapContext` to `Scripts/Game/Services/OVT_FastTravelService.c:539-546`, with the 15 m radius kept
   - Description: Delete `OVT_TownManagerComponent.GetNearestBusStop` (`:881`) and `FindBusStop` (`:1197-1203`); re-point `OVT_MapContext.c:453` at `OVT_Global.GetMapMarkers().GetNearestMarker(pos, BUS_STOP, 15)`. **Keep the 15 m radius** — changing it changes bus-travel behaviour, which is `map/fast-travel`'s call.
   - File(s): `Scripts/Game/GameMode/Managers/OVT_TownManagerComponent.c`, `Scripts/Game/UI/Context/OVT_MapContext.c`
   - Estimate: 🟡 1-2 hours
@@ -204,7 +204,7 @@ play-tested green, the caret art redraw landed, and the seven deferred findings 
   - File(s): `Scripts/Game/UI/Map/LocationTypes/OVT_MapLocationGunDealer.c`, `Configs/Map/OverthrowMap.conf`
   - Estimate: 🔴 2-3 hours
 
-- [x] ✅ **K8 — dual-affordance caret rendering**
+- [x] ✅ **K8 — dual-affordance caret rendering** - Removed (the text half only): the Dearer/Cheaper words went in 4287b2f1 (2026-08-10, user directive), and rows use the shared `RowIcon`. Direction still reads by glyph shape, not colour
   - Description: The row carries both an `ImageWidget` (`CaretIcon`) and a `TextWidget` (`CaretText`). Until the imageset has the caret glyphs, set the text and hide the image. One-line switch when the art lands. **Up vs down must not rely on colour alone.**
   - File(s): `UI/Layouts/Map/LocationTypes/OVT_MapInfoShop.layout`, shop indicator/handler
   - Estimate: 🟡 1-2 hours
@@ -307,20 +307,20 @@ provenance record, and the bug files are now the authority:
 
 ## Technical Debt
 
-- [ ] 💳 **T1 — Three manager-access idioms across ten types** - Priority: Low
+- 💳 **T1 — Three manager-access idioms across ten types** - Priority: Low
   - Description: Inherited cache vs own shadowing member (`Base`/`RadioTower`) vs per-call `OVT_Global` lookup (`Shop`/`Port`/`GunDealer`).
   - Reason: Grew organically across ten types.
   - Effort: Folded in opportunistically (Phase 3) — only types this feature already touches.
 
-- [ ] 💳 **T3 — Unregistered string data keys** - Priority: Low
+- 💳 **T3 — Unregistered string data keys** - Priority: Low
   - Description: A typo silently yields the default. Duplicated by convention between House/Warehouse and FOB/Camp.
   - Effort: `OVT_MapDataKeys.c` constants introduced in Phase 3, applied only to touched types.
 
-- [ ] 💳 **T5 — `OVT_MapLocationTown` is 307 lines** - Priority: Low
+- 💳 **T5 — `OVT_MapLocationTown` is 307 lines** - Priority: Low
   - Description: Three times the next largest; modifier chips built inline.
   - Reason: Not addressed — `Town` is not touched by this feature (K11).
 
-- [ ] 💳 **N10 — `OVT_MapLocationBase.GetIconNameForBase` (`:139-150`) is dead code** - Priority: Low
+- 💳 **N10 — `OVT_MapLocationBase.GetIconNameForBase` (`:139-150`) is dead code** - Priority: Low
   - Description: No callers; Base never overrides `GetIconName`/`OnSetupIconWidget`. Delete opportunistically **only** if Base is touched, otherwise leave.
 
 **Resolved:**

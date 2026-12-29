@@ -1,8 +1,8 @@
 # Dev-Ops — Epic Overview
 
 **Epic:** dev-ops
-**Status:** 🟡 In Progress
-**Last Updated:** 2026-08-02 04:50
+**Status:** 🟡 In Progress (2/6 features complete)
+**Last Updated:** 2026-12-29 22:27 (/cleanup-docs: statuses and counts checked against the code)
 
 > **This file is the epic marker.** Its presence in `docs/features/dev-ops/` is what tells every Beast Mode command (and future Web App / Discord clients) that this folder is an **epic**, not a plain feature. Keep it present and keep the required sections below filled in. It is the epic's equivalent of the project's `docs/overview.md`, scoped to this epic. The master `docs/overview.md` tracks this epic as a **single row**; the per-feature detail lives **here**.
 
@@ -24,9 +24,9 @@ The constituent features of this epic, in build order. This is the epic's equiva
 
 | # | Feature | Status | Tasks | Description |
 |---|---------|--------|-------|-------------|
-| 1 | workbench-automation | 🟡 Extension planned | 56/63 | Drive Workbench headlessly from WSL; compile check with real exit codes. Core ✅ 2026-08-01; Phase 7 (live-session agent debug bridge, research done 2026-08-04) planned |
-| 2 | autotest-foundation | ✅ Complete | 22/22 | Wire `SCR_Autotest` into Overthrow; prove `-autotest` → `junit.xml` end-to-end |
-| 3 | test-coverage | ✅ Complete | 61/62 (1 optional) | Behaviour-level suites in four tiers (30 assertions) + two group targets + the quarantined `core/persistence` acceptance gate |
+| 1 | workbench-automation | 🟡 In Progress (core ✅ 2026-08-01, Phase 7 unbuilt) | 56/63 (89%) | Drive Workbench headlessly from WSL; compile check with real exit codes. Core ✅ 2026-08-01; Phase 7 (live-session agent debug bridge, research done 2026-08-04) planned |
+| 2 | autotest-foundation | ✅ Complete | 22/22 (100%) | Wire `SCR_Autotest` into Overthrow; prove `-autotest` → `junit.xml` end-to-end |
+| 3 | test-coverage | ✅ Complete | 62/62 (100%), 1 dropped | Behaviour-level suites in four tiers (30 assertions) + two group targets + the quarantined `core/persistence` acceptance gate |
 | 4 | ci-pipeline | 📋 Planned | — | Self-hosted Windows runner, GitHub Actions, JUnit results surfaced on PRs |
 | 5 | release-automation | 📋 Planned | — | Workshop pack & publish via `-packAddon` / `-publishAddon*` |
 | 6 | mp-testing | 🟡 Phases 1–2 mostly done | — | Local dedicated server on the working tree (`tools/launch-server.sh`) + **verified one-command client join** (`launch-game.sh -- -client <ip:port>`), 2026-08-06. Two-client/JIP still untested; automated MP testing gated behind those |
@@ -93,7 +93,7 @@ Cross-feature tech debt and review findings. **Populated and updated by `/review
 
 ## Master Overview Rollup
 
-- **Rollup status:** In Progress (3/6 features complete; #6 mp-testing Phase 1 shipped)
+- **Rollup status:** In Progress (2/6 features complete, 140/147 tasks (95%) across features #1-#3; workbench-automation Phase 7 unbuilt; mp-testing Phases 1-2 mostly done).
 - **One-line summary for master:** Automated compile, test and release pipeline for Overthrow, built on Reforger 1.7.0's shipped autotest framework and Workbench CLI — replaces the manual play-testing quality gate.
 
 ---

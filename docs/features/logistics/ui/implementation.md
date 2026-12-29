@@ -1,6 +1,6 @@
 # Transfer UI — Implementation Plan
 
-**Status:** ✅ **Play-test GREEN 2026-08-21** — the user confirmed both consumers (port Import and warehouse Take) work correctly. Three polish items they raised are applied and re-gated: the duplicate empty-cart message removed, the cart panel given its own background, and Accept given a real binding (`KC_F` / `left_trigger`, superseding D5 — see the amendment in §5). **Owed:** a short re-check of those three tweaks, the `.st` re-export (Workbench, user), the wiki pass (blocked — no `wikijs` MCP server), and a clean Fast-group verdict (blocked on an unrelated virtualization/movement hang).
+**Status:** Complete - was: ✅ **Play-test GREEN 2026-08-21** — the user confirmed both consumers (port Import and warehouse Take) work correctly. Three polish items they raised are applied and re-gated: the duplicate empty-cart message removed, the cart panel given its own background, and Accept given a real binding (`KC_F` / `left_trigger`, superseding D5 — see the amendment in §5). **Owed:** a short re-check of those three tweaks, the `.st` re-export (Workbench, user), the wiki pass (blocked — no `wikijs` MCP server), and a clean Fast-group verdict (blocked on an unrelated virtualization/movement hang).
 **Started:** 2026-08-21
 **Target Completion:** TBD
 **Last Updated:** 2026-08-21

@@ -1,6 +1,6 @@
 # Map Territory Overlay — Implementation Plan
 
-**Status:** ✅ **COMPLETE — built, gate-green, and play-tested green by the user on 2026-08-11** (SP + MP, no issues)
+**Status:** Complete - was: **built, gate-green, and play-tested green by the user on 2026-08-11** (SP + MP, no issues)
 **Epic:** map (feature 6 of 8 — the **first stretch goal**)
 **Started:** 2026-08-11
 **Target Completion:** TBD

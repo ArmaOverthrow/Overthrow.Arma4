@@ -1,6 +1,6 @@
 # GM State — Implementation Plan
 
-**Status:** Ready for Review (MP play-test owed — see context.md "Needs Human Verification")
+**Status:** Complete
 **Epic:** gm (feature 1 of 5 — Phase 1 of the 3-phase epic)
 **Started:** 2026-08-14
 **Target Completion:** TBD

@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-13
 **Current Phase:** Phase 7 discharged 2026-08-13 (SP + gamepad + persistence + 4b probes, all green) — **only the two-client MP rows (I-2 … I-4) remain**
-**Status:** 🟢 Built and play-tested green in SP and on gamepad; MP isolation (I-2 … I-4) still unobserved
+**Status:** Complete - was: Built and play-tested green in SP and on gamepad; MP isolation (I-2 … I-4) still unobserved
 
 ---
 
@@ -19,16 +19,26 @@
 
 **What's Next:**
 
-- 🔴 **The two-client MP rows I-2 … I-4 are the feature's last open evidence** — per-profile preference isolation, JIP, and the all-rows-on parity check. They were explicitly not part of the 2026-08-13 session
-- 🔴 **That session gained a row (I-5, 2026-08-16):** two player-reported MP-only map defects were diagnosed and fixed blind — **BUG-176** (clients had NO base markers at all: `OVT_BaseData.entId` is `[NonSerialized]` and its only writer was the server's world query, so `OVT_MapLocationBase.PopulateLocations` skipped every base on a client; entity now optional + entId backfilled in `CheckBaseAndSetFaction`) and **BUG-177** (`RpcDo_RegisterCamp` re-derived the owner from the client's player-id table, racing its replication ⇒ `owner ""` ⇒ the private-camp filter hid the camp even from its owner; the RPC now carries the owner string + `isPrivate`, and the client filter treats unknown identity as "show"). Both fixes are code-complete, gated (compile 0 / 6057, Fast 125, All 166) and **entirely unobserved** — I-5 is their only possible evidence
+- 🔴 **The two-client MP rows I-2 … I-4 are the feature's last open evidence** — per-profile preference isolation, JIP, and the all-rows-on parity check. They were explicitly not part of the 2026-08-13 session - same checks as "I-2" to "I-4" in Needs Human Verification
+- 🔴 **That session gained a row (I-5, 2026-08-16):** two player-reported MP-only map defects were diagnosed and fixed blind — **BUG-176** (clients had NO base markers at all: `OVT_BaseData.entId` is `[NonSerialized]` and its only writer was the server's world query, so `OVT_MapLocationBase.PopulateLocations` skipped every base on a client; entity now optional + entId backfilled in `CheckBaseAndSetFaction`) and **BUG-177** (`RpcDo_RegisterCamp` re-derived the owner from the client's player-id table, racing its replication ⇒ `owner ""` ⇒ the private-camp filter hid the camp even from its owner; the RPC now carries the owner string + `isPrivate`, and the client filter treats unknown identity as "show"). Both fixes are code-complete, gated (compile 0 / 6057, Fast 125, All 166) and **entirely unobserved** — I-5 is their only possible evidence - same check as "I-5" in Needs Human Verification
 - ✅ ~~File F1 – F7 as bugs~~ — **filed 2026-08-13 as BUG-149 … BUG-155** (BUG-146…148 were already taken by parallel sessions). F7 = BUG-155 is the only one found by observation rather than code reading; the mapping table is in `findings.md`
-- **Retest the marker hover hitbox** — the gamepad pass surfaced hard-to-hover markers; fixed same-day at epic level (see the 2026-08-13 session note), but the fix's second iteration is unobserved
+- Retest the marker hover hitbox - see Needs Human Verification
 - ✅ **Phase 8 (`help-docs-sync`) is DONE** — and its most valuable output is what it **refused** to write. It cut five claims rather than ship them unverified: the **entire gamepad walkthrough** (the plan's P4 round trip is known-wrong at the D-pad-Left step since D4), the left-stick and character-movement consequences (hand-derived, unobserved), the journal/task-list exclusivity behaviour (unresolved until P1 says whether Overthrow's `m_aUIComponents` merges or replaces), K15's crash-with-panel-open caveat, and §3.3's hidden-is-cheaper property. 3 new `.st` ids (`{6A85D1E000000080}`–`{…0082}`), a Field Manual section, one edited tutorial sentence, and three wiki pages — each resolved **by slug and confirmed with `wikijs_get_page`**, never by search, which did return a wrong pageId exactly as the known hazard predicts
 - ✅ ~~The user must regenerate the six localization exports in Workbench~~ — **discharged by 2026-08-13**: F-11 passed (all ids render as English), which is only possible with the exports regenerated
 
 **Blockers:**
 
 - None. **Phase 7 is user-driven by design** and is not a blocker on the build.
+
+---
+
+## Needs Human Verification
+
+- [ ] **I-2** 🔴 Client A hides Houses and Territory; **B's map is unchanged.** B then hides Bases; **A's map is unchanged and A's houses/territory stay hidden.** Two profiles is also what proves preferences are **per profile** | keep open: never proven
+- [ ] **I-3** **JIP** — B joins *after* A has accumulated state and toggled filters. B's map is complete and unfiltered; A's filters persist across B's join | keep open: never proven
+- [ ] **I-4** With every row on, the map is **indistinguishable from the pre-feature map** — markers, info panels, fast travel, bus travel, territory shading and restriction rings all behave as before (2026-12-29: "indistinguishable from the pre-feature map" no longer holds, because later features added the influence layer, High Command lines and markers, recruits, resource piles, and production sites. The rest can still be checked) | keep open: never proven
+- [ ] **I-5** *(added 2026-08-16 — BUG-176/BUG-177 fix verification, player-reported MP-only defects fixed blind)* On a **client**: base markers exist for **both** factions, a captured base shows the resistance icon/colour and its real name, and fast travel to a captured base works. Camps: A places a camp while B is connected → both see it; A toggles it private → A keeps it, B loses it; A relogs → still on A's map (JIP) | keep open: never proven
+- [ ] **Retest the marker hover hitbox** — the gamepad pass surfaced hard-to-hover markers; fixed same-day at epic level (see the 2026-08-13 session note), but the fix's second iteration is unobserved | keep open: never proven
 
 ---
 
@@ -588,6 +598,12 @@ Gates after iteration 3: compile **exit 0 / 6007 files**, Fast **101** — both 
 Phase 7 baselines (5994 / 89) because parallel sessions have committed since; re-measured, not quoted.
 ⚠️ **Iteration 3 is unobserved** — the user should retest hover with the pad (markers should light up
 within ~32 px of the cursor, nearest wins) and tune `m_fHoverRadius` to taste.
+
+---
+
+## Session Note — 2026-12-29
+
+- /cleanup-docs: Built and play-tested green in SP and on gamepad, 112/112 (100/104 real boxes) to Complete, 100/100
 
 ---
 

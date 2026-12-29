@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-09 (feature closed — play-test passed, wiki edit applied)
 **Current Phase:** none, feature complete
-**Status:** 🟢 **COMPLETE** (24/24 tasks, play-test passed and signed off 2026-08-09, all owed items discharged)
+**Status:** Complete (24/24 tasks, play-test passed and signed off 2026-08-09, all owed items discharged)
 
 **Epic:** `new-player-experience` (feature #3 of 5 — depends on #1 `tutorial-system` and #2 `field-manual`, both shipped; parallel-buildable with #4 `first-spawn`)
 
@@ -28,7 +28,7 @@
 **What's Next:**
 - ✅ **Nothing on this feature.** It is closed.
 - ▶️ **`first-spawn`** and **`starter-jobs-retirement`** are the epic's remaining two, and #5's precondition (the as-built coverage mapping below) is satisfied.
-- 📋 **Never individually exercised, and honestly unverified rather than passed:** F5 (two tips queueing from one gun-dealer purchase), F7 (per-player isolation across two clients — the MP pass was not run), P10 (`bases-first-capture`), and the four Learn More link spot-checks. `bases-first-capture` carries the most residual risk, being the only entry delivered by the 300 m proximity fan-out rather than a per-player RPC.
+- 📋 **Never individually exercised, and honestly unverified rather than passed:** F5 (two tips queueing from one gun-dealer purchase), F7 (per-player isolation across two clients — the MP pass was not run), P10 (`bases-first-capture`), and the four Learn More link spot-checks. `bases-first-capture` carries the most residual risk, being the only entry delivered by the 300 m proximity fan-out rather than a per-player RPC. | keep open: never proven (the boxes are in Needs Human Verification)
 - 📋 **Two Field Manual strings are still known wrong** and were out of scope every phase: `WantedSystem_Text`'s "comes looking for you" and `BaseCapture_Text`'s "in that area". The public wiki is already right on both.
 
 **Blockers:**
@@ -120,7 +120,35 @@ Phase 2b added exactly one branch (no new case) to `OVT_TEST_Init_Tutorial_Manag
 
 ---
 
+## Needs Human Verification
+
+*Moved from `tasks.md` 2026-12-29. The steps for each check are still there. The sign-off of 2026-08-09 lists all of these as not exercised.*
+
+### From STEP 2 - The ten per-entry trigger checks (P1-P10)
+- [ ] P10 (`bases-first-capture`) (2026-12-29: the tip now fires on entering an enemy base, not on a control change) | keep open: never proven
+
+### From STEP 3 - Link and presentation spot-checks (at least four entries, four different manual sub-categories)
+- [ ] The prompt is visible on the HUD tip and reachable within its ~20 s window. (2026-12-29: not for P1 and P8, a show-over-UI tip hides the Overthrow Menu prompt and shows Learn more) | keep open: never proven
+- [ ] **Tips** in the main menu shows **the same tip**, full text, with **Learn More** visible. | keep open: never proven
+- [ ] **Learn More** opens the Field Manual **on that entry's page** - not the front page and not a neighbour. | keep open: never proven
+- [ ] After backing out and dismissing, repeating the trigger shows nothing. | keep open: never proven
+- [ ] The HUD tip never captured movement, aim or fire while it was up. | keep open: never proven
+- [ ] At 1080p the text fits the panel with no clipping and no overlap with the wanted / economy / progress HUD elements. | keep open: never proven
+
+### From STEP 4 - One multiplayer sanity pass (one entry, not all ten)
+- [ ] Client A buys at a shop: **only A** sees `economy-first-buy`, and B's log does not mention the id. | keep open: never proven
+- [ ] Client B then buys: B gets its own copy. | keep open: never proven
+
+### From Quick Status - never individually exercised
+- [ ] F5 (two tips queueing from one gun-dealer purchase) | keep open: never proven
+
+---
+
 ## Session Log
+
+### 2026-12-29 - docs cleanup
+
+- /cleanup-docs: Complete, 24/24 to Complete, 24/24
 
 ### 2026-08-09 - Phase 3 shipped (coverage mapping, verification, play-test checklist)
 

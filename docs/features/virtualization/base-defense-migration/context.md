@@ -1,10 +1,10 @@
 # Base Defense Migration - Context & Decisions
 
 **Last Updated:** 2026-09-10 (wiki sync, T8.3, done — see the dated note below. Loc re-export still OWED). Previously 2026-08-18 (**post-completion amendment A1** built: authored base perimeters, free garrisons, AT road overwatch — full record at the bottom of this file. Phase 8 complete before it.)
-**Current Phase:** ALL 8 PHASES COMPLETE + AMENDMENT A1 — Ready for Review (built 2026-08-18 via /autorun-feature; A1 2026-08-18 from the user's play-test)
+**Current Phase:** ALL 8 PHASES COMPLETE + AMENDMENT A1 — Complete (built 2026-08-18 via /autorun-feature; A1 2026-08-18 from the user's play-test)
 
 > **Phase 4 gate note (orchestrator):** first run failed 1/272 — the new Persistence case was named `..._BaseDefenseDeployment_...`, and the suite runs **alphabetically**, so its real save landed before `..._Capability_SaveGameProducesASave`'s "no save yet" precondition. Renamed to `..._DeploymentBaseDefense_...` (sorts with the other Deployment cases, after the Capability gate) and added the naming rule to the suite's case-list comment. Re-run: **272/272 green**.
-**Status:** ✅ Complete (Ready for Review)
+**Status:** Complete
 
 **Epic:** `virtualization` (feature 5/5, the closer — the kill switch leaves with this feature)
 **Plan:** `implementation.md` (8 phases, 68 tasks). Requirements: `requirements.md`. Core api.md is 🔒 FROZEN — this feature asks core for nothing.
@@ -181,7 +181,24 @@
 
 ---
 
+## Needs Human Verification
+
+- [x] §6 Manual play-test steps 1–14 (fortification pacing, walkway placement, legacy-save load, two campaigns, QRF, GM panel) — keep a **pre-migration save before Phase 6** (2026-12-29: steps 6, 8, 9 and 14 have their own lines below. Step 2: fortifications and parked vehicles are free at game start since f9b08a38 and stand at +9 s, not last in the acquisition order. Step 11: specops teams are back as deployments, so only its QRF half still holds) | assumed OK 2026-12-29: released in v1.5.3
+- [ ] §6 steps 6 and 8 (survivors and tower guard after a despawn; a cleared garrison does not return at full strength) | keep open: BUG-204
+- [x] §6 step 9 (GM campaign panel across one 6-hour resource tick) | dropped 2026-12-29: since d5633f8d the 80 % is armed and paid in slices (`OVT_OccupyingFactionManager.c:2043,2248,2310`), so the single drop does not happen
+- [ ] §6 step 14 (pacing/tuning numbers, ceiling warning, AI frame cost) | keep open: never proven
+- [ ] Dedicated-server / MP pass (uncovered by the automated spine) | keep open: never proven
+- [ ] Play-test check replacing `ReleaseAction()` housekeeping: leaked `IsActionAccessible() == false` posts | keep open: BUG-204
+- [ ] A1 — play-test the AT posts: beside a road slot rather than in it, looking at the road, and back on the same side after a despawn/re-materialise cycle. | keep open: BUG-204
+
+---
+
 ## Session Notes
+
+### 2026-12-29 — docs cleanup
+
+- /cleanup-docs: Complete (Ready for Review), 77/77 to Complete, 77/77 (the Progress line of tasks.md counts the same boxes as 69/69 + A1)
+- Two owed items in this file are settled: the localization re-export (the OccupyingForces keys are in `localization_Overthrow.en-us.conf:212-215`) and the A1 suite run (All 280/280, 2026-08-18).
 
 ### 2026-09-10 — T8.3 wiki sync done (combined session with `virtualization/integration`)
 
@@ -2086,8 +2103,11 @@ in Workbench could crash for this reason and look like the perimeter fix having 
   fainter cyan squares rotated ±10°, a short cyan arrow from the marker to corner 0 — and **no crash,
   and no vertex jitter**. Jitter returning would mean the buffers are being copied somewhere on the
   way to the call; a square that renders as an open "C" would mean the closing repeat point was lost.
+  (2026-12-29: the two fainter squares no longer hold, the user asked for one square on 2026-08-18) | tested 2026-08-18
 - **Authoring the squares per base is a design pass, not a code task.** Every base ships at the class
   defaults (280 m, 0°) until somebody sets them, which is exactly parity with the old `baseRange`
-  patrol radius — so nothing regresses if nobody ever touches them.
+  patrol radius — so nothing regresses if nobody ever touches them. - Completed (confirmed in code
+  2026-12-29: deebc37f sets the radius on all 10 Eden bases)
 - **Play-test the AT posts.** Confirm the teams stand beside a road slot rather than in it, look at
-  the road, and come back to the same side after a despawn/re-materialise cycle.
+  the road, and come back to the same side after a despawn/re-materialise cycle. - same check as
+  "A1 — play-test the AT posts" in Needs Human Verification

@@ -1,8 +1,8 @@
 # Fuel - Context & Decisions
 
 **Last Updated:** 2026-09-10 (T5.2 wiki sync closed)
-**Current Phase:** Complete + Amendments A1/A2 (pending loc re-export, play-test)
-**Status:** 🔍 Ready for Review
+**Current Phase:** Complete + Amendments A1/A2 (loc re-export and play-test done 2026-08-18)
+**Status:** Complete
 
 ---
 
@@ -19,14 +19,14 @@
 
 - ✅ Phase 4 (4/4): modded `SCR_SupportStationManagerComponent.OVT_GetSupportStationsOfType` (copies the internal `m_mSupportStations` bucket), `OVT_FuelUtils.FindFuelSourcesCovering` / `FindFuelSourcesNear` + `CollectFuelStations` helper, doxygen audit (one gap: the ledger ctor), loc audit clean (5/5 keys present). 1 new Logic case. Gate: `compile-check.sh` exit 0.
 
-- 🟡 Phase 5 (1/2): in-game help done (new Field Manual page **Fuel** + new **fuel-depot-built** tutorial popup, 10 new loc keys). Public wiki sync BLOCKED on wiki auth - see session notes.
+- ✅ Phase 5 (2/2): in-game help done (new Field Manual page **Fuel** + new **fuel-depot-built** tutorial popup, 10 new loc keys). Public wiki sync done 2026-09-10 (it was BLOCKED on wiki auth until then - see session notes).
 
 - ✅ Amendment A2 (3/3, ADVANCED network, user play-test): Fill now scopes to the tank whose action you hold (vanilla's own rule), a third Fill instance on the truck cargo context so fuel moves depot -> truck -> depot, depot capacity 10,000 L. Wire is now `RplId` + `m_iFuelTankID`.
 
 - ✅ Amendment A1 (4/4, ADVANCED network, user request): fast **Fill Tank** hold action. `OVT_FuelFillPlan` + `OVT_FuelPricing.ComputeFillPlan` (1 new Logic case, red-proven), new controller component `OVT_FuelRequestComponent` (one `RplId` on the wire, server re-derives everything), `OVT_FillFuelAction` on the vehicle base `fuel_cap` context and the depot's `default` context, `OVT_FuelUtils` fill-discovery half, 4 loc keys, 1 Field Manual sentence. Vanilla Refuel untouched. Gate: `compile-check.sh` exit 0.
 
 **What's Next:**
-- 📋 Human: manual play-test steps A–H in `implementation.md` **and step I in `tasks.md`** (I4/I5/I6 rewritten for A2) (the real gate — fuel/MP/prefabs unreachable by the harness); `localization_Overthrow.en-us.conf` re-export in Workbench (14 new keys render raw until then)
+- 📋 Human: manual play-test steps A–H in `implementation.md` **and step I in `tasks.md`** (I4/I5/I6 rewritten for A2) (the real gate — fuel/MP/prefabs unreachable by the harness); `localization_Overthrow.en-us.conf` re-export in Workbench (14 new keys render raw until then) | tested 2026-08-18
 - ✅ Phase 5 T5.2 public wiki sync: closed 2026-09-10. See the session note below for pages and lint scores.
 - Final gates this session: All 285/285 (after Phase 3), Fast 234/234 (after Phase 4), Phase 5 suite skipped (docs/config/loc only), compile-check exit 0 at end.
 
@@ -142,6 +142,10 @@ Per `implementation.md` § Testing Strategy: 4 Logic-tier cases (Fast), 1 persis
 ---
 
 ## Session Notes
+
+### 2026-12-29
+
+- /cleanup-docs: Ready for Review 36/36 to Complete 36/36
 
 ### 2026-09-10 - Phase 5 T5.2 closed: public wiki sync
 

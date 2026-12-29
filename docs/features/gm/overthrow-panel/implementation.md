@@ -1,6 +1,6 @@
 # Overthrow Panel — Implementation Plan
 
-**Status:** Ready for Review
+**Status:** Complete
 **Epic:** gm (feature 2 of 5 — Phase 1 of the 3-phase epic)
 **Started:** 2026-08-15
 **Target Completion:** 2026-08-15 (built + user-verified same day)

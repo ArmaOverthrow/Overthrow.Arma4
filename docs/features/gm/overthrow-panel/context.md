@@ -3,7 +3,7 @@
 **Feature:** gm/overthrow-panel (epic `gm`, feature 2 of 5 — first renderer over the gm-state seam)
 **Last Updated:** 2026-08-16
 **Current Phase:** Complete
-**Status:** ✅ Complete — user-verified; absorbed gm-state MP checklist discharged 2026-08-16 (batched epic test session)
+**Status:** Complete — user-verified; absorbed gm-state MP checklist discharged 2026-08-16 (batched epic test session)
 
 ---
 
@@ -282,6 +282,9 @@ different arrangement parents its own container widget in.
 - The earlier "MP all pass on own server" claim is downgraded: it verified panel rendering only — the
   stuck-"Waiting" report that followed exposed the lifecycle bug. gm-state's dedicated-server/JIP/negative
   log-based checks remain owed; the WB host path is now genuinely proven.
+
+### 2026-12-29
+- /cleanup-docs: Complete 26/26 to Complete 26/26 (implementation.md said Ready for Review)
 
 ---
 

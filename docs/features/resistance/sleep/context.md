@@ -1,8 +1,8 @@
 # Sleep - Context & Decisions
 
 **Last Updated:** 2026-09-10 (wiki sync done, feature fully closed)
-**Current Phase:** Complete — six phases + Phase 7 review fixes, 34/34
-**Status:** 🟢 **DONE** — every automated gate green (All group 179/179), the full play-test checklist passed, and the public wiki is in step with the manual.
+**Current Phase:** Complete — six phases + Phase 7 review fixes, 33/33
+**Status:** Complete - was: every automated gate green (All group 179/179), the full play-test checklist passed, and the public wiki is in step with the manual.
 
 ---
 
@@ -86,7 +86,7 @@ built on `main`, not as a description of the code on this branch.
   `tools/compile-check.sh` exit 0.
 
 **What's Next:**
-- Nothing. All thirty-four tasks are complete.
+- Nothing. All thirty-three tasks are complete.
 - ✅ **The play-test checklist PASSED in full** (user, 2026-08-19) — every item green, including the R5 gate
   (item 1, a bed inside an owned house), the Q1/Q2 payout-counting runs from 10:00 and 12:00, the midnight
   date wrap, the pad-only pass and the multiplayer F11 check.
@@ -533,3 +533,7 @@ bullet in the Placing list), **FOB** (id 17, a cot sentence in Building Capabili
 list). Every page was re-read with `wikijs_get_page` after the write and its content confirmed against what
 was sent. The Field Manual and cot text this session mirrors were already in place from Phase 6 and were not
 touched again.
+
+### 2026-12-29: docs cleanup
+
+- /cleanup-docs: DONE, 34/34 to Complete, 33/33 (the file always held 33 boxes)

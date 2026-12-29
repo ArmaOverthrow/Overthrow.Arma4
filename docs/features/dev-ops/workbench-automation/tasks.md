@@ -94,7 +94,7 @@
 
 ## Phase 3: tools/compile-check.sh (10/10 complete) ✅ — ADVANCED AGENT RECOMMENDED
 
-- [x] ✅ **3.1 CLI surface** — `--config --timeout --all --absolute --keep-log --verbose --allow-concurrent --help`; defaults from env vars from findings
+- [x] ✅ **3.1 CLI surface** — `--config --timeout --all --absolute --keep-log --verbose --allow-concurrent --help`; defaults from env vars from findings - Not built (`--config` only): Workbench ignores the argument (findings 1.4e), so `tools/compile-check.sh:148-150` rejects it with exit 2
   - File(s): `tools/compile-check.sh`
   - Estimate: 🟡 Medium
 
@@ -133,7 +133,7 @@
   - File(s): `tools/launch-game.sh`
   - Estimate: 🟡 Medium
 
-- [x] ✅ **4.2 Default client launch shape** — `-gproj <base> -addonsDir <parent> -addons EDF,EPF,Overthrow -profile <name>`; caller duplicates take precedence
+- [x] ✅ **4.2 Default client launch shape** — `-gproj <base> -addonsDir <parent> -addons EDF,EPF,Overthrow -profile <name>`; caller duplicates take precedence - Replaced (the addon values only): EDF and EPF went out with 28c121bd; now `-addons Overthrow` and `-addonsDir <addon farm>` (`tools/launch-game.sh:48-52, 206-217`)
   - Estimate: 🟡 Medium
 
 - [x] ✅ **4.3 Non-disruptive defaults** — `-noFocus -noThrow -window -logLevel debug` (BI's own autotest set), overridable
@@ -184,7 +184,7 @@
 
 ## Phase 6: Documentation updates — Definition of Done (7/7 complete) ✅
 
-- [x] ✅ **6.1 `CLAUDE.md`** — rewrite "cannot compile/build" bullet + "No automated builds" constraint; keep "no unit tests"/"no debugger"
+- [x] ✅ **6.1 `CLAUDE.md`** — rewrite "cannot compile/build" bullet + "No automated builds" constraint; keep "no unit tests"/"no debugger" - Replaced: `CLAUDE.md` is now one line, `@AGENTS.md`; the statements live in `.claude/skills/workbench-workflow/SKILL.md:51-57, 278-281`
 - [x] ✅ **6.2 `docs/technical-design.md` §2** — "No automated builds" bullet no longer claims Claude/CI can never verify compilation
 - [x] ✅ **6.3 `docs/technical-design.md` §10** — item 1: automated compile check is the first gate; GUI is the interactive path; do NOT touch "There is no test suite"
 - [x] ✅ **6.4 `docs/mission-statement.md`** — "Automating the quality gate": first stage landed

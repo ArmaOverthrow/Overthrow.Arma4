@@ -1,8 +1,8 @@
 # Damage & Destruction (`core/damage`) - Context & Decisions
 
 **Last Updated:** 2026-08-22 (post-close fix 2: the BD31 numbers had never reached the Barracks or the Warehouse — both added after the 2026-08-21 fix from the pre-fix template; repo-wide gate added)
-**Current Phase:** Closed (post-close fix 2 landed 2026-08-22; play-test of both post-close fixes owed)
-**Status:** ✅ Complete — play-test green 2026-08-20; **post-close fixes 2026-08-21 and 2026-08-22 landed, two play-test items owed (see Needs human verification)**
+**Current Phase:** Closed (post-close fix 2 landed 2026-08-22; play-test of both post-close fixes closed as assumed OK 2026-12-29)
+**Status:** Complete - was: play-test green 2026-08-20; **post-close fixes 2026-08-21 and 2026-08-22 landed, two play-test items owed (see Needs human verification)**
 
 **Epic:** `core` (feature #8) · **Plan:** `implementation.md` (8 phases) · **Scope truth:** `requirements.md` · **Branch:** `v1.5`
 
@@ -733,9 +733,10 @@ Pre-loaded from the plan — traps every implementing agent must already know:
 - [x] ✅ **Phase 8 (8.U1, cont.)** — **The three surfaces agree.** In game, the Field Manual's *Ruins and Repair* page and the *Counter Attacks* page must say the same thing about a demolished structure, and the price wording (half on Easy/Normal, three quarters on Hard, full at Extreme/Insane) must match what the repair action actually charges on the preset being played. The wiki is the third surface and is **not published yet** — see below.
 - [x] ✅ **Phase 8 (8.3)** — **The wiki sync is owed and could not be attempted.** No `mcp__wikijs__*` tool was exposed to the Phase 8 session, so nothing was written and nothing was invented. Paste-ready text: `docs/features/core/damage/wiki-draft.md`. ⚠ `occupying/counter-attacks` T10.3 is owed on the same page set; do both in one pass.
 - [x] ✅ **Final** — the 11-item dedicated-server MP play-test in `implementation.md` §7.
-- [ ] **Post-close fix (2026-08-21, BD31–33)** — in a campaign (listen host is enough): **(a)** empty two magazines of rifle fire and a belt of .50 into a built tent/tower/garage/bunker — nothing happens, no phase change, `/repair-structure` is not even offered; **(b)** four or five rifle rounds into a built **Fuel Depot** — fireball, ruin; park a truck against an intact depot and nudge it — nothing; **(c)** GM **Neutralize** a tent, `/repair-structure` it, then shoot it once — it must stay standing (this is the repair-health hole); **(d)** a campaign saved BEFORE this fix loads with its structures intact and they obey (a)–(c). ⚠ Built structures in an EXISTING campaign keep their new numbers only because health is re-derived on load (buildables do not persist hit-zone health), so no migration is needed.
-- [ ] **Post-close fix 2 (2026-08-22, BD34)** — empty a magazine into a built **Barracks** and a built **Warehouse**: no phase change, no ruin, `/repair-structure` not offered. These are the two prefabs the 2026-08-21 fix never reached.
-- [ ] **Post-close fix 3 (2026-08-22, BD35/BD36)** — **(a)** `/ruin-structure` a **Barracks**: the furniture and the interior lights go with it, nothing floats above the rubble; `/repair-structure` brings them back. **(b)** the same on a built **Bunkers** — the rubble must no longer sit inside intact sandbags. **(c)** stand in a burning ruin's flames: you take fire damage within ~5 m and stop taking it when you step out or when the 120 s burn ends; walk an AI into it and it is hurt too. **(d)** on a listen host + one client, both (a) and (b) look the same on both machines.
+- [x] **Post-close fix (2026-08-21, BD31–33)** — in a campaign (listen host is enough): **(a)** empty two magazines of rifle fire and a belt of .50 into a built tent/tower/garage/bunker — nothing happens, no phase change, `/repair-structure` is not even offered; **(b)** four or five rifle rounds into a built **Fuel Depot** — fireball, ruin; park a truck against an intact depot and nudge it — nothing; **(c)** GM **Neutralize** a tent, `/repair-structure` it, then shoot it once — it must stay standing (this is the repair-health hole); **(d)** a campaign saved BEFORE this fix loads with its structures intact and they obey (a)–(c). ⚠ Built structures in an EXISTING campaign keep their new numbers only because health is re-derived on load (buildables do not persist hit-zone health), so no migration is needed. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Post-close fix 2 (2026-08-22, BD34)** — empty a magazine into a built **Barracks** and a built **Warehouse**: no phase change, no ruin, `/repair-structure` not offered. These are the two prefabs the 2026-08-21 fix never reached. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Post-close fix 3 (2026-08-22, BD35/BD36)** — **(a)** `/ruin-structure` a **Barracks**: the furniture and the interior lights go with it, nothing floats above the rubble; `/repair-structure` brings them back. **(b)** the same on a built **Bunkers** — the rubble must no longer sit inside intact sandbags. **(c)** stand in a burning ruin's flames: you take fire damage within ~5 m and stop taking it when you step out or when the 120 s burn ends; walk an AI into it and it is hurt too. | assumed OK 2026-12-29: released in v1.5.3
+- [ ] **Post-close fix 3 (2026-08-22, BD35/BD36)** — **(d)** on a listen host + one client, both (a) and (b) look the same on both machines. | keep open: never proven
 
 ---
 
@@ -777,6 +778,10 @@ House rules: recorded proof-it-can-fail preamble per case; **no `maxAttempts`**;
 ---
 
 ## Session Notes
+
+### 2026-12-29 — Doc cleanup
+
+- /cleanup-docs: Complete, 80/80 to Complete, 80/80
 
 ### 2026-08-21 — Post-close fix: buildables died to single bullets (BD31–33)
 

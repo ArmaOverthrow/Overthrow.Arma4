@@ -1,7 +1,7 @@
 # First Spawn — Implementation Plan
 
 **Epic:** new-player-experience (feature #4 of 5)
-**Status:** 🟢 **COMPLETE** (49/49 tasks · compile-check 0, Fast 51, All 88 · play-test passed and signed off 2026-08-09 · string export done · one `.st` re-export owed for `OVT-FieldManual_Welcome_Text2`)
+**Status:** Complete (49/49 tasks · compile-check 0, Fast 51, All 88 · play-test passed and signed off 2026-08-09 · string export done, with the re-export for `OVT-FieldManual_Welcome_Text2`, confirmed 2026-12-29)
 **Started:** 2026-08-09
 **Completed:** 2026-08-09
 **Last Updated:** 2026-08-09

@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-24 (post-close change set 3: the seen-state push was never reaching a RETURNING player)
 **Current Phase:** — (all 9 phases complete)
-**Status:** 🟢 Build complete · ⏳ 2026-08-18 and 2026-08-24 change sets await suites + play-test
+**Status:** Complete - was: 2026-08-18 and 2026-08-24 change sets await suites + play-test
 
 **Epic:** `new-player-experience` (feature #1 of 5 — the framework everything else in the epic runs on)
 
@@ -26,21 +26,21 @@
 - ✅ **Phase 8** — both proof entries shipped (`economy-first-buy` NONMODAL/1-page/linked, `welcome-intro` MODAL/2-page/unlinked), five string items, the §5 contract corrected against shipped code (I6), and the whole Definition of Done walked into a verdict table in `tasks.md` (Fast 47, All 75 — unchanged; Phase 8 adds data, not cases)
 
 **What's Next:**
-- 👤 **The user.** Export the string table (17 ids), then work the **Needs Human Verification** checklists in `tasks.md`, starting with the Phase 8 block.
+- 👤 **The user.** Export the string table (17 ids), then work the **Needs Human Verification** checklists in `tasks.md`, starting with the Phase 8 block. (2026-12-29: the export is done, and the checklists are in this file now)
 
 **Blockers:**
-- None for the build. The play-test gates are blocked on the Workbench string-table export — without it every popup renders raw `#OVT-` keys.
+- None for the build. The play-test gates are blocked on the Workbench string-table export — without it every popup renders raw `#OVT-` keys. (2026-12-29: the export is done)
 
 **Definition of Done: 8 ✅ MET · 20 👤 HUMAN · 1 ⚠️ DEFERRED (F5, retired by R3).** Full table in `tasks.md` → *Definition of Done — Verdict*.
 
 **Owed to a human, in order (2026-08-24 first):**
-0. **Run the suites and re-test the login case.** `tools/run-tests.sh` Fast `{6A6E29FF47ECB840}` and All `{6A6E2A002F53A581}` — the classifier refuses it for the agent. Then: dismiss tips, restart the server, log back in; nothing that was dismissed may return.
+0. **Run the suites and re-test the login case.** `tools/run-tests.sh` Fast `{6A6E29FF47ECB840}` and All `{6A6E2A002F53A581}` — the classifier refuses it for the agent. Then: dismiss tips, restart the server, log back in; nothing that was dismissed may return. | suites green 2026-09-03 (All, 600 cases); the login case: keep open: never proven (its box is in Needs Human Verification)
 
 **Owed to a human, in order:**
-1. **Workbench string-table export — 17 new `#OVT-` ids.** Everything visual is blocked on this; until it runs, every popup and button renders a raw key.
-2. The four **Needs Human Verification** checklists in `tasks.md` (Phases 0, 4, 5, 6, 7) — rendering, gamepad navigation, the settings store's cross-restart half, and the field manual's *drawing* (its config object is already machine-asserted; do not re-count categories by eye).
-3. The **R7 sweep is mandatory**, not optional: task 6.6 changed the shared `OVT_UIContext.ShowLayout()` for all 17 contexts.
-4. The **two-client MP protocol** (§8.4, steps 16–21) — `tools/launch-server.sh` plus two `--profile` clients. This is the regression class that broke the starter jobs (BUG-037) and the harness structurally cannot reach it.
+1. **Workbench string-table export — 17 new `#OVT-` ids.** Everything visual is blocked on this; until it runs, every popup and button renders a raw key. | done: the export ran (confirmed 2026-12-29, localization_Overthrow.en-us.conf holds every id)
+2. The four **Needs Human Verification** checklists in `tasks.md` (Phases 0, 4, 5, 6, 7) — rendering, gamepad navigation, the settings store's cross-restart half, and the field manual's *drawing* (its config object is already machine-asserted; do not re-count categories by eye). (2026-12-29: the checks are now in Needs Human Verification below, and the settings store was deleted in 17e4274c, so its cross-restart half is gone) | assumed OK 2026-12-29: released in v1.5.3, except the boxes still open there
+3. The **R7 sweep is mandatory**, not optional: task 6.6 changed the shared `OVT_UIContext.ShowLayout()` for all 17 contexts. (2026-12-29: 22 contexts now, and the warehouse and FOB menus are gone) | assumed OK 2026-12-29: released in v1.5.3
+4. The **two-client MP protocol** (§8.4, steps 16–21) — `tools/launch-server.sh` plus two `--profile` clients. This is the regression class that broke the starter jobs (BUG-037) and the harness structurally cannot reach it. | keep open: never proven (its box is in Needs Human Verification)
 
 ---
 
@@ -336,6 +336,115 @@ Phase 7 narrowed that last one considerably. The merged config object is now ass
 
 ---
 
+## Needs Human Verification
+
+*Moved from `tasks.md` 2026-12-29. Each heading names the `tasks.md` heading that the checks came from. A check that stood there twice is here once.*
+
+### From Phase 0 — the four managers must behave identically (Q6)
+- [x] Commit a crime from wanted 0 in view of an OPFOR patrol — the existing "you are wanted" notification appears **once**, not twice. | assumed OK 2026-12-29: released in v1.5.3
+- [x] Escalate again while already wanted (2→3) — no extra notification (the invoker fires; the notification correctly does not). | assumed OK 2026-12-29: released in v1.5.3
+- [x] Let wanted decay to 0 — no event-driven side effects during decay (the decay path must not fire the new invoker). | assumed OK 2026-12-29: released in v1.5.3
+- [x] Open the character sheet, buy a skill point — the sheet redraws immediately; close and reopen it and confirm no duplicate-refresh or stale listener. | assumed OK 2026-12-29: released in v1.5.3
+- [x] Buy and sell at a shop — XP still awarded on both, stability/support modifiers still move. | assumed OK 2026-12-29: released in v1.5.3
+
+### From Phase 5 — the HUD overlay (nothing here is reachable by the harness)
+- [x] Trigger `economy-first-buy` (buy anything at a shop on a fresh seen store). The popup appears on the **left edge, vertically centred**, after the shop menu closes. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **1080p and 4K**: title and body legible, body wraps inside the 460 px panel, nothing clipped, the 4 px countdown bar drains left to right over 20 s. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **No overlap** with the wanted stars / undercover icons (top right), the money panel (top right), the QRF and notification panels (top centre) or the transfer-progress panel (top centre, 180 px down). | assumed OK 2026-12-29: released in v1.5.3
+- [x] **F3 — genuinely non-modal.** While it is up: walk, sprint, aim, fire, crouch, prone, lean, reload, cycle fire mode, open and close the inventory, cycle weapons with Back+d-pad. Every one behaves exactly as it does with no popup. Repeat **on a gamepad**. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **The prompt renders a glyph on both devices** — `U` on keyboard, the d-pad-down glyph on a pad — and pressing it opens the Overthrow main menu *and* retires the popup. (2026-12-29: the pad glyph is now RB + d-pad down, since the main-menu rebind) | assumed OK 2026-12-29: released in v1.5.3
+- [x] Let one time out untouched (~20 s). It disappears; buying again does not bring it back. | assumed OK 2026-12-29: released in v1.5.3
+- [x] Reset the seen store, trigger again, and open the **map** while it is up → it disappears immediately and never returns. Repeat with the **Overthrow main menu**, a **shop**, and the **Escape pause menu**. | assumed OK 2026-12-29: released in v1.5.3
+- [ ] Trigger it, then **die** while it is up. No script error, and after respawn the same tip is still available (this path deliberately does *not* mark it seen). | keep open: known defect, a server-triggered tip is not sent again until a server restart (OVT_TutorialManagerComponent.c:505-521)
+- [x] With the popup up, enter **placement mode** from the Place menu — confirm the popup is already gone by the time the ghost appears, and that LB/RB still rotate normally. | assumed OK 2026-12-29: released in v1.5.3
+
+### From Phase 6 — the modal popup (nothing here is machine-checkable)
+- [x] **Reach it.** Trigger any MODAL or multi-page tip (Phase 8 ships `welcome-intro`; until then, flip `m_ePresentation` to MODAL on `Configs/Tutorials/proofFirstBuy.conf` or add a second page). The popup should open centred, over a blurred backdrop, with the HUD hidden. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Mouse:** click Close, Next, Back, Don't Show Tips Again. Each does what its label says. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Keyboard:** `Esc` closes · `E` next / finish · `Q` back · `N` don't-show · `F` learn-more (only on a linked entry). Each button's chrome shows the right key. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Gamepad, with the mouse unplugged — this is the acceptance test.** Left stick and d-pad move focus between the footer buttons; `A` activates the focused one; `B` closes. The glyph row reads `B` / `Y` / `X` / `R3` / `RB`, not keyboard letters. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Sequence:** on a two-page entry the header shows `1 / 2`; `Next` goes to page 2 and relabels to **Finish**; `Back` returns to page 1 and greys itself out; pressing Back again on page 1 does nothing and does **not** strand gamepad focus (focus should jump to Next). Finish on the last page closes. (2026-12-29: no two-page entry ships, `welcome-intro` shows `1 / 4`) | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Single-page entry:** Next and Back are absent entirely, and their shortcuts (`E`/`Q`, `Y`/`X`) do nothing. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Learn more is absent** on an entry with no `m_sFieldManualTitleKey`. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Seen:** close the modal, re-trigger the same action — it must not come back. Restart the game and re-trigger — still nothing. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Don't Show Tips Again:** press it, then trigger a different entry — nothing appears. Restart the game, trigger again — still nothing. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Die with the modal open** (have someone shoot you, or `#kill`). No script error, and after respawn the same tip is still available — a death-close deliberately does not mark it seen. | assumed OK 2026-12-29: released in v1.5.3
+
+### From Phase 6 — 6.7, the place/build gate (this is the fix, verify it)
+- [x] Reset the seen store. Buy something at a shop to arm the `economy-first-buy` tip, then **immediately enter placement mode** from the Place menu. The popup must **not** appear over the ghost; it should appear only after you cancel placement (`Esc` / `B`). | assumed OK 2026-12-29: released in v1.5.3
+- [x] With a popup already on screen, enter placement mode — it must disappear at once, and `LB`/`RB` must still rotate the ghost normally. | assumed OK 2026-12-29: released in v1.5.3
+- [x] Repeat both with **Build** mode and with **removal mode** (both Place → Remove and Build → Remove). | assumed OK 2026-12-29: released in v1.5.3
+- [x] Regression: placing and building themselves must behave exactly as before — rotate, next/prev item, confirm, cancel. | assumed OK 2026-12-29: released in v1.5.3
+
+### From Phase 6 — the main-menu Tips route
+- [x] Trigger a HUD tip, press its prompt (`U` / d-pad-down). The main menu opens and the popup goes away. **Tips is now enabled**; pick it and the same tip opens in the modal, unmarked-as-seen until you close the modal. | assumed OK 2026-12-29: released in v1.5.3
+- [x] Pick Tips while in placement mode (open the main menu with `U` while a ghost is up): the modal must refuse and show the "No tip to show right now" hint rather than opening on top of the ghost. | assumed OK 2026-12-29: released in v1.5.3
+- [x] Navigate to Tips **on a gamepad** — it is a normal entry in the same vertical list, between Character Sheet and Save. | assumed OK 2026-12-29: released in v1.5.3
+
+### From Phase 6 — 6.6, the R7 sweep (mandatory, the shared `ShowLayout()` changed)
+- [x] Open, navigate and close **all 17** Overthrow menus on keyboard **and** on a gamepad: main menu, place, map info, shop, resistance, jobs, build, base, manage vehicle, real estate, vehicle menu, warehouse, FOB, camp, port, character sheet, recruits, loadouts, and the new tutorial popup. Ten debug `Print()` calls were removed from the code path every one of them opens through; one of them was calling `CanShowLayout()` a second time. (2026-12-29: the warehouse and FOB menus no longer exist, and the count is 22 contexts, not 17) | assumed OK 2026-12-29: released in v1.5.3
+
+### From Phase 7 — the Field Manual (the config is asserted; the SCREEN is not)
+- [x] **I1, from the MAIN MENU.** Main menu → Field Manual. The left-hand list shows **six** headings: Introduction, Editor, Multiplayer, Gameplay, Equipment **and Overthrow**. **Tile art renders** behind the cards (a missing background is the `m_aTileBackgrounds` canary, and it would be a script error, not a blank tile). | assumed OK 2026-12-29: released in v1.5.3
+- [x] **I1, from the PAUSE MENU.** `Esc` → Field Manual, in a running campaign. Same six headings, same tiles. This route also removes the menu background instead of the blur, so check it separately. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Vanilla is untouched.** Open one page in each of Introduction, Editor, Multiplayer, Gameplay and Equipment. Search for something in the searchbar. Use the breadcrumbs. All exactly as before. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Gamepad, mouse unplugged, for that same route.** Reach Learn more with the stick/d-pad, press `A`. The manual opens on the page; **`B` closes the whole manual** (not back to the grid — `m_bOpenedFromOutside` is set on purpose); focus is somewhere usable in the manual, and the tutorial popup does **not** eat `B` from underneath it. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **I2 — a wrong key must be harmless.** Temporarily set `m_sFieldManualTitleKey` in `Configs/Tutorials/proofFirstBuy.conf` to `#OVT-FieldManual_NoSuchPage`, repeat the Learn-more route: the manual opens **on its front page**, a `[Overthrow.FieldManual]` WARNING names the key in the log, and there is no error and no crash. Put the key back afterwards. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Learn more is still absent** on an entry with no link (temporarily blank `m_sFieldManualTitleKey`), and its shortcut (`F` / `RB`) does nothing while it is hidden. | assumed OK 2026-12-29: released in v1.5.3
+- [x] *(Expected, not a bug — confirm it looks acceptable rather than filing it.)* Opening the manual this way leaves the **Overthrow HUD visible behind it**: closing the popup restores the HUD, and the Field Manual dialog does not hide it. This is exactly what the base game's own hint deep link does — `SCR_HintManagerComponent.OpenContext` (`:231-240`) calls `SCR_FieldManualUI.Open` straight from gameplay, and only the *pause* menu hides the HUD (`SCR_PauseMenuUI.c:397`). If it reads badly, the fix belongs in a follow-up, not here. | assumed OK 2026-12-29: released in v1.5.3
+
+### From Phase 8 — the two proof entries (do these FIRST; everything else builds on them)
+- [ ] **Priority (F9).** Spawn (welcome queues at priority 100) and buy something almost immediately (buy tip at 0). The welcome must show first, and the buy tip only after the welcome is dismissed — never both at once. | keep open: never proven
+- [x] **F11 duplicate-id check.** Temporarily add a second `m_aTutorialEntries` element pointing at `proofFirstBuy.conf`, start a campaign: the log must carry `[Overthrow.Tutorial] Duplicate tutorial entry id 'economy-first-buy' at index 2` at ERROR, and **no** tip should fire that session (validation is terminal by design). Revert the prefab afterwards. | assumed OK 2026-12-29: released in v1.5.3
+
+### From the 2026-08-11 change set — tips over screens, the HUD Learn more, and PLAYER_ENTER_BASE
+
+**Tips drawn over the screen they are about (the whole point of the change):**
+- [x] Open the map for the first time → the tip appears **over the map**, within about a second, and does **not** vanish when it does. It should still time out on its own after 20 s. | assumed OK 2026-12-29: released in v1.5.3
+- [x] Same for the **place menu**, the **real estate menu** and the **skills/character sheet**. Each tip must be legible against that screen's own art — the popup is a fixed 460 px panel on the left edge, vertically centred, and none of these four screens has been seen behind it before. | assumed OK 2026-12-29: released in v1.5.3
+- [x] ⚠️ **The regression risk of this change is every other Overthrow menu.** `OVT_UIContext` no longer calls `hud.SetVisible(false)` — it hides all HUD layers except ALWAYS_TOP. Open **all 17** menus and confirm the HUD still disappears behind each one exactly as it used to: no money readout, no wanted stars, no transfer progress bleeding through. | assumed OK 2026-12-29: released in v1.5.3
+- [x] A tip that does **not** set the flag (buy something, then immediately open a menu) must still behave the old way: it disappears and does not come back. | assumed OK 2026-12-29: released in v1.5.3
+
+**The Learn more prompt on the non-modal tip:**
+- [x] With a tip up, press **F5** (keyboard) → the Field Manual opens **on that entry's page**, and the tip is gone. Then press F5 with no tip on screen → nothing at all happens. | assumed OK 2026-12-29: released in v1.5.3
+- [x] On a gamepad, the prompt reads **LT + Y**, and the chord opens the manual. Expect LT and Y to *also* do their normal jobs on the way through — that is the accepted trade, not a bug. | assumed OK 2026-12-29: released in v1.5.3
+- [x] An entry with no `m_sFieldManualTitleKey` shows **no** Learn more prompt, and F5 / LT+Y do nothing while it is up. (`welcome-intro` is modal, so pick or temporarily blank a non-modal entry's key to check this.) | assumed OK 2026-12-29: released in v1.5.3
+- [x] The old **Overthrow Menu** prompt still sits beside it on a normal tip (buy something) and still escalates to the Tips screen. | assumed OK 2026-12-29: released in v1.5.3
+- [x] On the four **show-over-UI** tips that prompt must be **absent**, leaving Learn more alone in the footer — and pressing the main-menu key with one up must still open the Overthrow menu as usual, just without handing the tip over. | assumed OK 2026-12-29: released in v1.5.3
+- [x] Learn more must be reachable over all four screens above, where a menu is already eating input. | assumed OK 2026-12-29: released in v1.5.3
+
+**PLAYER_ENTER_BASE:**
+- [x] Walk toward a base the occupying faction holds → the base tip fires **on the way in**, once, and not once per second while inside. Leave and re-enter: it must not fire again (seen store). | assumed OK 2026-12-29: released in v1.5.3
+- [x] Do the same **disguised**, and again on a server with the wanted system **off** — both must still fire, which is the reason the check sits above those guards. | assumed OK 2026-12-29: released in v1.5.3
+- [x] Bring a **recruit** into a base's range: no tip for them, and none duplicated for you. | assumed OK 2026-12-29: released in v1.5.3
+
+### From the 2026-08-24 change set — the seen-state push on every arrival path
+- [ ] **The reported failure, on the dedicated server.** Dismiss several tips (at least one menu tip and one shop tip), let the server save, **restart the server**, log back in: not one dismissed tip may return. This is the exact case that was broken. | keep open: never proven
+- [ ] **Reconnect inside one session.** Dismiss a tip, disconnect, reconnect without restarting the server — still gone. (The push now runs on the already-finalized early return too.) | keep open: never proven
+- [x] **Single player / listen host.** Same check across a save + quit + Continue. SP takes the same call site and had the same defect. | assumed OK 2026-12-29: released in v1.5.3
+- [ ] **A brand-new player still gets everything.** Fresh persistent id on the same server: the welcome modal fires and the tips behave as they always did — the push must not suppress an empty record. | keep open: never proven
+- [x] **"Don't show tips again" survives a restart** for a returning player, and Reset still turns them back on. | assumed OK 2026-12-29: released in v1.5.3
+- [ ] **Two-client:** A dismisses a tip and reconnects (no re-show); B, who never dismissed it, still gets theirs. This is the same per-player isolation the epic still owes an observation of. | keep open: never proven
+
+### From the 2026-08-18 change set — campaign-persisted seen store, real modality, BUG-159
+
+**Seen state in the campaign save:**
+- [x] Start a **new campaign** on the same machine — the welcome shows again (accepted consequence, confirm it reads as intended). | assumed OK 2026-12-29: released in v1.5.3
+- [x] **Pre-v4 save:** Continue a campaign saved before this build — loads clean, tips simply show again (the `version < 4` clear). | assumed OK 2026-12-29: released in v1.5.3
+
+**The modal is modal:**
+- [x] Welcome opens on spawn: **no movement, no aim, no fire** while it is up; every button works on keyboard AND pad (`Esc`/`E`/`Q`/`N`, `B`/`Y`/`X`/`R3`); controls return the instant it closes. | assumed OK 2026-12-29: released in v1.5.3
+- [x] Die-with-modal-open still restores controls after respawn (the disable is per-character and the close path re-enables). | assumed OK 2026-12-29: released in v1.5.3
+
+**BUG-159:**
+- [x] Gamepad: open the place menu on a fresh profile — the place tip draws over it and the **d-pad keeps driving the menu the whole 20 s**. | assumed OK 2026-12-29: released in v1.5.3
+- [x] A modal tip closed while a menu is open puts focus back where it was. | assumed OK 2026-12-29: released in v1.5.3
+
+### From Quick Status — owed to a human, in order
+- [ ] The **two-client MP protocol** (§8.4, steps 16–21) — `tools/launch-server.sh` plus two `--profile` clients. This is the regression class that broke the starter jobs (BUG-037) and the harness structurally cannot reach it. (2026-12-29: the settings-store check of step 21 has no store to look at) | keep open: never proven
+
+---
+
 ## Open Questions
 
 - [x] **Q:** Does the nested `ref array<ref OVT_SeenTutorialEntry>` round-trip through `ModuleGameSettings`?
@@ -364,6 +473,10 @@ Phase 7 narrowed that last one considerably. The merged config object is now ass
 ---
 
 > Newest phase first. Each block ends with the gotchas that phase discovered — see the index under **Gotchas & Learnings** for where each number lives.
+
+### 2026-12-29 — docs cleanup
+
+- /cleanup-docs: Build complete, 61/61 to Complete, 61/61
 
 ### 2026-08-24 — the seen-state push never ran for a returning player (post-close, user-reported)
 

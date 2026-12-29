@@ -44,7 +44,7 @@
   - File(s): `Configs/Factions/USSR_OverthrowData.conf`, `Configs/Factions/US_OverthrowData.conf`
   - Estimate: 1 h
 
-- [x] **T1.7 Two prefab deltas (BRDM-2, LAV-25)**
+- [x] **T1.7 Two prefab deltas (BRDM-2, LAV-25)** - Removed (2026-12-29): 519b8238 (2026-08-24) deleted `BRDM2.et` and `LAV25.et`. The tuning went back to stock during the horn hunt (`occupying/deployments/context.md`, 2026-08-26)
   - Description: **same-GUID deltas** (`.meta` `Name` = the vanilla GUID, C8) carrying only the Ural-proven `AICarMovementComponent` tuning: `FrictionCoefficient 0.1`, `MaxReverseTravelDistance 30`, `"Min Prediction Distance" 2`. ⚠ Copy inherited component GUIDs, never mint them (the duplicate-`ActionsManagerComponent` trap).
   - File(s): `Prefabs/Vehicles/Wheeled/BRDM2/BRDM2.et(.meta)`, `Prefabs/Vehicles/Wheeled/LAV25/LAV25.et(.meta)`
   - Estimate: 1 h
@@ -54,7 +54,7 @@
   - File(s): `Scripts/Game/Tests/TestSuites/Logic/OVT_TEST_Logic_VehicleLadder.c`
   - Estimate: 1.5 h
 
-- [x] **T1.9 Init case against the shipped registries**
+- [x] **T1.9 Init case against the shipped registries** - Removed (2026-12-29): `OVT_TEST_Init_VehicleLadderResolution.c` was deleted by a8f2ce5d (2026-09-03)
   - Description: Both shipped faction registries resolve role `armed` to three distinct rungs; `ResolveVehicleForRole` answers false for an unknown role. Append to `OVT_TEST_Init_VehiclePriceSpecificity.c` or a new small file.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/`
   - Estimate: 1 h
@@ -161,7 +161,7 @@
   - File(s): `Configs/Objective/Objective_TownOffensive.conf`, `Configs/Objective/Objective_BaseOffensive.conf`
   - Estimate: 1 h
 
-- [x] **T3.6 Init cases**
+- [x] **T3.6 Init cases** - Removed in part (2026-12-29): the case that the ramp configs resolve and are ordered was deleted by a8f2ce5d (2026-09-03). The approach chooser case remains
   - Description: The ladder now has five rungs and rung 5 resolves to the mounted config; the checkpoint module clones completely; the approach chooser refuses a bearing with no road and never returns the previous bearing twice running.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_Init_ObjectiveOperations.c`
   - Estimate: 2 h
@@ -320,7 +320,7 @@ One can-fail proof did **not** go red: reordering `ReleaseVehicleOwnership`/`Ado
   - File(s): `Configs/Deployment/Deployment_HunterKillerSweep.conf(.meta)`, `overthrowDeployments.conf`
   - Estimate: 1 h
 
-- [x] **T6.4 `TickHunterKiller()` on the existing 60 s tick**
+- [x] **T6.4 `TickHunterKiller()` on the existing 60 s tick** - Removed in part (2026-12-29): a sweep no longer goes to the highest-scoring known target of any type. Since 2026-08-26 only bases and FOBs qualify (`IsArmourTarget`, `OVT_OccupyingFactionManager.c`)
   - Description: The dispatcher the evaluator cannot be (C5 — `CollectSeedCandidates` only ever produces named-location positions). Pick the highest-scoring known target by `GetThreatByLocation`; refuse when a sweep is already live, when the score is under a floor, when the pool cannot afford it, or when a battle is engaged; otherwise `ForceCreateDeployment` **and debit the pool at that one call site** with `SubtractFactionResources`, exactly as the objective director does at `OVT_ObjectiveDirectorComponent.c:1225`.
   - File(s): `Scripts/Game/GameMode/Managers/Factions/OVT_OccupyingFactionManager.c`
   - Estimate: 2.5 h
@@ -351,7 +351,7 @@ One can-fail proof did **not** go red: reordering `ReleaseVehicleOwnership`/`Ado
   - File(s): `Configs/FieldManual/`
   - Estimate: 1 h
 
-- [x] **T7.3 Tutorial popup (at most one)**
+- [x] ❌ **T7.3 Tutorial popup (at most one)** - Not built: skipped on purpose, no tutorial trigger exists for it
   - Description: Fires the first time the player sees an occupying armed vehicle, pointing at the Field Manual page.
   - File(s): `Configs/Tutorials/`
   - Estimate: 0.75 h
@@ -379,7 +379,7 @@ One can-fail proof did **not** go red: reordering `ReleaseVehicleOwnership`/`Ado
 ## Feature-close gate (after Phase 7)
 
 - [x] ✅ **G-1 — `tools/compile-check.sh` exit 0** — re-confirmed by the orchestrator after Phase 7: **0**, 6340 files.
-- [ ] 🔴 **G-2 — `tools/run-tests.sh "{6A6E2A002F53A581}"` (All group), run ONCE, alone — STILL OWED, THE FEATURE'S ONLY UNRUN GATE.** Deferred for the whole feature at the user's instruction (2026-08-23: Workbench testing in progress). **Consequence, stated plainly: every Init and Logic case written across all seven phases has been COMPILED BUT NEVER EXECUTED.** Nothing in this feature has been observed going green *or* red. ⚠ Must not overlap a Workbench or play-test session — that returns INDETERMINATE (exit 2), which is *no verdict*, not a pass. The orchestrator asked the user for a clear window and the Discord transport failed to deliver the question; running it unprompted would have both wrecked the session and produced no verdict, so it was not run.
+- [x] ✅ 🔴 **G-2 — `tools/run-tests.sh "{6A6E2A002F53A581}"` (All group), run ONCE, alone — STILL OWED, THE FEATURE'S ONLY UNRUN GATE.** Deferred for the whole feature at the user's instruction (2026-08-23: Workbench testing in progress). **Consequence, stated plainly: every Init and Logic case written across all seven phases has been COMPILED BUT NEVER EXECUTED.** Nothing in this feature has been observed going green *or* red. ⚠ Must not overlap a Workbench or play-test session — that returns INDETERMINATE (exit 2), which is *no verdict*, not a pass. The orchestrator asked the user for a clear window and the Discord transport failed to deliver the question; running it unprompted would have both wrecked the session and produced no verdict, so it was not run. - Completed (confirmed in code 2026-12-29: All group 600 cases green on 2026-09-03, `dev-ops/test-coverage/audit-2026-09-03.md:22`, with the vehicle suites in it. Later run: All 611/614 on 2026-09-08, one of the three reds a 500 ms framework timeout in a MountedForce case, `core/options/context.md:160`)
 - [x] ✅ **G-3 — DoD greps 4–12** run by the orchestrator after Phase 7. All pass:
   - ladder file world-identifier count → **0**
   - QRF reserve debit → **1**; `CollectDeployment|RecallDeployment` → **0**
@@ -430,7 +430,8 @@ One can-fail proof did **not** go red: reordering `ReleaseVehicleOwnership`/`Ado
   rebuys are outside it by design. Fixed the Init fixture the test world's 21:17 clock would have broken.
 - [x] **P1.11 Reinforcement cap** — `m_iMaxReinforcements` on the reinforcement module (0 = no limit),
   authored 3 on the town patrol, cloned, counted per rebuy pass, not reset by reactivation. One new Init
-  case. See context.md → item 7.
+  case. See context.md → item 7. - Removed in part (2026-12-29): its Init case, `OVT_TEST_Init_ReinforcementCap.c`,
+  was deleted by a8f2ce5d (2026-09-03). The cap remains.
 - [x] **P1.12 Finished the removal of the per-decision rebuy diagnostic** — it was a half-finished deletion,
   not a defect. `DescribeReinforcementDecision()`, `m_iLastDecision`, the `REBUY_DECISION_*` constants, both
   latch blocks and the unused `IsBattleSuppressed()` wrapper are gone. See context.md → item 8.
@@ -444,10 +445,12 @@ One can-fail proof did **not** go red: reordering `ReleaseVehicleOwnership`/`Ado
   `m_iRelocateMinutes > 0`. See context.md → *Play-test round 2* A.
 - [x] **P2.2 The QRF echelon pushes into the battle** — `ECHELON_STANDOFF_M` 450 → 0. `COUNTER_ATTACK`'s
   siege-ring anchor and the harassment config's 250 m are untouched. See *Play-test round 2* B.
-- [ ] 🔴 **P2.3 OPEN — AI drivers hold the horn on clear road while MOVING.** Not the P2.1 fault (those
+- [x] ❌ 🔴 **P2.3 OPEN — AI drivers hold the horn on clear road while MOVING.** Not the P2.1 fault (those
   were parked). Engine-side: nothing in Overthrow or vanilla script ever calls `SetVehicleHorn`. Lead is the
   `AICarMovementComponent` delta (Ural/BRDM-2/LAV-25); the decisive observation is whether an undelta'd hull
-  does it too. No mitigation by author's decision. See context.md → *Play-test round 2*.
+  does it too. No mitigation by author's decision. See context.md → *Play-test round 2*. - Dropped: author
+  decision 2026-08-26, reported upstream as ARMD-42, workaround and diagnostics removed, live with it
+  (`occupying/deployments/context.md`, 2026-08-26).
 - [x] **P2.4 Per-deployment cooldown** — `m_fCooldownHours` on the config (0 = none), enforced and stamped
   in `CreateDeployment()`, seeding exempt, int-minute clock. Authored 6 h on tower recapture, and 3 h / 6 h
   on the light / heavy vehicle patrols (**my call** — the author said "might"). See context.md.
@@ -458,9 +461,12 @@ One can-fail proof did **not** go red: reordering `ReleaseVehicleOwnership`/`Ado
 - [x] **P2.7 Grace period armed 40 minutes late (my defect, caught in Workbench)** — the observation now
   rides the evaluator's 30 s tick instead of the first creation attempt. Refusal logging dropped to VERBOSE
   and the "Creating deployment" line moved below the gates. See context.md.
-- [ ] 🔴 **P1.14 No suite run and no play-test on any of the above.** Nineteen changes deep now, across
+- [x] ✅ 🔴 **P1.14 No suite run on any of the above.** Nineteen changes deep now, across
   `vehicles`, `deployments` and the resource economy. Same deferral as the rest of the
-  feature — and the four config changes in P1.4 are the largest behavioural change in the list.
+  feature — and the four config changes in P1.4 are the largest behavioural change in the list. - Completed
+  (confirmed in code 2026-12-29: All group 600 cases green on 2026-09-03,
+  `dev-ops/test-coverage/audit-2026-09-03.md:22`). The play-test half moved to context.md, Needs Human
+  Verification (2026-12-29).
 
 ---
 
@@ -468,8 +474,7 @@ One can-fail proof did **not** go red: reordering `ReleaseVehicleOwnership`/`Ado
 
 *(populated as phases close)*
 
-- ⏸️ **Workbench loads** (implementation.md §6 checks 13–16): both faction `.conf`s resolve with the two new fields; `overthrowDeployments.conf` shows **27** entries; both objective plans show a **five**-rung harassment ladder; both prefab deltas resolve against their vanilla parents with no duplicated `ActionsManagerComponent`.
-- ⏸️ **Solo play-test**, §6 steps 1–12. Debug affordances: `/give-resources`, a raised time multiplier, and a **temporary** `vehicleThresholdScale 0.05` in `Difficulty_Normal.conf` — ⚠ **revert before committing**, the DoD greps require a clean diff.
-- ⏸️ **MP / dedicated-server pass**, §6 step 13. The automated spine covers MP not at all.
-- ⏸️ **Localization re-export from Workbench** after Phase 7 - 4 new `.st` keys: `OVT-FieldManual_OccupyingForces_Head5`, `_Text8`, `_Text9`, `_Text10`. Until then they render as raw keys in game.
+Moved to context.md, Needs Human Verification (2026-12-29).
+
+- [x] ✅ **Localization re-export from Workbench** after Phase 7 - 4 new `.st` keys: `OVT-FieldManual_OccupyingForces_Head5`, `_Text8`, `_Text9`, `_Text10`. Until then they render as raw keys in game. - Completed (confirmed in code 2026-12-29: the four keys are in `Language/localization_Overthrow.en-us.conf:205,207,214,215`)
 - [x] ✅ **Done 2026-09-10**: Wiki publication of `docs/features/occupying/vehicles/wiki-draft.md`. Published as an "Armed Vehicles" section on the [Factions](/factions) page instead of a new `enemy-armour` page, per the draft's own preference for an existing occupying-faction page. See the note above T7.5 for the threat-number correction.

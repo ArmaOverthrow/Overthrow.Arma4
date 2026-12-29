@@ -129,7 +129,7 @@
   - File(s): `Scripts/Game/Controllers/OccupyingFaction/BaseUpgrades/OVT_BaseUpgradeTownPatrol.c`, `Scripts/Game/GameMode/Managers/Factions/OVT_OccupyingFactionManager.c`
   - Estimate: 0.5 h
 
-- [x] **T3.6 Init-tier: three configs resolve, validate, build non-empty cycling PERIMETER plans**
+- [x] **T3.6 Init-tier: three configs resolve, validate, build non-empty cycling PERIMETER plans** - Removed later: `BasePatrolConfigsCyclePerimeter` deleted by the test audit of 2026-09-03 (a8f2ce5d, config-pin case); the three configs still ship
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`
   - Estimate: 1 h
 
@@ -169,7 +169,7 @@
   - File(s): `Scripts/Game/GameMode/Deployments/Modules/OVT_PlacedInfantrySpawningDeploymentModule.c`
   - Estimate: 1.5 h
 
-- [x] **T4.7 Init-tier: configs resolve/validate; plan shapes; arrival stability; sniper threat filter**
+- [x] **T4.7 Init-tier: configs resolve/validate; plan shapes; arrival stability; sniper threat filter** - Config half removed later: `PlacedBaseConfigsHoldTheirPosts` deleted by the test audit of 2026-09-03 (a8f2ce5d, config-pin case); `PlacedArrivalPlacementIsStable` and `SniperMarkerThreatGateFilters` remain
   - Description: Tower/sniper → null plans; defense positions → one-point DEFEND non-cycling; `PlacementForArrival` stable across two materialisations and wraps; provider filters over-threat marker.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`
   - Estimate: 2 h
@@ -406,7 +406,7 @@
   - File(s): `Scripts/Game/GameMode/Deployments/Modules/OVT_RoadSlotOverwatchPlacementProvider.c` (new), `Configs/Deployment/Deployment_BaseATSection.conf`
   - Estimate: 2 h
 
-- [x] **A1.7 Tests: 1 new Logic case, 1 new Init case, 3 Init cases extended**
+- [x] **A1.7 Tests: 1 new Logic case, 1 new Init case, 3 Init cases extended** - Init half removed later: `RoadSlotOverwatchIsOffsetAndStable`, `BasePatrolConfigsCyclePerimeter`, `TownPatrolPlanCycles` and `FreeAtGameStartIsAuthored` deleted by the test audit of 2026-09-03 (a8f2ce5d, config-pin cases); `SquarePerimeterPlan` and `PlacementProvidersAnswerEmptyNotNull` remain
   - Description: Logic `..._SquarePerimeterPlan` (corner maths, rotation obeyed, negative rotations fold, only the start corner follows the walker); Init `..._RoadSlotOverwatchIsOffsetAndStable` (offset across the slot, facing, order-independent side, authored 15, repeatable live resolve); Init `..._BasePatrolConfigsCyclePerimeter` rewritten (PERIMETER_BASE by name + live authored-square geometry + the AT section's new shape); `..._TownPatrolPlanCycles`, `..._PlacementProvidersAnswerEmptyNotNull`, `..._FreeAtGameStartIsAuthored` extended. **Persistence suite untouched.**
   - File(s): `Scripts/Game/Tests/TestSuites/Logic/OVT_TEST_Logic_DeploymentVirtualization.c`, `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_InitSuite.c`
   - Estimate: 2 h
@@ -429,21 +429,19 @@
 
 ## Technical Debt
 
-- [ ] 💳 **Composition destroyed-while-saved is never rebuilt** — Priority: Low
+- 💳 **Composition destroyed-while-saved is never rebuilt** — Priority: Low
   - Description: Inherited from legacy (D7). Upgrade path designed (serializer v3 append-only slot positions) and deliberately not built (YAGNI).
   - Effort: 2-3 h if play-test shows visible base decay
+- 🟡 **Pre-existing, found by the A1 crash sweep, deliberately not touched:** `Scripts/Game/Entities/OVT_StartCameraPos.c:32,54` passes a method-LOCAL `vector points[12]` to `Shape.CreateTris` from `_WB_AfterWorldUpdate` — the same buffer-lifetime hazard that crashed the perimeter viz. Three-line fix (move to a member). ⚠ Selecting a start-camera-pos entity during the A1 re-test could crash for this reason and look like the perimeter fix failing.
 
 ---
 
 ## Needs Human Verification
 
-- [ ] §6 Manual play-test steps 1–14 (fortification pacing, walkway placement, legacy-save load, two campaigns, QRF, GM panel) — keep a **pre-migration save before Phase 6**
-- [ ] Dedicated-server / MP pass (uncovered by the automated spine)
-- [ ] Play-test check replacing `ReleaseAction()` housekeeping: leaked `IsActionAccessible() == false` posts
-- [ ] 🔴 **A1.5 — RE-TEST the Workbench perimeter viz after the crash fix.** It is `#ifdef WORKBENCH` and draws only while the entity is selected, so no suite can reach it. Open a world layer in Workbench, select a base marker, and confirm: one solid cyan square at `m_fPerimeterRadius`, two fainter cyan squares at ±10°, a short cyan arrow to corner 0 — **and no crash, and no vertex jitter**. Jitter returning would mean a buffer is being copied on the way to the call; an open "C" instead of a square would mean the closing repeat point was lost.
-- [ ] 🟡 **Pre-existing, found by the A1 crash sweep, deliberately not touched:** `Scripts/Game/Entities/OVT_StartCameraPos.c:32,54` passes a method-LOCAL `vector points[12]` to `Shape.CreateTris` from `_WB_AfterWorldUpdate` — the same buffer-lifetime hazard that crashed the perimeter viz. Three-line fix (move to a member). ⚠ Selecting a start-camera-pos entity during the A1 re-test could crash for this reason and look like the perimeter fix failing.
-- [ ] A1 — authoring pass: set `m_fPerimeterRadius` / `m_fPerimeterRotation` per base. Every base ships at the class defaults (280 m / 0°), which is parity with the old `baseRange` patrol radius, so nothing regresses if this is never done.
-- [ ] A1 — play-test the AT posts: beside a road slot rather than in it, looking at the road, and back on the same side after a despawn/re-materialise cycle.
+Moved to context.md, Needs Human Verification (2026-12-29).
+
+- [x] ✅ 🔴 **A1.5 — RE-TEST the Workbench perimeter viz after the crash fix.** It is `#ifdef WORKBENCH` and draws only while the entity is selected, so no suite can reach it. Open a world layer in Workbench, select a base marker, and confirm: one solid cyan square at `m_fPerimeterRadius`, two fainter cyan squares at ±10°, a short cyan arrow to corner 0 — **and no crash, and no vertex jitter**. Jitter returning would mean a buffer is being copied on the way to the call; an open "C" instead of a square would mean the closing repeat point was lost. (2026-12-29: the two fainter squares at ±10° no longer hold, the user asked for one square on 2026-08-18.) - Completed (confirmed in code 2026-12-29: `OVT_BaseControllerComponent.c:476-520`; context.md, 2026-08-18: "WB viz saga resolved", "after the user confirmed all good")
+- [x] ✅ A1 — authoring pass: set `m_fPerimeterRadius` / `m_fPerimeterRotation` per base. Every base ships at the class defaults (280 m / 0°), which is parity with the old `baseRange` patrol radius, so nothing regresses if this is never done. - Completed (confirmed in code 2026-12-29: deebc37f, 2026-08-18: `Worlds/MP/OVT_Campaign_Eden_Layers/bases.layer:10-169` sets `m_fPerimeterRadius` on all 10 Eden bases; 3 keep rotation 0)
 
 ---
 

@@ -1,7 +1,7 @@
 # Test Coverage - Task Checklist
 
 **Last Updated:** 2026-08-02 04:20
-**Progress:** 61/62 tasks complete (98%) — task 4.10 is OPTIONAL and deliberately deferred
+**Progress:** 62/62 tasks complete (100%) — 61 done, 1 dropped (task 4.10, OPTIONAL and deliberately deferred, dropped 2026-12-29)
 **Epic:** dev-ops (feature #3 of 5)
 **Advanced phases:** Phase 1 (ADVANCED opus, requires Bash-capable agent) and Phase 4 (ADVANCED opus, requires Bash). Phases 2/3/5/6/7 STANDARD (high); all except 2 and 7 need Bash for `run-tests.sh` verification.
 
@@ -68,7 +68,7 @@
   - File(s): `.scripts/reset_save.sh`
   - Estimate: 🟢 Small
   - Result: refuses empty, `/`, relative, and any path not ending in `.db/Overthrow` (exit 1, nothing deleted); trailing slashes accepted. `Resolved save directory: <path>` is printed on **every** run before anything is touched. A set-but-empty `OVERTHROW_SAVE_DIR` is no longer silently replaced by the Workbench default (DoD item 14).
-- [x] ✅ **2.4 `--profile <name>` on all three** — resolve `<My Games>/<name>/`**`profile`**`/.db/Overthrow` via `tools/lib/common.sh`'s `ovt_profile_dir` (gate ruling, finding 1.8 — one level deeper than this line originally said); explicit `OVERTHROW_SAVE_DIR` still wins
+- [x] ✅ **2.4 `--profile <name>` on all three** — resolve `<My Games>/<name>/`**`profile`**`/.db/Overthrow` via `tools/lib/common.sh`'s `ovt_profile_dir` (gate ruling, finding 1.8 — one level deeper than this line originally said); explicit `OVERTHROW_SAVE_DIR` still wins - Replaced (the target path only): since 28c121bd `backup_save.sh` and `activate_save.sh` resolve the vanilla `profile/.save/<app_user>/game`, and `reset_save.sh` clears both layouts
   - File(s): `.scripts/*.sh`
   - Estimate: 🟡 Medium
   - Result: verified against a fake `My Games` (`OVERTHROW_MYGAMES_DIR`) and print-only against the real one — `--profile OverthrowCI` → `/mnt/c/Users/Aaron Static/OneDrive/Documents/My Games/OverthrowCI/profile/.db/Overthrow`. `OVERTHROW_SAVE_DIR` wins and says so. `tools/` untouched.
@@ -121,19 +121,19 @@
 
 ---
 
-## Phase 4: Persistence — Tier D green + Tier D' quarantined gate (9/10 complete, 4.10 optional/not started) — **ADVANCED (opus), requires Bash**
+## Phase 4: Persistence — Tier D green + Tier D' quarantined gate (10/10 complete, 4.10 optional/not started, dropped 2026-12-29) — **ADVANCED (opus), requires Bash**
 
 - [x] ✅ **4.1 Create `OVT_TEST_PersistenceSuite`** (`RequiresStartedCampaign()` = true); header states the assertion rule verbatim
   - File(s): `Scripts/Game/Tests/TestSuites/Persistence/OVT_TEST_PersistenceSuite.c`
   - Estimate: 🟢 Small
   - Result: created with `[BaseContainerProps()]` + `RequiresStartedCampaign()` = true. Header carries the assertion rule, the covered/deferred state-kind tables, the run recipe and the tier house rules. **Deviation, deliberate:** the rule is quoted with its three type-name tokens replaced by descriptions (pointing at implementation.md for the verbatim text) because quoting them literally tripped the DoD grep — see findings.md observation 6.
-- [x] ✅ **4.2 Same-session round-trip cases** — town control/stability/population, player money, skills/XP/level, real estate ownership, recruits; public API only
+- [x] ✅ **4.2 Same-session round-trip cases** — town control/stability/population, player money, skills/XP/level, real estate ownership, recruits; public API only - Replaced (the town support case of the result note only): a8f2ce5d deleted `OVT_TEST_Persistence_TownSupport_RoundTrips` as a duplicate of `OVT_TEST_Persistence_TownPopulation_RoundTrips`
   - Estimate: 🔴 Large
   - Result: **8 cases, all green.** money (`AddPlayerMoney`/`TakePlayerMoney` → `GetPlayerMoney`/`PlayerHasMoney`, runtime ID in / persistent ID out), skills+XP (`GiveXP`/`TakeXP`/`AddSkillLevel`, skill key read from config), real estate (`SetOwnerPersistentId`/`SetOwner(-1)` → three independent accessors), recruits (`AddRecruit`/`AddRecruitXP`/`RemoveRecruit` → `GetRecruit`/`GetRecruitCount`/`GetPlayerRecruits`), town control (`ChangeTownControl`), town support (`AddSupport`/`ResetSupport`), town population and town stability via documented closest seams. Subject resolution shared in `OVT_TEST_PersistenceSubject.c`; persistent ID resolved through the players manager (playerId 1, no polling needed — the player is set up ~18 ms before the campaign-start Setup step).
 - [x] ✅ **4.3 Document deferred state kinds** — vehicles, structures, container inventories (stubbed), held items (disabled), loadouts — with reasons
   - Estimate: 🟢 Small
   - Result: recorded in the Tier D suite header and in findings.md → "Deferred state kinds, with cause" (+ garrisons, which never populate in the test world). No persistence type names used anywhere in the test tree, including comments.
-- [x] ✅ **4.4 Create `OVT_TEST_PersistenceRoundTripSuite`** — save+reload per the Phase 1 rung; capitalised quarantine warning
+- [x] ✅ **4.4 Create `OVT_TEST_PersistenceRoundTripSuite`** — save+reload per the Phase 1 rung; capitalised quarantine warning - Replaced (the quarantine and the "red by design" state only): 28c121bd lifted them when the migration landed (`tools/README.md:614-616, 732-737`)
   - File(s): `Scripts/Game/Tests/TestSuites/Persistence/OVT_TEST_PersistenceRoundTripSuite.c`
   - Estimate: 🔴 Large
   - Result: **9 cases** (the 8 state kinds + the capability gate), `[BaseContainerProps()]` so it is addressable, in **no** group. Capitalised quarantine header in the Meta-suite style, stating exit 1 → exit 0 as the migration's acceptance criterion. The one permitted `SaveGame()` trigger lives in a single annotated line in `OVT_TEST_PersistenceRoundTripGate`. The rung-L1 reload (re-request the world through the framework helper, await the transition, require a restored started campaign) is implemented rather than stubbed, so the suite can flip to green on its own — documented as UNREACHABLE and UNTESTED today.
@@ -152,7 +152,7 @@
 - [x] ✅ **4.9 Gates** — `PersistenceSuite` → 0 (×3); `PersistenceRoundTripSuite` → 1 with diagnostic, recorded verbatim
   - Estimate: 🟢 Small
   - Result: `compile-check` **0**; three consecutive `OVT_TEST_PersistenceSuite` runs on the final tree **0 / 0 / 0**, 8 testcases and 0 failures each (15/13/13 s); `OVT_TEST_PersistenceRoundTripSuite` **1**, 9 of 9 failing with the identical diagnostic, quoted verbatim in findings.md. DoD greps: `EPF_|SCR_Persistence|SaveData` over `Scripts/Game/Tests/` → **zero** lines; `maxAttempts` / `ifdef WORKBENCH` → none.
-- [ ] **4.10 (OPTIONAL — user approval required, do not start unassisted)** L4 `main`-worktree validation
+- [x] ❌ **4.10 (OPTIONAL — user approval required, do not start unassisted)** L4 `main`-worktree validation - Dropped: the `main` tree whose persistence manager extends EPF is gone (28c121bd replaced EPF), and the gate it would have validated was discharged on 2026-08-02 (`tools/README.md:732-737`). The plan names abandoning it an acceptable result (`implementation.md:334`)
   - Estimate: 🔴 Large
   - Status: **OPTIONAL — not started (needs user approval).** Off the critical path; abandoning it is an acceptable, documented result per the plan. Everything it would validate is already covered by the quarantined gate.
 
@@ -195,7 +195,7 @@
   - File(s): `Configs/Tests/OVT_TestGroup_Fast.conf` (+ `.conf.meta`)
   - Estimate: 🟡 Medium
   - Result: **GUID `6A6E29FF47ECB840`** (not the probe's). All 8 new GUIDs (2 config + 6 per-entry) collision-checked content (`rg --binary`) **and** filename across this repo, `ArmaReforger`, EPF, EDF, `<My Games>/…/addons` and the 56 GB game install — **zero hits everywhere**, with a positive control (`58D0FB3206B6F859` → 2 files) proving the game-install scan was real. Shapes copied byte-for-byte in form from the Phase 1 probe / `overthrowDeployments.conf.meta` (six `CONFResourceClass` blocks, LF, no trailing newline). **Registered first try** — `CLI autotest config: SCR_AutotestGroup<0x…>`, no `Invalid resource path`, no `Unknown class 'OVT_TEST_…'`.
-- [x] ✅ **6.2 `OVT_TestGroup_All.conf` + `.meta`** — Logic + Init + Campaign + Persistence; NEVER Meta or RoundTrip
+- [x] ✅ **6.2 `OVT_TestGroup_All.conf` + `.meta`** — Logic + Init + Campaign + Persistence; NEVER Meta or RoundTrip - Replaced (the "never RoundTrip" half only): the group now holds `OVT_TEST_PersistenceRoundTripSuite` (28c121bd) and `OVT_TEST_SoakSuite` (a8f2ce5d); Meta is still out
   - File(s): `Configs/Tests/OVT_TestGroup_All.conf` (+ `.conf.meta`)
   - Estimate: 🟢 Small
   - Result: **GUID `6A6E2A002F53A581`**, exactly the four tier suites. `OVT_TEST_MetaSuite`, `OVT_TEST_PersistenceRoundTripSuite` and `OVT_TEST_SmokeSuite` are in neither group. All four member classes verified to carry `[BaseContainerProps()]` **before** the first run (Logic:56, Init:22, Campaign:48, Persistence:82) — **no suite class was edited**.
@@ -235,7 +235,7 @@
 - [x] ✅ **7.5 `docs/features/core/persistence/context.md`** — acceptance gate: suite name, command, precondition, exit 1 → 0 criterion; no-save-path + `.db` layout findings
   - Estimate: 🟢 Small
   - Result: Quick Status gained a **"machine-checkable definition of done"** block (exact two-command recipe, the verbatim diagnostic, exit 1 → 0, the behaviour-level assertion rule, and the on-green checklist), and Blockers gained the no-save-path entry. A dated 2026-08-02 session note records all three findings: the gate + its two anti-vacuous-pass closures that must not be weakened; **no working save path in either system** (silent `SaveGame()`, EPF never reaching SETUP, and the UI reporting success unconditionally); and the `.scripts/` tools' EPF `.db/Overthrow` assumption with the reason the replacement location is only findable empirically.
-- [x] ✅ **7.6 `CLAUDE.md`** — single-smoke-test claims replaced; no-debugger claim untouched
+- [x] ✅ **7.6 `CLAUDE.md`** — single-smoke-test claims replaced; no-debugger claim untouched - Replaced: `CLAUDE.md` is now one line, `@AGENTS.md`; the statements live in `.claude/skills/workbench-workflow/SKILL.md:51-57, 279-281` and `.claude/test-policy.md`
   - Estimate: 🟢 Small
   - Result: the Development Workflow bullet now names both group targets and the four tiers and splits into a separate **"Not covered, and still manual"** bullet naming JIP/MP, UI, performance and the quarantined round-trip gate. The Critical Constraints bullet is now "Coverage is a spine", plus a new **"No `maxAttempts`"** constraint. **"No debugger" is byte-identical.** (File is gitignored — edited anyway, per instruction.)
 - [x] ✅ **7.7 `docs/features/dev-ops/epic-overview.md`** — feature #3 status, task count, rollup, integration note

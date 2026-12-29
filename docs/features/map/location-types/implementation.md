@@ -1,6 +1,6 @@
 # Map Location Types — Implementation Plan
 
-**Status:** ✅ **Built and verified** — Phases 1–6 built and gated 2026-08-10; **Phase 7 runtime verification discharged 2026-08-11, all green including MP.** One documentation task (7b, filing the deferred findings) remains.
+**Status:** Complete - was: **Built and verified** — Phases 1–6 built and gated 2026-08-10; **Phase 7 runtime verification discharged 2026-08-11, all green including MP.** One documentation task (7b, filing the deferred findings) remains.
 **Epic:** map (feature 2 of 7)
 **Started:** 2026-08-10
 **Completed:** 2026-08-11 (build 2026-08-10; verification gate 2026-08-11)

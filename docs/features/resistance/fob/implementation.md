@@ -1,6 +1,6 @@
 # FOB (Mobile Forward Operating Base) - Implementation Plan (Retrospective)
 
-**Status:** Implemented (Documented Retrospectively)
+**Status:** Complete
 **Originally Implemented:** Unknown (mobile FOBs added in commit `f81c65d2`; static placeable FOBs became camps in `a7318324`)
 **Documented:** 2026-08-09
 **Last Updated:** 2026-08-09

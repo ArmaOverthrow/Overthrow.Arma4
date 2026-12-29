@@ -1,6 +1,6 @@
 # Shops - Implementation Plan (Retrospective)
 
-**Status:** Implemented (Documented Retrospectively)
+**Status:** Complete - was: Implemented (Documented Retrospectively)
 **Originally Implemented:** Grown over the project's life
 **Documented:** 2026-08-02
 **Last Updated:** 2026-08-02 21:40

@@ -46,7 +46,7 @@
   - File(s): `Configs/Deployment/Deployment_BaseRepair.conf(.meta)`, `Configs/Deployment/overthrowDeployments.conf`
   - Estimate: 0.5 h
 
-- [x] ✅ **T1.7 Re-point `OVT_TEST_Init_ObjectiveRepair.c`**
+- [x] ✅ **T1.7 Re-point `OVT_TEST_Init_ObjectiveRepair.c`** - Removed (2026-12-29): the four cases became `OVT_TEST_Init_BaseRepair.c`, which 8ccb76cd (2026-08-22) deleted. Two Logic cases remain in `OVT_TEST_Logic_ObjectiveRepair.c`
   - Description: 4 cases, 535 L, at the new paths; assertions unchanged (they are the proof the move was behaviour-free). Consider renaming to `OVT_TEST_Init_BaseRepair.c`.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_Init_ObjectiveRepair.c`
   - Estimate: 0.75 h
@@ -138,7 +138,7 @@
   - File(s): `Scripts/Game/Tests/TestSuites/Logic/OVT_TEST_Logic_ObjectivePlanRules.c`
   - Estimate: 2.5 h
 
-- [x] ✅ **T2.13 Init-tier: registry, validator, shims, runner**
+- [x] ✅ **T2.13 Init-tier: registry, validator, shims, runner** - Removed in part (2026-12-29): the case that the shipped registry resolves and validates was deleted by a8f2ce5d (2026-09-03). The validator and runner cases remain
   - Description: registry resolves off director and prefab; validate passes on the shipped registry; duplicate phase name / empty phase list / empty name skipped **and named**; both shims clone completely; runner enters phase 0 on commit and advances on the shim condition; the tick still early-returns on a live QRF and decrements nothing. ⚠ Init worlds never run `PostGameStart` — install the tick in-case.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_Init_Objective*.c`
   - Estimate: 4 h
@@ -205,7 +205,7 @@
   - Estimate: 1.5 h
   - Built as `…_PlanResolution_PriorityMultipliesAndTiesByRegistryOrder`, 13 rows, 4 can-fail proofs (M27–M30).
 
-- [x] ✅ **T3.8 🔴 Init-tier: the two plans reproduce the single-list pick**
+- [x] ✅ **T3.8 🔴 Init-tier: the two plans reproduce the single-list pick** - Removed (2026-12-29): the case was deleted by a8f2ce5d (2026-09-03), and the old path is gone too
   - Description: Deterministic fixture towns+bases; drive the **old** selection path (still reachable — shims are still authored) and the **new** plan-driven path; assert the same position. Only possible while both exist. Plus: empty set, blacklist exclusion, cooldown default = every-tick.
   - File(s): `Scripts/Game/Tests/TestSuites/Init/OVT_TEST_Init_ObjectiveDirector.c`
   - Estimate: 3 h
@@ -541,32 +541,22 @@
 
 Filled in as phases complete. Seeded from implementation.md §6 "Verification Method":
 
-- [ ] Workbench: `Configs/Objective/overthrowObjectives.conf` — both plans expand, no unresolved attribute (Phase 2+)
-- [ ] Workbench: `Prefabs/GameMode/OVT_OverthrowGameMode.et` — `m_Registry` resolves (Phase 2)
-- [ ] Workbench: `Configs/Deployment/overthrowDeployments.conf` — the repair entry still resolves with its four modules and `m_bDirectorOnly 0` (Phase 1)
-- [ ] Workbench: both plans' **Harassment** phase — six modules each, two polymorphic resolver sub-objects, and `m_aLadder`'s four quoted rungs all present (Phase 4). ⚠ `m_aLadder` is the first array-of-strings this mod authors in its own configs
-- [ ] Workbench: both plans' **ForwardBase** phase — **twelve** modules each (5 operations, 5 conditions counting the kind guard, 2 aborts), two polymorphic resolver sub-objects, and the repeated ladder's four quoted rungs (Phase 5)
+Moved to context.md, Needs Human Verification (2026-12-29).
+
 - [x] ✅ **PARTIAL 2026-08-21** — the forward base was raised in a live play-test and the author reports **no early-raise issues**, which closes the Phase-5 raise-gating fix. ⚠ Still unverified within this item: the supply party driving, the structure facing, the garrison cap, and the ramp continuing to send through the phase. Play-test: **a real forward base, end to end** (Phase 5) — the site is chosen once and logged with a score, the supply party drives, the structure goes up facing the objective, the garrison arrives and is capped at `objectiveFOBGarrisonMax`, and the ramp KEEPS SENDING through the phase. Nothing in the Init tier drives a real raise
-- [ ] Play-test: **the forward base's first claim on the pool** (Phase 5) — with the pool between the sabotage price and the forward-base price, the faction must SAVE UP for the base rather than buying a sabotage mission every time it passes 100. The reserve-floor line must name the forward base, not the last operation asked
-- [ ] Play-test: **starve one out** (Phase 5) — take or empty the supplying base, or stand on the flag, and the objective must be abandoned after `objectiveStarvationMinutes`, with both transition lines in the log — **including at night**, mid daylight-wait
-- [ ] Play-test: **dismantle one** (Phase 5) — the action must refuse at range and while defended, say why, and on success cost the occupying faction the forward base's price
-- [ ] Save/Continue **in the forward-base phase** (Phase 5) — the base must be re-linked rather than rebuilt or abandoned, its spend must survive, and no SECOND structure may appear on any load
-- [ ] Play-test: **an objective covered by TWO resistance-held towers** must send a recapture team to the second one on a later interval, not stop after the first (Phase 4 — the dedup-then-next-candidate walk is the one part of the send module the Init tier cannot drive without spending real resources)
 - [x] ✅ **PARTIAL 2026-08-21** — repeated sabotage insertions ran "without a hitch as designed", the objective advanced Harassment → ForwardBase in the log, and a co-driver was observed opening a gate. ⚠ Still unverified: the escalation ladder rung-by-rung, the town gate firing only after the debuff lands, and sabotage at a base objective. Play-test: the harassment ramp end to end — one operation per difficulty interval, escalating a rung per completed operation, the town gate firing only AFTER the debuff has landed, sabotage at a base objective, and the ramp continuing into the forward-base phase (Phase 4)
-- [ ] Save/Continue mid-ramp — the deployment-side phase span is resolved by NAME through the running plan now, so a restored objective must KEEP its ramp deployments rather than collecting them (Phase 4). ⚠ A `[Overthrow.ObjectiveCondition] '…' spans phases … which the running plan … does not carry` line is the symptom if it does not
-- [ ] Play-test F2–F13 — the thirteen solo steps of §6
-- [ ] 🔬 The **modder exercise** (§6 step 9) — the acceptance test for the whole design
-- [ ] 🔴 Localization re-export from Workbench after Phases 7 **and 8** - THREE KEYS WERE REMOVED from the `.st` master (`#OVT-GMPanel_ObjectivePhaseHarassment`, `…ForwardBase`, `…CounterAttack`) and ONE ENGLISH BODY CHANGED (`#OVT-FieldManual_CounterAttacks_Text4`); `Language/*.conf` are build output that still carry both. One export covers both
+- [x] ✅ 🔴 Localization re-export from Workbench after Phases 7 **and 8** - THREE KEYS WERE REMOVED from the `.st` master (`#OVT-GMPanel_ObjectivePhaseHarassment`, `…ForwardBase`, `…CounterAttack`) and ONE ENGLISH BODY CHANGED (`#OVT-FieldManual_CounterAttacks_Text4`); `Language/*.conf` are build output that still carry both. One export covers both - Completed (confirmed in code 2026-12-29: `Language/localization_Overthrow.en-us.conf` no longer holds the three keys, and it holds the new Text4 at `:134` and `:1401`. Last export a1f3f006)
 - [x] ✅ **Done 2026-09-10**: Published the modder wiki page (Phase 8 T8.3) at `development-documentation/features/objective-plans` (page id 64). No existing objective page was found (searched `objective`, `counter attack`, `occupying`, `doctrine`). The difficulty-field table was re-verified against the shipped `.conf` files first. `objectiveHarassmentIntervalMinutes` and `objectiveHarassmentMaxConcurrent` had both drifted since the draft was written on 2026-08-21 (commits `22207f5c` and `519b8238`, 2026-08-23/24), and a new field `objectiveFirstOperationDelayMinutes` was added after the draft. The page carries the corrected table. See the `wiki-draft.md` numbers for the stale ones. Lint score 3.62/100w (target 2.5) after two passes. Dense field-reference tables carry most of the remaining passive-voice and long-paragraph flags, and 16 of the flagged "contractions" are possessive apostrophes (`plan's`, `faction's`), not real contractions.
 - [x] ✅ **Done 2026-09-10** — Fixed two wrong numbers in the counter-attacks wiki brief before publishing it (`docs/features/occupying/counter-attacks/context.md` T10.3): the muster window is **fifteen** real minutes (900000 ms), not thirty, and `objectiveQRFResourceGate` is 750/750/1200/2000/3000, not 2000/1500/1200/1000/800. Checking every other number in the brief the same way found five more that had drifted; see the counter-attacks `context.md` note dated 2026-09-10 for the full corrected table and citations.
 - [ ] Re-translate `#OVT-FieldManual_CounterAttacks_Text4`; `#OVT-FieldManual_BaseCapture_Text5` and `#OVT-Tutorial_BasesFirstCapture_Body` still carry RETIRED-MECHANIC text in `Target_de_de` and `Target_uk_ua` and are factually wrong in those languages today
 - [ ] Comment sweep OUTSIDE this feature's freeze: four stale "30-minute muster" comments in `Scripts/Game/Controllers/OccupyingFaction/` (`OVT_QRFModes.c:36,:61`, `OVT_QRFSiege.c:69`, `OVT_QRFControllerComponent.c:142,:245`), three "one tick in forty-five" comments (Normal authors 60; 45 is Hard), and the `OVT_EObjectivePhase` mention at `OVT_QRFModes.c:21`
-- [ ] 🔴 MP/host pass on the GM snapshot wire (Phase 7) - `WIRE_VERSION` 2 -> 3 and `SendCampaignObjective` changed from `(name, int phase)` to `(name, planName, phaseName)`. Arity was hand-counted (4 payload arguments at all three sites) because `Rpc()` arity is a compile-check blind spot (BUG-090); only a real client/server pair proves it
-- [ ] Play-test: `/give-resources` and `/tick-resources` still unblock a poverty-stalled objective (Phase 7 T7.4 - verification only, `OVT_AdminCommandsComponent.c` is unchanged)
-- [ ] Play-test: the Game Master panel's phase row reads "Town Offensive: Harassment" and follows the ramp (Phase 7); it renders raw keys until the localization re-export above
-- [ ] 🔴 **Run All `{6A6E2A002F53A581}` against the 2026-08-21 play-test fix round** (4 files under `Deployments/` + `Modded/SCR_AIGroup.c`, uncommitted). `compile-check.sh` is the only gate it has had, and almost none of it is Logic-tier assertable. **This is the last gate before that round is committed.**
-- [ ] ⚠ Re-running the feature's DoD greps will now FAIL on `git diff Scripts/Game/GameMode/Deployments/` — the freeze was build-time discipline and was legitimately broken by play-test fixes to shipped code. Do not "restore" it; see `context.md`.
-- [ ] Dedicated-server / MP pass — the automated spine covers MP not at all
+- [x] ✅ 🔴 **Run All `{6A6E2A002F53A581}` against the 2026-08-21 play-test fix round** (4 files under `Deployments/` + `Modded/SCR_AIGroup.c`, uncommitted). `compile-check.sh` is the only gate it has had, and almost none of it is Logic-tier assertable. **This is the last gate before that round is committed.** - Completed (confirmed in code 2026-12-29: All group 600 cases green on 2026-09-03, `dev-ops/test-coverage/audit-2026-09-03.md:22`. The round was committed as 6496de58)
+
+---
+
+## Technical Debt
+
+- ⚠ Re-running the feature's DoD greps will now FAIL on `git diff Scripts/Game/GameMode/Deployments/` — the freeze was build-time discipline and was legitimately broken by play-test fixes to shipped code. Do not "restore" it; see `context.md`.
 
 ---
 
@@ -588,5 +578,6 @@ Filled in as phases complete. Seeded from implementation.md §6 "Verification Me
 - [x] PS2 Applied in `CollectTargetCallback` beside `IsGearContainer` / the ruin check, where the carve-outs live
 - [x] PS3 `OVT_TEST_Init_ObjectiveSabotage_KConstructionSitesAreNotTargets` — asserts the site reaches the candidate list AND is refused
 - [x] PS4 Gate: `compile-check.sh` exit 0 (6352 files)
-- [ ] PS5 Init suite not run — PS3 unproven
-- [ ] PS6 Play-test: run a sabotage mission against a base holding a construction site; confirm the site survives and the mission takes a finished structure instead
+- [x] ✅ PS5 Init suite not run — PS3 unproven - Completed (confirmed in code 2026-12-29: Init 213/213 on 2026-09-08, `core/options/implementation.md:3`, and All group 600 cases green on 2026-09-03. The case is at `OVT_TEST_Init_ObjectiveSabotage.c:475`)
+
+PS6 (play-test): Moved to context.md, Needs Human Verification (2026-12-29).

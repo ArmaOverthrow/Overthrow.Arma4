@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-09
 **Current Phase:** Phase 6 complete - all 49 tasks done, feature closed
-**Status:** 🟢 **COMPLETE** — 49/49, **play-test passed and signed off 2026-08-09**, string export done (one small re-export owed for `OVT-FieldManual_Welcome_Text2`)
+**Status:** Complete — 49/49, **play-test passed and signed off 2026-08-09**, string export done (the re-export for `OVT-FieldManual_Welcome_Text2` is done too, confirmed 2026-12-29)
 
 **Epic:** `new-player-experience` (feature #4 of 5 — depends on #1 `tutorial-system`, shipped; coordinates with #2 `field-manual` and #3 `tutorial-content`, both complete; #5 `starter-jobs-retirement` follows)
 
@@ -393,7 +393,36 @@ Naming the handgun is legal **here** and illegal on the welcome pages: a per-pre
 
 ---
 
+## Needs Human Verification
+
+*Moved from `tasks.md` 2026-12-29. The launch commands for M2 to M6 are still there. "Clear the seen store" now means a new campaign or Reset tips.*
+
+### Single player — P1 to P11
+
+- [x] **P1 — Occupying spinner, every option.** Move it through every value. *Expect:* the occupying description changes each time; **the supporting description also changes when the auto-swap fires** (the two factions cannot be the same, so moving one moves the other); no raw `#OVT-` keys anywhere. The shipped list is US and USSR only. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **P2 — Difficulty spinner, all five presets.** *Expect:* the description **and** the numbers line both change. **Easy: 500 starting cash, free fast travel. Normal: 100 and 5** (this pair is the check that the config default-fallback resolves). **Extreme and Insane: 0 starting cash.** Nothing anywhere claims real-estate prices scale with difficulty, or that respawning costs a flat amount. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **P6 — Dismiss on page 1.** Clear the seen store, start a campaign, Dismiss on **page 1**. *Expect:* it ends. Then confirm the Overthrow menu → **Tips** re-opens it, and **note which page it resumes on** — this is an observation to record, not a pass/fail. | assumed OK 2026-12-29: released in v1.5.3
+- [ ] **P7 — 🔴 The houseless path.** Exhaust the starting houses (easiest: a world or config with few starting houses, or enough players) until the server log prints `No Starting homes left. Spawning at bus stop.` *Expect:* that player's page 2 is the **houseless** text — cash and a spawn point but nothing owned — and the house-and-car page **never** appears for them. This is the exact failure the feature exists to prevent, and it fails silently. | keep open: never proven
+- [ ] **P8 — Die and respawn in single player.** *Expect:* **no `#OVT-IntroHint` corner hint** (the Phase 3 regression check — the hint genuinely used to fire here, and its removal is intended) and **no second welcome**. | keep open: never proven
+- [ ] **P9 — Quit, then Continue the campaign.** *Expect:* no corner hint (it used to fire here too), no welcome, and the campaign resumes normally. | keep open: never proven
+- [x] **P10 — Learn More on the welcome modal.** *Expect:* the Field Manual opens on **Welcome to Overthrow**, not on the front page. | assumed OK 2026-12-29: released in v1.5.3
+- [x] **P11 — Spawn mechanics unchanged (owed since Phase 1).** A fresh player still gets a house, a car parked outside it (in a parking spot or at a kerb — not "in a garage") and the preset's starting cash. This feature reads a fact out of that flow; it must not have changed it. | assumed OK 2026-12-29: released in v1.5.3
+
+### Two clients on a dedicated server — M2 to M6
+
+- [ ] **M2 — Client A joins and spawns.** *Expect:* A sees its welcome. **B sees nothing**, and B's log does not mention a welcome entry id. (M2 and M4 are the **only** observations that can catch a wrong `Rpc()` arity — it compiles clean and passes every automated case.) | keep open: never proven
+- [ ] **M3 — Client B joins and spawns.** *Expect:* B sees its own welcome, once. | keep open: never proven
+- [ ] **M4 — JIP.** With the campaign already running, disconnect B, clear B's seen store, reconnect. *Expect:* B gets a welcome on its own first spawn, with page 2 matching **whichever branch the server took for B** — check the server log for `Player assigned home at …` versus `No Starting homes left`. (2026-12-29: the seen record is on the server now, so clearing the client store does nothing; use a player who is new to the campaign) | keep open: never proven
+- [ ] **M5 — Whichever client got the bus stop, if any.** *Expect:* it reads the houseless page 2. | keep open: never proven
+- [ ] **M6 — Neither client** ever sees two welcomes, or the other player's. | keep open: never proven
+
+---
+
 ## Session Notes
+
+### 2026-12-29 — docs cleanup
+
+- /cleanup-docs: Complete, 49/49 to Complete, 49/49
 
 ### 2026-08-09 — Phase 6 complete (help and documentation sync) — FEATURE CLOSED 49/49
 

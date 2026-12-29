@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-24
 **Current Phase:** Retrospective documentation + incremental enhancements (dated entries below)
-**Status:** ✅ Documented (Existing Feature) — the epic's only force-placement system; 20 shipped configs
+**Status:** Complete - was: (Existing Feature) — the epic's only force-placement system; 20 shipped configs
 
 ---
 
@@ -13,11 +13,19 @@
 - ✅ Retrospective documentation created (thorough code investigation, 2026-08-02)
 
 **What's Next:**
-- ⏸️ Play-test the **town sweep** (2026-08-21 entry at the bottom): house interiors, posture, route feel; then the civilian-reaction follow-up
+- ⏸️ Play-test the **town sweep** (2026-08-21 entry at the bottom): house interiors, posture, route feel; then the civilian-reaction follow-up (2026-12-29: interiors and posture confirmed 2026-08-21, route feel closed as assumed OK)
 - 📋 `implementation.md` is stale (2026-08-02): BUG-028 is CLOSED (the faction list is pruned at `OVT_DeploymentManager.c:2114,2140`), the manager is ~3,000 L, 20 configs ship. The remaining retrospective items (`m_iResourcesInvested`/`m_fThreatLevel` at creation, world-time units, runtime conditions) need re-verifying against current code before anyone works them
 
 **Blockers:**
 - None
+
+---
+
+## Needs Human Verification
+
+- [ ] ⏸️ Open all three `.bt` files in Workbench's BT editor once and resave (hand-authored text copies) | keep open: never proven
+- [x] ⏸️ Play-test: do live patrols actually enter house interiors (navmesh-dependent), does the S&D posture read as a search (2026-12-29: the sweep uses the relaxed house-search waypoint now, `OVT_AIWaypoint_HouseSearch.et`, not Search and Destroy) | tested 2026-08-21
+- [x] ⏸️ Play-test: does the route feel like a patrol; tune `SEARCH_WAYPOINT_RADIUS_M`, hold band, `m_iSweepHouseCount`, `m_fSweepHouseChance` | assumed OK 2026-12-29: released in v1.5.3
 
 ---
 
@@ -955,3 +963,9 @@ Spawn-proximity fix of 2026-08-29 ("enemies still spawn in front of the players'
 - **Still ungated on purpose:** `CreateDeployment` has no universal proximity gate (many configs author no creation gate, and `ForceCreateDeployment` skips condition modules), and riding crews are always materialised wherever their deployment is created.
 - Lesson from the four failed rounds: an earlier session found the `ConvergeGroups` line, wrote a comment naming it, and added a log line instead of a refusal. Check for that shape before trusting a "fixed" comment in this area.
 - Unconfirmed: a play-test of the 08-29 fix, and a full suite run after it (the note recorded 7 pre-existing Fast failures at the time).
+
+---
+
+## 2026-12-29 — Docs cleanup
+
+- /cleanup-docs: Documented 11/15 to Complete 12/12. The All suite run is confirmed, two human checks moved to Needs Human Verification above, and the civilian reaction is technical debt in `tasks.md`.

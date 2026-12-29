@@ -1,6 +1,6 @@
 # Map Core - Implementation Plan (Retrospective)
 
-**Status:** Implemented (Documented Retrospectively) — shipped but never play-tested or MP-verified
+**Status:** Complete - was: Implemented (Documented Retrospectively) — shipped but never play-tested or MP-verified
 **Epic:** map (feature 1 of 7)
 **Originally Implemented:** 2025-05 → 2025-08-02, on the `new-map` branch
 **Documented:** 2026-08-10

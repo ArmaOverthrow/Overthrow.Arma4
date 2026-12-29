@@ -1,6 +1,6 @@
 # Player Groups — Implementation Plan
 
-**Status:** ✅ **COMPLETE** — all 6 phases built 2026-08-06; automated gates green (compile-check 0 · Fast 38 · All 66) **and the §6 dedicated-server MP play-test passed with zero defects** (user, 2026-08-06), including the F11 leader-disconnect promotion case.
+**Status:** Complete - was: all 6 phases built 2026-08-06; automated gates green (compile-check 0 · Fast 38 · All 66) **and the §6 dedicated-server MP play-test passed with zero defects** (user, 2026-08-06), including the F11 leader-disconnect promotion case.
 **Started:** 2026-08-06
 **Target Completion:** built 2026-08-06
 **Last Updated:** 2026-08-06 (MP play-test green)

@@ -2,8 +2,8 @@
 
 **Epic:** economy (feature #4 of 4)
 **Last Updated:** 2026-08-04 08:00
-**Current Phase:** Complete — pending human play-test
-**Status:** 🟡 In Progress
+**Current Phase:** Complete
+**Status:** Complete
 
 ---
 
@@ -116,20 +116,24 @@ See implementation.md **D1–D13** (authoritative). Highlights that shape every 
 ## Needs Human Verification
 
 (running list — items only a play-test can confirm)
-- BUG-083 re-test (11 steps in fix report): worn/slung/held/gadget items absent from Sell; backpack contents + spare uniform inside pack sellable; Sell All leaves loadout intact; MP client parity
-- Review-fix re-test: Sell All on a LOADED backpack row → skipped (toast counts it), empty backpack sells; trunk sell leaves loaded packs (second pass sells emptied pack); rifle with mag+optic still sells (R5); assembled ALICE vest still sells; remote-client Sell rows settle post-sale (finding 2 is invisible on a host); close menu within 400ms of selling → no errors
-- PURPOSE_DEPOSIT runtime semantics (B7/F18): worn vest/backpack/uniform + slung rifle absent from Sell; backpack contents present; spare uniform inside backpack sellable (enum values not readable in generated dump — engine-side filter)
-- Gun dealer sell path (C12) — kept alive only by the Phase 3 no-rules deviation; sell a variant the dealer doesn't stock, credit must reflect multiplier
-- Drugstore (SHOP_DRUG) sell — shares the no-rules fallback
-- MP/JIP steps G19–G22 — esp. two clients selling the same stack simultaneously (honest-crediting proof)
+- BUG-083 re-test (11 steps in fix report): worn/slung/held/gadget items absent from Sell; backpack contents + spare uniform inside pack sellable; Sell All leaves loadout intact; MP client parity | assumed OK 2026-12-29: released in v1.5.4
+- Review-fix re-test: Sell All on a LOADED backpack row → skipped (toast counts it), empty backpack sells; trunk sell leaves loaded packs (second pass sells emptied pack); rifle with mag+optic still sells (R5); assembled ALICE vest still sells; remote-client Sell rows settle post-sale (finding 2 is invisible on a host); close menu within 400ms of selling → no errors (2026-12-29: "trunk sell leaves loaded packs (second pass sells emptied pack)" no longer holds, the trunk sale works on (prefab, count) ledger lines) | assumed OK 2026-12-29: released in v1.5.4
+- PURPOSE_DEPOSIT runtime semantics (B7/F18): worn vest/backpack/uniform + slung rifle absent from Sell; backpack contents present; spare uniform inside backpack sellable (enum values not readable in generated dump — engine-side filter) | assumed OK 2026-12-29: released in v1.5.4
+- Gun dealer sell path (C12) — kept alive only by the Phase 3 no-rules deviation; sell a variant the dealer doesn't stock, credit must reflect multiplier | assumed OK 2026-12-29: released in v1.5.4
+- Drugstore (SHOP_DRUG) sell — shares the no-rules fallback | assumed OK 2026-12-29: released in v1.5.4
+- [ ] MP/JIP steps G19–G22 — esp. two clients selling the same stack simultaneously (honest-crediting proof) | keep open: never proven
 - ~~Interim behaviour change (Phase 3): Buy-grid sell of variants~~ superseded — Phase 4 Sell mode lists the player's own items; variants are first-class rows
-- Phase 4 UI (F1–F11, Q6): tab row/grouping at a general shop, last page reachable (BUG-024 check), Sell toggle absent at vehicle/procurement/zero-multiplier dealer, grey-out + reason at clothes shop, Sell/Sell All quantities, gamepad pass over every new button (Q/E + LB/RB cycle, 1/2 mode, X sell-all), buy-side regression A1–A5
-- Workbench GUID check (R8): open ShopMenu.layout, ShopMenu_Tab.layout and Character_Player.et once in Workbench — if tabs never appear but the menu works, the tab-layout GUID didn't resolve
-- Trunk action (E15–E17 + agent's 8-step procedure): Vehicle_Base.et loads with 3 actions, no `door_rear` context warning (drop door_rear if it warns); action appears/disappears within ~1s of parking/emptying; locked/driver-seat refusals; only performer sees hint (MP)
+- Phase 4 UI (F1–F11, Q6): tab row/grouping at a general shop, last page reachable (BUG-024 check), Sell toggle absent at vehicle/procurement/zero-multiplier dealer, grey-out + reason at clothes shop, Sell/Sell All quantities, gamepad pass over every new button (Q/E + LB/RB cycle, 1/2 mode, X sell-all), buy-side regression A1–A5 (2026-12-29: on the gamepad, the category cycle is now thumb_left/thumb_right and the mode buttons are shoulder_right/view) | assumed OK 2026-12-29: released in v1.5.4
+- Workbench GUID check (R8): open ShopMenu.layout, ShopMenu_Tab.layout and Character_Player.et once in Workbench — if tabs never appear but the menu works, the tab-layout GUID didn't resolve | assumed OK 2026-12-29: released in v1.5.4
+- Trunk action (E15–E17 + agent's 8-step procedure): Vehicle_Base.et loads with 3 actions, no `door_rear` context warning (drop door_rear if it warns); action appears/disappears within ~1s of parking/emptying; locked/driver-seat refusals; only performer sees hint (MP) (2026-12-29: `Vehicle_Base.et` now has 8 actions, not 3) | assumed OK 2026-12-29: released in v1.5.4
+- [x] **Manual play-test checklist** — implementation.md "Verification Method" steps A1–H26 (UI, MP/JIP, trunk action, equipped-item safety) — **human gate, not automatable** (2026-12-29: step 10 is out of date, BUG-117 made the price fall per unit sold; the warehouse half of step 24 is out of date, the screen is now a cart screen; steps G19–G22 stay open in their own line above) | assumed OK 2026-12-29: released in v1.5.4
 
 ---
 
 ## Session Notes
+
+### 2026-12-29
+- /cleanup-docs: In Progress 37/37 to Complete 37/37
 
 ### 2026-08-04 01:20
 - Feature started via /autorun-feature (autonomous). Plan pre-existed; docs scaffolded; Phase 1 next.

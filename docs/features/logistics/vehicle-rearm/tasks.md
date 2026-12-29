@@ -1,7 +1,7 @@
 # logistics/vehicle-rearm - Task Checklist
 
 **Last Updated:** 2026-09-01 23:40
-**Progress:** 30/31 tasks complete (97%) — remaining: user Workbench re-export + human play-tests
+**Progress:** 31/31 tasks complete (100%)
 
 > Advanced-agent phases: 2, 3, 4 (`component-developer-advanced`), 5 (`network-specialist-advanced`).
 > Suites: Fast after Phases 1–2; All after Phases 3–6; skipped for Phase 7 (docs/.st only).
@@ -27,8 +27,8 @@
 - [x] **Vehicle_Base.et** — moved OVT_RearmVehicleAction (GUIDs `{6A9F4C2DB1E07A31}`/`{6A9F4C2DB1E07A32}` verbatim), seven-name context union, Sort Priority 105; the three storage actions each gained exactly `"door_back_left" "door_back_right" "hatch_commander"`; ActionsManager GUID `{C97BE5489221AE18}` unchanged (§3.8 1–2) · 🟡
 - [x] **Helicopter_Base.et** — rearm block removed, `OVT_StorageComponent {6BA1C4E000000001}` AUTO/300/100 added; the emptied ActionsManagerComponent block dropped whole (§3.8 3–4). **No storage action blocks added** — both heli families declare `door_l01` and already reach Vehicle_Base's three, so a block here would be the duplicate the acceptance forbids · 🟡
 - [x] **Persistence binding** — `OVT_StorageComponentSerializer "{6B0E7A63F4051627}"` on `{64EE8D74EB8192BA}` (§3.9, D10) · `Configs/Systems/Persistence/Overthrow.conf:152` · 🟢
-- [x] **StorageSeam case E verified (inverted early, matches spec: 100 + holder-query presence) and case added** — the plan's "case F" is authored as **case K** (`…_KArmedHelicopterHasSmallStorage`): F and G were already taken in that file. Stale case-E claim in the file header corrected · `Tests/TestSuites/Init/OVT_TEST_Init_StorageSeam.c` · 🟡
-- [x] **Helicopter-ledger persistence round-trip** — `…_StorageHelicopter_LedgerSurvivesSave`, sorts between `StorageBox*` and `StorageVehicle*`, i.e. after `…_Capability_…` · `Tests/TestSuites/Persistence/OVT_TEST_PersistenceRoundTripSuite.c` · 🟡
+- [x] **StorageSeam case E verified (inverted early, matches spec: 100 + holder-query presence) and case added** — the plan's "case F" is authored as **case K** (`…_KArmedHelicopterHasSmallStorage`): F and G were already taken in that file. Stale case-E claim in the file header corrected · `Tests/TestSuites/Init/OVT_TEST_Init_StorageSeam.c` · 🟡 - Removed: cases E and K were deleted as config pins (docs/features/dev-ops/test-coverage/audit-2026-09-03.md, commit a8f2ce5d)
+- [x] **Helicopter-ledger persistence round-trip** — `…_StorageHelicopter_LedgerSurvivesSave`, sorts between `StorageBox*` and `StorageVehicle*`, i.e. after `…_Capability_…` · `Tests/TestSuites/Persistence/OVT_TEST_PersistenceRoundTripSuite.c` · 🟡 - Removed: deleted as a duplicate of the vehicle case (docs/features/dev-ops/test-coverage/audit-2026-09-03.md, commit a8f2ce5d). The serializer binding remains
 
 ## Phase 4: Ledger-first rearm, server side ⚠️ ADVANCED (6/6 complete) ✅
 
@@ -49,16 +49,18 @@
 
 - [x] **Mi8MT_unarmed_civ_base.et delta + .meta** — Name GUID `{366EA0B41474A7F8}`, re-declared storage GUID, UNLIMITED (§3.8 5–8) · 🟡
 - [x] **vehiclePrices.conf entry** — `Mi8MT_unarmed_civ`, wins over `"Mi8MT"` (§3.8 9) · 🟢
-- [x] **StorageSeam civ-Mi-8 case** — resolves UNLIMITED mode and capacity −1. ⚠️ The plan calls it "case G"; G is taken in that file (`GDeployedFOBIsUnlimited`) and Phase 3 took the free K slot, so use the next free letter (**O**) · 🟢
+- [x] **StorageSeam civ-Mi-8 case** — resolves UNLIMITED mode and capacity −1. ⚠️ The plan calls it "case G"; G is taken in that file (`GDeployedFOBIsUnlimited`) and Phase 3 took the free K slot, so use the next free letter (**O**) · 🟢 - Removed: case O was deleted as a config pin (docs/features/dev-ops/test-coverage/audit-2026-09-03.md, commit a8f2ce5d)
 
-## Phase 7: Localization, help & wiki sync (4/6 complete)
+## Phase 7: Localization, help & wiki sync (6/6 complete)
 
 - [x] **Four .st keys** (done 2026-09-01, 1231→1235, en_us only, GUIDs 6BA1C4E000000030–33) — Rearm_NeedsSupplyPoint, RearmVehicle_FromStorage, Msg-Rearmed, Msg-RearmNeedsSupplyPoint (master only; count 1231→1235) · `Language/localization_Overthrow.st` · 🟢
-- [ ] ⏸️ **Ask user for Workbench re-export** (OWED — 12 new + 4 changed keys since last export; 4 corrected bodies also need a ru/de translator pass) — never write the .conf exports · 🟢
+- [x] ✅ **Ask user for Workbench re-export** (OWED — 12 new + 4 changed keys since last export) — never write the .conf exports · 🟢 - Completed (confirmed in code 2026-12-29: all 12 new keys are in localization_Overthrow.en-us.conf, 03b1916e, a1f3f006)
+- [x] ✅ **Ask user for Workbench re-export, translator half:** 4 corrected bodies also need a ru/de translator pass - Closed by the user 2026-12-29
 - [x] **help-docs-sync** (done 2026-09-01: Field Manual "Re-arming Vehicles" entry, 3 stale help texts + storage tutorial corrected, all cited. Wiki done 2026-09-10: new page `re-arming-vehicles` (id 70), plus a link added on `storage` (id 66). See wiki-pending.md.) Every sentence cited file:line or cut. · 🟢
 - [x] **Cross-phase review** (done 2026-09-01: verdict ship-ready; 1 SHOULD-FIX + 2 NITs fixed in main thread, findings in context.md) · 🟡
 - [x] **/update-feature + /update-epic + /update-master** - Completed 2026-09-01 · 🟢
-- [ ] **Play-tests owed (human)** — LAV-25 repro; field rearm free with ledger ammo; buy path at garage/helipad/FOB; heli storage save/load; civ Mi-8 unlimited · ⏸️
+
+Moved to context.md, Needs Human Verification (2026-12-29).
 
 ---
 

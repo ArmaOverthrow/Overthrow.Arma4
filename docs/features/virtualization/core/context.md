@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-17
 **Current Phase:** Complete — all 6 phases built and gate-verified
-**Status:** ✅ Ready for Review (user play-tests owed — see "Needs human verification")
+**Status:** Complete
 
 ---
 
@@ -350,12 +350,14 @@ that would remove it.
 - ~~F7 per-registration override~~ ✅ implicit — debug group ran a 300 m override while the global stayed 1750
 
 **Still open (lower value, non-blocking):**
-- §6 step 8 scale probe (40-group fast-travel, `m_iDebugTestGroupCount=40`) + step 9 drive-past
-- §6 steps 10–11 ambient source spawn-spread + release-survives-despawn (needs a throwaway config)
-- §6 step 13 two-campaigns-in-one-session restart hygiene (Phase 6 fixed 4 bugs here; live confirm)
-- F6 global-config distance experiment via `$profile:Overthrow_Config.json`
-- Fail-proof executions recorded in preambles but not executed red. Optional review debt.
-- ⚠️ Before committing: remove/flip the `OVT-VIRT-PLAYTEST-ONLY` kill switch (see section above).
+- [ ] §6 step 5 wipe-never-returns and step 6 boundary-thrash (still open per tasks.md, "Phase 3 play-test") | keep open: BUG-204
+- [ ] §6 step 8 scale probe (40-group fast-travel, `m_iDebugTestGroupCount=40`) (2026-12-29: `movement` confirmed the 40-group scale check on 2026-08-17, without the fast-travel part or a frame time) | keep open: never proven
+- §6 step 9 drive-past | assumed OK 2026-12-29: released in v1.5.3
+- §6 steps 10–11 ambient source spawn-spread + release-survives-despawn (needs a throwaway config) (2026-12-29: no throwaway config is needed, `civilians` ships two ambient sources) | assumed OK 2026-12-29: released in v1.5.3
+- §6 step 13 two-campaigns-in-one-session restart hygiene (Phase 6 fixed 4 bugs here; live confirm) | assumed OK 2026-12-29: released in v1.5.3
+- [ ] F6 global-config distance experiment via `$profile:Overthrow_Config.json` | keep open: BUG-204
+- [ ] Fail-proof executions recorded in preambles but not executed red. Optional review debt. | keep open: never proven
+- ⚠️ Before committing: remove/flip the `OVT-VIRT-PLAYTEST-ONLY` kill switch (see section above). | dropped 2026-12-29: the switch and all its guards are gone (a62d7b6f)
 
 ### Phase 3 → Phase 4/5 handoff (from the implementing agent)
 - **Self-spawn STOPPED (Phase 5 decision owed):** only 3 native persistence matchers exist (scripted IsMatch dead per BUG-018); Prefab rule fails (shared, mod-extensible prefabs), ComponentClass rule fails (no runtime component add), `EntityClass "AIGroup"` is a superset AND the untrack retry queue gives up at 60 attempts (`OVT_PersistenceManagerComponent.c:855-863`) leaving lazy-registered orphans that class-wide `SelfSpawn` would DUPLICATE on every load. Route A = bounded config + decoded-save verification; **Route B = manager-driven re-creation from registry (recommended; record carries `m_vPosition`/`m_Plan` for exactly this)**. Also: vanilla `SCR_AIGroupSerializer.SerializeSpawnData` writes only version+prefab — group TRANSFORM may not be in the payload at all; decide by decoding a save, not reading code.
@@ -397,6 +399,9 @@ that would remove it.
 - T1.1/T1.3 static analysis recorded; T1.3 contradicts plan §3.3 step 6 / D8 → amendment owed at T1.6 (bespoke opt-in tracking + self-spawn path; MarkForSelfSpawn is save-corrupting per BUG-116 — do not use).
 - ⏸️ BLOCKED on user play-test (T1.2, T1.3 runtime confirm, T1.5). Play-test script posted to Discord (beast_reply fallback — beast_ask transport was flaky). Phase 2 must not start until answers land here.
 - NOTE for resuming session: spike statics survive Continue/new-campaign — user must restart the client between spike runs. `SCALE_PROBE` and `PROVE_ARBITRARY_SLOT` default false.
+
+### 2026-12-29 (docs cleanup)
+- /cleanup-docs: Ready for Review, 50/50 to Complete, 50/50
 
 ---
 

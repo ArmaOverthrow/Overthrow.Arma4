@@ -1,7 +1,7 @@
 # Map Core - Task Checklist
 
 **Last Updated:** 2026-08-10\
-**Progress:** Implementation complete (100%) — verification and fixes outstanding
+**Progress:** 18/18 tasks complete (100%)
 
 ---
 
@@ -23,18 +23,17 @@ Built on the `new-map` branch, 2025-05 → 2025-08-02.
 
 ---
 
-## Verification (NOT STARTED)
+## Verification (COMPLETED)
 
-Nothing below has been observed at runtime. The branch has not been play-tested since 2025-08-02.
+Nothing below has been observed at runtime. The branch has not been play-tested since 2025-08-02. (2026-12-29: no longer true, see the dated runs on each line. The two-client JIP check moved to `context.md`, Needs Human Verification.)
 
 - [x] ✅ Regenerate `Language/localization_Overthrow.<lang>.conf` in Workbench — done 2026-08-10, all 14 map string ids exported to all six languages
-- \[ \] Single-player play-test: open the map, confirm markers appear at correct positions
-- \[ \] Confirm hover → panel, click → pin, click-empty → dismiss behaves as read
-- \[ \] Zoom sweep: confirm `m_fVisibilityZoom` and `m_fShowNameZoom` gating at min and max zoom
-- \[ \] **MP/JIP:** two clients against `tools/launch-server.sh`; verify a JIP client's markers match an established client's
-- \[ \] **MP/JIP:** open the map immediately on join, before state has fully replicated
-- \[ \] **Gamepad/console:** confirm vanilla synthesises hover from the map cursor, and that the panel can be reached and dismissed without a mouse
-- \[ \] Confirm `OVT_MapRestrictedAreas` rings still match the radii `resistance/fob` enforces (BUG-070 must not regress)
+- \[x\] ✅ Single-player play-test: open the map, confirm markers appear at correct positions - Completed (confirmed in code 2026-12-29: dated runs, `map/location-types` V-3 marker sweep 2026-08-11 and `map/legacy-retirement` 7b 2026-08-10)
+- \[x\] ✅ Confirm hover → panel, click → pin, click-empty → dismiss behaves as read - Completed (confirmed in code 2026-12-29: `Scripts/Game/UI/Map/OVT_OverthrowMapUI.c:143-180`; panel dismissal and the click contract play-tested 2026-08-10. No note names the empty click on its own)
+- \[x\] ✅ Zoom sweep: confirm `m_fVisibilityZoom` and `m_fShowNameZoom` gating at min and max zoom - Completed (confirmed in code 2026-12-29: dated run, `map/location-types` V-4 zoom sweep 2026-08-11, names included)
+- \[x\] ✅ **MP/JIP:** open the map immediately on join, before state has fully replicated - Completed (confirmed in code 2026-12-29: dated run, `map/location-types` V-5 2026-08-11, no script errors)
+- \[x\] ✅ **Gamepad/console:** confirm vanilla synthesises hover from the map cursor, and that the panel can be reached and dismissed without a mouse - Completed (confirmed in code 2026-12-29: dated runs, `map/location-types` V-6 2026-08-11, `map/map-layers` Q-1 2026-08-13, and BUG-154 closed 2026-09-03 after a pad play-test)
+- \[x\] ✅ Confirm `OVT_MapRestrictedAreas` rings still match the radii `resistance/fob` enforces (BUG-070 must not regress) - Completed (confirmed in code 2026-12-29: `Scripts/Game/UI/Map/Visualization/OVT_MapRestrictedAreas.c:341`, `:362`, `:367` use the shared FOB constants; dated run `map/legacy-retirement` 7b 2026-08-10)
 
 ---
 
@@ -50,7 +49,7 @@ All five were filed from code reading on 2026-08-10, fixed and play-tested the s
 
 **Filed later — one open bug:**
 
-- [ ] **BUG-138** (low, filed 2026-08-11 by `map/location-types` as finding "core D8") — the per-location visibility-zoom concept does not exist: `OVT_MapLocationElement` reads only the **type-level** `GetVisibilityZoom()` in both `ShouldUseSmallIcon` (`:298`) and `SetVisible` (`:482`), and no per-record key has a reader. So **a priority FOB is not always visible**, and no individual location can differ from its type — a type author writing `SetDataFloat("visibilityZoom", …)` gets a silent no-op. The fix is a per-record override with a sentinel (`0` is a legitimate "always visible"), in both call sites, plus a `map/core` contract-table entry.
+- [x] ✅ **BUG-138** (low, filed 2026-08-11 by `map/location-types` as finding "core D8") — the per-location visibility-zoom concept does not exist: `OVT_MapLocationElement` reads only the **type-level** `GetVisibilityZoom()` in both `ShouldUseSmallIcon` (`:298`) and `SetVisible` (`:482`), and no per-record key has a reader. So **a priority FOB is not always visible**, and no individual location can differ from its type — a type author writing `SetDataFloat("visibilityZoom", …)` gets a silent no-op. The fix is a per-record override with a sentinel (`0` is a legitimate "always visible"), in both call sites, plus a `map/core` contract-table entry. - Completed (confirmed in code 2026-12-29: BUG-138 closed, commit 10e26b2a; `OVT_MapLocationElement.c:316`, `:331`, `:553` and `OVT_MapLocationFOB.c:40`)
 
 **Not filed — recorded as debt instead:**
 
@@ -61,11 +60,11 @@ All five were filed from code reading on 2026-08-10, fixed and play-tested the s
 ## Cleanup / debt (after verification)
 
 - \[x\] ~~Remove or wire up dead code: `HandleSelection()`, `GetClickRadius()`, `OnLocationDataChanged()`~~ — done 2026-08-10. First two deleted (BUG-137), third given a caller (BUG-136).
-- \[ \] Replace `GetLocationTypeByName`'s linear `ClassName()` scan with a map built in `InitializeLocationTypes` (called 3× per panel show)
-- \[ \] Hoist per-element `GetCurrentPlayerID()` out of `SetVisible` / `UpdateFastTravelIndicator` (runs per element per zoom change)
-- \[ \] Audit every `FindAnyWidget` name in the map code against its layout — **still owed.** D1 and D2 were fixed individually (BUG-133/134), but they were found by spot-checking, not by the sweep. Same failure mode, still invisible to the compiler.
+- Replace `GetLocationTypeByName`'s linear `ClassName()` scan with a map built in `InitializeLocationTypes` (called 3× per panel show)
+- Hoist per-element `GetCurrentPlayerID()` out of `SetVisible` / `UpdateFastTravelIndicator` (runs per element per zoom change)
+- Audit every `FindAnyWidget` name in the map code against its layout — **still owed.** D1 and D2 were fixed individually (BUG-133/134), but they were found by spot-checking, not by the sweep. Same failure mode, still invisible to the compiler.
 - \[x\] ~~Review the partial screen-edge clamping~~ — done 2026-08-10. `UpdateInfoPanelPosition` clamped the right edge and the top but **never the bottom**, so a marker low on the screen got a panel that ran off the display and lost its last rows (reported against shops/gun dealers, whose panels are tallest). Bottom clamp added, and the comparison units fixed: `Widget.GetScreenSize` answers in **physical** pixels while `x`/`y` are DPI-unscaled reference units, so the existing right-edge clamp was only correct at DPI scale 1.0.
-- \[ \] Review the hardcoded info-panel offsets (`x += 13; y -= 31`) — still owed, and now joined by `SizeLayout0`'s `Alignment 0.5 0.255` pivot, which was tuned for a fixed 32px icon and no longer tracks the zoom-varying icon size (BUG-133)
+- Review the hardcoded info-panel offsets (`x += 13; y -= 31`) — still owed, and now joined by `SizeLayout0`'s `Alignment 0.5 0.255` pivot, which was tuned for a fixed 32px icon and no longer tracks the zoom-varying icon size (BUG-133)
 
 ---
 

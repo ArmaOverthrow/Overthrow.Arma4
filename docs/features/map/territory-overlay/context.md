@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-11
 **Current Phase:** ✅ Complete — closed 2026-08-11
-**Status:** ✅ **COMPLETE** — play-tested green (SP + MP) by the user 2026-08-11 (_"play-test and MP all green, no issues, looks great"_), closed on their instruction. ⚠️ **Q-1's three frame-cost numbers were never recorded** — the play-test discharges Q-2, not Q-1. See `tasks.md` for the three rows deliberately left open.
+**Status:** Complete - was: play-tested green (SP + MP) by the user 2026-08-11 (_"play-test and MP all green, no issues, looks great"_), closed on their instruction. ⚠️ **Q-1's three frame-cost numbers were never recorded** — the play-test discharges Q-2, not Q-1. See `tasks.md` for the three rows deliberately left open.
 
 > 🔴 **READ D12 FIRST. The core geometric representation was REPLACED on 2026-08-11.** Territory is no
 > longer a star polygon of ray radii about each site — it is an **ownership grid**, with the fill merged
@@ -143,11 +143,13 @@
 
 1. **Q-1, by the user** — one map open on a populated save with `m_bDebugTiming 1`. The paste-back
    procedure is in **Measured numbers (Phase 6)** below. **This is the only thing standing between the
-   feature and a verdict on whether it is shippable.**
+   feature and a verdict on whether it is shippable.** - same check as "NOT DONE" (the Q-1 numbers) in
+   Needs Human Verification
 2. **The two-client / JIP gate (I-5, I-6, I-7)** — `tools/launch-server.sh` plus two
    `tools/launch-game.sh --timeout 3600 --profile <name> --allow-concurrent -- -client 127.0.0.1:2001`
-   clients. ⚠️ **Warn before launching** — client windows open on the user's desktop and can orphan.
+   clients. ⚠️ **Warn before launching** — client windows open on the user's desktop and can orphan. | tested 2026-08-11
 3. **Phase 9** — the full verification method, and the hatch art before F-7/V-6 can be judged.
+   (2026-12-29: Q-1 and Q-4 are still open, see Needs Human Verification) | tested 2026-08-11
 
 **Blockers:** none. ⚠️ **The overlay has been seen three times**, every time by the user on 2026-08-11, and
 **every look produced a design change**: "very splotchy, parts of the map not filled" → **D6**, then "neutral
@@ -1649,48 +1651,59 @@ one is a conf line rather than a code edit.**
 
 ---
 
+## Needs Human Verification
+
+- [ ] ⚠️ **NOT DONE — discharged by observation, not by measurement.** Record site count, solve ms, per-frame emit ms, command count in `context.md`. The user's 2026-08-11 play-test reported *"no issues, looks great"*, which discharges **Q-2** (no visible hitch) but **not** Q-1, whose wording is explicitly about *recorded numbers*. No number was ever captured. Left open deliberately rather than ticked on a qualitative report (2026-12-29: covers V-5 too) | keep open: never proven
+- [ ] **Q-4** Deliberately broken `ResourceName` — flat fill, ERROR in the log, no crash | keep open: never proven
+- [ ] **Whether the neutral band folds at tight corners.** It offsets inward, so a width larger than the
+  border's local radius of curvature crosses itself and composites darker. `m_fBandWidth` ships at 80 m
+  below the 100 m square size for that reason; it has never been looked at. | keep open: never proven
+- [ ] **Whether a batched `TriMeshDrawCommand` renders many disjoint quads correctly**, and whether 256 quads
+  per command is inside whatever the engine's real vertex limit is. Nothing in this build has measured
+  either. A failure would be _all_ of one colour drawing wrong together, not one region — and
+  `m_bBatchDrawCommands 0` is the one-value diagnostic. | keep open: never proven
+
+---
+
 ## Still unverified
 
 _The running list of everything that needs a human. Nothing is ticked here on reasoning alone._
 
 - **Q-1's numbers.** Nothing has ever been timed. D12's arithmetic says the grid is CHEAPER than the
-  march it replaced, which says the answers are _right-shaped_, not that they are _fast enough_.
+  march it replaced, which says the answers are _right-shaped_, not that they are _fast enough_. - same check as "NOT DONE" (the Q-1 numbers) in Needs Human Verification
 - **Whether the grid classify lands under 250 ms** at 100 m squares on a real world. The estimate is
-  ~29 k terrain samples and ~576 k weighted comparisons — but an estimate is what D6's 0.5–2.5 s was too.
+  ~29 k terrain samples and ~576 k weighted comparisons — but an estimate is what D6's 0.5–2.5 s was too. - same check as "NOT DONE" (the Q-1 numbers) in Needs Human Verification
 - **🔴 Whether 100 m squares read as acceptably blocky at map zoom.** The fill edge steps on square
   boundaries by construction now, roughly 11 px at typical zoom, under a smooth traced border. The lever
-  is `m_fGridCellSize` and it costs **quadratically**.
-- **Whether the neutral band folds at tight corners.** It offsets inward, so a width larger than the
-  border's local radius of curvature crosses itself and composites darker. `m_fBandWidth` ships at 80 m
-  below the 100 m square size for that reason; it has never been looked at.
-- **Whether a batched `TriMeshDrawCommand` renders many disjoint quads correctly**, and whether 256 quads
-  per command is inside whatever the engine's real vertex limit is. Nothing in this build has measured
-  either. A failure would be _all_ of one colour drawing wrong together, not one region — and
-  `m_bBatchDrawCommands 0` is the one-value diagnostic.
+  is `m_fGridCellSize` and it costs **quadratically**. | dropped 2026-12-29: D13 cuts the fill out of the
+  smoothed contour in 25 m scan rows, so the fill edge no longer steps on the 100 m squares
 - **The `[OVT_Territory] draw:` line has never printed.** It is gated behind `m_bDebugTiming`, which has
-  never been switched on.
+  never been switched on. - same check as "NOT DONE" (the Q-1 numbers) in Needs Human Verification
 - **Everything multiplayer (I-5, I-6, I-7).** Phase 7's audit establishes that the _data_ is on the client
   and that the re-solve trigger is correct; **no second client has ever opened this map.** Two clients
   agreeing on geometry, a JIP client healing within one refresh interval, and a capture recolouring on
-  both clients are all unobserved.
+  both clients are all unobserved. | tested 2026-08-11
 - **The whole current build, visually.** The overlay has been rendered three times and **every render predates
   D8, D9 and D10.** No human has seen a D8-solved boundary, a flat-alpha fill, two same-faction cells
   tessellating, an unsmoothed coastline, or **a map with only the occupier's ground on it**. **Whether the
   splotchiness is gone is still the open question**, and this is the third attempt at it — see the shortlist
   at the end of D10 for what is expected to survive, the neutral band and the FOB holes especially.
+  (2026-12-29: D12 deleted the D8-solved boundary) | tested 2026-08-11
 - **Whether the occupier-only map reads as PROGRESS or as ABSENCE.** The reframing is a bet: that a shrinking
   stain reads better than a two-colour partition. Nobody has looked at it. The escape hatch is
-  `m_bOnlyShowOccupying 0`, one config value, and it restores the D9 behaviour exactly.
+  `m_bOnlyShowOccupying 0`, one config value, and it restores the D9 behaviour exactly. | tested 2026-08-11
 - **Whether contested at alpha 35 against a held 70 reads apart at map zoom.** Reasoned from P5-E's
   legibility range, not measured. Raise `m_iContestedAlpha` toward 70 to quieten it or drop it toward 20 to
-  sharpen it, and re-check terrain readability either way.
+  sharpen it, and re-check terrain readability either way. | dropped 2026-12-29: contested ships as a hatch
+  at alpha 70 (D11), not as a fainter fill at 35
 - **Whether the flat alpha of 70 is the right value.** It is reasoned from P5-E's legibility ceiling, not
-  measured against a screenshot. Raise it before lowering it, and re-check terrain readability after any raise.
+  measured against a screenshot. Raise it before lowering it, and re-check terrain readability after any raise. | tested 2026-08-11
 - **The D3 threat-grid experiment** (Phase 1's three user-driven rows): whether the grid and the rings
   really composite together with the rings on top, and whether ~2,300 quads visibly cost frame time.
-  That single observation is what decides revive-or-delete on the epic's threat-grid debt item.
+  That single observation is what decides revive-or-delete on the epic's threat-grid debt item. | dropped 2026-12-29: D14 closed the question, the
+  grid is a debug layer
 - **`SetLayerVisible(false)` has never been called.** The toggle primitive `map/map-layers` is being told
-  to build on is correct by inspection and unexecuted.
+  to build on is correct by inspection and unexecuted. (2026-12-29: `map/map-layers` calls it now) | tested 2026-08-13
 
 ---
 
@@ -1766,3 +1779,7 @@ contested switch. Three new Logic cases (14, 15, 16), each proven able to fail; 
 than changed**, because the coast window decision could have made it silently vacuous and did not. Gates:
 compile **exit 0 / 5971 files** (no new `.c`), Fast **70**, All **105**. Nothing rendered — D9 and D10 are
 both unseen, and D10's shortlist of what may still read as splotchy is where the fourth look should start.
+
+### 2026-12-29
+
+- /cleanup-docs: COMPLETE, 133/136 to Complete, 134/134

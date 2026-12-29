@@ -44,7 +44,7 @@
   - File(s): `Scripts/Game/Tests/TestSuites/OVT_TEST_InitSuite.c`
   - Estimate: 🟢
 
-- [x] **T1.8 Init case: config-struct defaults**
+- [x] **T1.8 Init case: config-struct defaults** - Removed later: `AmbienceConfigDefaults` deleted by the test audit of 2026-09-03 (a8f2ce5d, config-pin case); the config fields remain
   - Description: both new fields read back defaults through `OVT_Global.GetConfig().m_ConfigFile`.
   - File(s): `Scripts/Game/Tests/TestSuites/OVT_TEST_InitSuite.c`
   - Estimate: 🟢
@@ -98,7 +98,7 @@
   - File(s): `Scripts/Game/GameMode/Managers/OVT_RecruitManagerComponent.c`
   - Estimate: 🟡
 
-- [x] **T2.10 Init-tier cases**
+- [x] **T2.10 Init-tier cases** - Registry half removed later: `AmbienceRegistryResolves` deleted by the test audit of 2026-09-03 (a8f2ce5d, config-pin case); `ManagerResolves`, `PerTownSourceBinds` and `ReleaseOfNonAmbientIsSafe` remain
   - Description: registry resolves `town_civilians` as `OVT_CivilianAmbienceConfig`; per-town instance exposes template + radius; manager via `OVT_Global`; release no-ops safe.
   - File(s): `Scripts/Game/Tests/TestSuites/OVT_TEST_InitSuite.c`
   - Estimate: 🟡
@@ -146,7 +146,7 @@
 
 ## Phase 4: Variety — prefabs, clothing, per-town filtering (5/5 complete) ✅
 
-- [x] **T4.1 Author 4–6 civilian prefab pairs** — ⚠️ superseded 2026-08-17: pairs DELETED by user amendment (redundant; looks come from per-type loadout confs; all types spawn Group_CIV.et) — **5 pairs** (businessman, dockworker, worker, townsfolk, villager)
+- [x] **T4.1 Author 4–6 civilian prefab pairs** — ⚠️ superseded 2026-08-17: pairs DELETED by user amendment (redundant; looks come from per-type loadout confs; all types spawn Group_CIV.et) — **5 pairs** (businessman, dockworker, worker, townsfolk, villager) - Removed later: the user amendment of 2026-08-17; only `Character_CIV.et` and `Character_CIV_Recruit.et` are left
   - Description: `Character_CIV_<type>.et` deltas over vanilla looks carrying ALL Overthrow components (diff against `Character_CIV.et`!); `Group_CIV_<type>.et` deltas overriding `m_aUnitPrefabSlots`. Component blocks are **byte-identical** to `Character_CIV.et`'s; both chains share `Character_CIV_base.et` (faction affiliation) and `Character_Base.et` (`RplComponent`).
   - File(s): `Prefabs/Characters/Factions/CIV/`, `Prefabs/Groups/INDFOR/`
   - Estimate: 🔴
@@ -166,7 +166,7 @@
   - File(s): `Configs/Civilians/CivilianAmbience.conf`
   - Estimate: 🟢
 
-- [x] **T4.5 Filter tests**
+- [x] **T4.5 Filter tests** - Init half removed later: `TypeCurationBySize` deleted by the test audit of 2026-09-03 (a8f2ce5d, config-pin case); the Logic case `ShippedTypeCuration` remains
   - Description: Logic case `OVT_TEST_Logic_CivilianAmbience_ShippedTypeCuration` (the shipped six-type table by size and by allow-list); Init case `OVT_TEST_Init_Civilians_TypeCurationBySize` (CITY vs VILLAGE sets differ, an allow-list narrows, an empty list does not, per-type loadouts deserialised). Can-fail proofs recorded; no `maxAttempts`.
   - File(s): test suites
   - Estimate: 🟢
@@ -239,7 +239,7 @@
 
 ## Technical Debt
 
-- [ ] 💳 **`CheckUpdateFlag` 10 s `CallLater` never removed** — Priority: Low
+- 💳 **`CheckUpdateFlag` 10 s `CallLater` never removed** — Priority: Low
   - Description: out of scope (D12); known leftover on the town controller.
 
 ---

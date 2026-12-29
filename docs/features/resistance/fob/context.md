@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-09
 **Current Phase:** Retrospective Documentation
-**Status:** ✅ Documented (Existing Feature)
+**Status:** Complete
 
 ---
 
@@ -32,6 +32,7 @@
 - `Scripts/Game/UI/Context/OVT_FOBMenuContext.c` — garrison menu (double-duty for camps)
 - `Scripts/Game/Persistence/Serializers/Components/OVT_ResistanceManagerSerializer.c` — `OVT_PersistedFOB`
 - `Prefabs/GameMode/OVT_OverthrowGameMode.et:185-197` — prefab pair + M923A1 upgrade; `Configs/Pricing/vehiclePrices.conf:88` — price 5000
+- 2026-12-29: three files named above no longer exist. `OVT_MapIcons.c` (deleted in 0b0bd9c3): `Scripts/Game/UI/Map/LocationTypes/OVT_MapLocationFOB.c` draws the FOB icons now. `OVT_FOBMenuContext.c` (deleted in cb6c9945): FOB garrisons are gone, `resistance/high-command` took over. `OVT_UndeployFOBAction_New.c` (deleted in 819cb2fd): the sketch was dropped, `OVT_UndeployFOBAction.c` stays the undeploy action.
 
 ---
 
@@ -52,12 +53,19 @@
 - **Undeploy is a 75 m area wipe with no ownership filter** (BUG-124) — `CleanupCampObjects` filters by `BelongsTo`; `CleanupFOBArea` never did.
 - **Failed undeploy = permanent phantom FOB** (BUG-121): record never unregistered; icon + fast-travel anchor + 100 m build zone survive saves.
 - **Empty registry ⇒ `GetNearestFOB` returns the zero vector** (BUG-126) — fast travel/build checks against it pass near world origin.
-- **FOBs have no name anywhere** (BUG-119) and the deploy announcement has no notification preset so it never shows (BUG-120 — `if(!preset) return;` drops it silently). When adding a broadcast message, the tag **must** exist in `overthrowBroadcastMessages.conf`; there is no error path.
+- **FOBs have no name anywhere** (BUG-119) and the deploy announcement has no notification preset so it never shows (BUG-120 — `if(!preset) return;` drops it silently). When adding a broadcast message, the tag **must** exist in `overthrowBroadcastMessages.conf`; there is no error path. (2026-12-29: BUG-119 and BUG-120 are fixed and closed.)
 - **The action components sit on the cargo canvas child** — deploy passes `GetParent()` (the truck); `OVT_SetPriorityFOBAction` passes the canvas itself and only works because of the 10 m tolerance.
 - **Driving the truck is instant wanted level 4** via hardcoded prefab GUID `{E6A31A5A6EA0AF04}` (`OVT_PlayerWantedComponent.c:694`).
 - **`LocalPlayerIsOfficer` derefs `player.isOfficer` unguarded** (`OVT_PlayerManagerComponent.c:487-493`) — reached from every FOB action's `CanBeShownScript`; JIP timing can plausibly null it.
 - **Name collision, no relation**: `OVT_DeployFOBAction` vs the occupying epic's "deployments" system — unrelated. Also camps are called `fob` in variables all over the manager; read types, not names.
 - `OVT_ResistanceFOBControllerComponent` is an empty class on two flag prefabs; two READMEs describe FOB machinery that doesn't exist (`Controllers/README.md:46`, `Placeables/README.md:12`).
+
+---
+
+## Session Notes
+
+### 2026-12-29 — docs cleanup
+- /cleanup-docs: Documented (Existing Feature), 6/6 to Complete, 6/6
 
 ---
 

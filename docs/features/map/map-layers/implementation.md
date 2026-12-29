@@ -1,6 +1,6 @@
 # Map Layers & Legend — Implementation Plan
 
-**Status:** Ready for Review (code-complete, unobserved) · **Started:** 2026-08-11 · **Target Completion:** TBD · **Last Updated:** 2026-08-11
+**Status:** Complete · **Started:** 2026-08-11 · **Target Completion:** TBD · **Last Updated:** 2026-08-11
 
 **Epic:** `map` (feature **7 of 8** — stretch goal, sequenced after `territory-overlay`)
 **Requirements:** `docs/features/map/map-layers/requirements.md`

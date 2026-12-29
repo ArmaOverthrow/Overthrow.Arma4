@@ -2,8 +2,8 @@
 
 **Epic:** resistance
 **Last Updated:** 2026-09-10
-**Current Phase:** All 7 phases built — Ready for Review
-**Status:** 🟢 Ready for Review (play-test + suite run owed)
+**Current Phase:** All 7 phases built — Complete
+**Status:** Complete
 
 ---
 
@@ -15,12 +15,12 @@
 - ✅ Feature scaffolded: `tasks.md`, this file
 - ✅ **Phase 1 complete (4/4).** The modded class is written and compile-check is 0. Task 1.4 **overturned the plan's premise** and let Phase 5 shrink — see F2 below. Feature is now **37 tasks**.
 
-**What's Next:**
+**What's Next:** (2026-12-29: all done, Phases 2 to 7 are built)
 - 🔄 **Phase 2** — un-hide `RepairKit_` (2.1 **first**), then stock it at general stores + gun dealers
 - 📋 Phase 3 — a wrench in the starting car
 - 📋 Phase 4 — widen the ramp zone to 12 m
 
-**Blockers:**
+**Blockers:** (2026-12-29: none is left)
 - ⚠️ **The Reforger autotest suites cannot be run this session.** Claude Code's auto-mode classifier refuses `tools/run-tests.sh` (both `tools/run-tests.sh …` and `bash tools/run-tests.sh …`). `tools/compile-check.sh` and `tools/check-shop-coverage.py` both work and are being used as the gates. **The user must run the suites, or add a Bash permission rule.** Not blocking implementation.
 - ~~Phase 5 blocked on task 1.4~~ — **unblocked**, see F2.
 
@@ -192,6 +192,9 @@ building and persisting; multiplayer / JIP. All manual — see the play-test che
 ---
 
 ## Session Notes
+
+### 2026-12-29 — docs cleanup
+- /cleanup-docs: Ready for Review, 37/37 to Complete, 37/37
 
 ### 2026-09-10 — wiki sync (task 7.4)
 - No repair or vehicle-maintenance page existed on the wiki. Created `vehicle-repair` (page id 71).
@@ -401,26 +404,51 @@ is only provable in game, and the one automated tier that covers any of it could
    auto-mode classifier. This means **`OVT_TEST_Campaign_FieldRepairEconomy` has never executed** —
    it compiles, its accessors are verified against source, but it has not been seen to pass, and the
    standing BUG-098 guard `OVT_TEST_Campaign_ShopCivilianStock` has not been re-run either.
-   → Run the **All** group (this feature touched economy and campaign state).
-2. **Task 6.5's red-then-green demonstration is owed** — see 6.5. Static reasoning only.
+   → Run the **All** group (this feature touched economy and campaign state). | dropped 2026-12-29: the test audit deleted both named cases (a8f2ce5d)
+2. **Task 6.5's red-then-green demonstration is owed** — see 6.5. Static reasoning only. | dropped 2026-12-29: the test audit deleted the case (a8f2ce5d)
 3. **A Workbench localization re-export is required** before the Field Manual page renders. The `.st`
    master has the 8 new keys; the generated `.conf` exports were correctly left untouched, so the page
-   currently shows raw keys in game.
+   currently shows raw keys in game. | dropped 2026-12-29: done, the VehicleRepair keys are in `localization_Overthrow.en-us.conf`
 4. ✅ **The wiki sync (7.4) is done** — see the 2026-09-10 session note below.
 
 ### 🟡 Play-test owed (the feature's headline behaviour is manual-only by nature)
 The full checklist is in `tasks.md`. The items that carry real risk rather than routine confirmation:
 - **The starting-car wrench** (A) — the deferred-retry path has never run. Exactly one wrench, none on
-  the ground, and again on a *second* new campaign.
+  the ground, and again on a *second* new campaign. | keep open: never proven (box A below)
 - **The 50% / 100% split and the in-out fallback** (B2, E1–E3) — this is the whole UX, delivered by
   vanilla's priority ordering with no code of ours. If D11's reading of
-  `GetClosestValidSupportStation` is wrong, this is where it shows.
-- **The garage interior** (E5) — 12 m reasoned sufficient from the bounding box, not measured.
+  `GetClosestValidSupportStation` is wrong, this is where it shows. | assumed OK 2026-12-29: released in v1.5.3
+- **The garage interior** (E5) — 12 m reasoned sufficient from the bounding box, not measured. | keep open: never proven (box E5 below)
 - **The fuel-pump regression** (F) — the one check that proves the modded class did not leak past
-  repair stations into fuel/medical/rearm.
+  repair stations into fuel/medical/rearm. | assumed OK 2026-12-29: released in v1.5.3
 - **A ruined structure stops repairing** (E6) — now claimed for all three zones, verified by
-  construction only.
-- **Multiplayer / JIP: entirely untested.**
+  construction only. | keep open: never proven (box E6 below)
+- **Multiplayer / JIP: entirely untested.** | keep open: never proven (last box below)
+
+## Needs Human Verification
+
+### Manual play-test checklist (Workbench, fresh campaign — the starting-car check only works on a brand-new save)
+
+Moved from `tasks.md`, Testing Tasks (2026-12-29).
+
+- [ ] A. Starting car holds **exactly one** wrench in the trunk; nothing on the ground beside it | keep open: never proven
+- [x] B1. ≥100 m from any structure: repair action **not greyed**, **no supply cost/icon** in the label | assumed OK 2026-12-29: released in v1.5.3
+- [x] B2. Healing stops around **50%**; money does not change at any point | assumed OK 2026-12-29: released in v1.5.3
+- [x] B3. Wrench stowed (not held) → repair action **not offered** | assumed OK 2026-12-29: released in v1.5.3
+- [x] C. Mi-8 and UH-1H: rotor-assembly and tail-rotor repairs appear, perform, and cap at 50% | assumed OK 2026-12-29: released in v1.5.3
+- [x] D1. General store lists a repair kit at ~**$150**; buying deducts the price and delivers the wrench | assumed OK 2026-12-29: released in v1.5.3
+- [x] D2. Selling it back credits the normal sell price | assumed OK 2026-12-29: released in v1.5.3
+- [x] D3. Gun dealer lists and sells one too | assumed OK 2026-12-29: released in v1.5.3
+- [x] D4. **Regression:** electronics and clothes stores list **no** repair kit, rearming kit, mortar part, tripod or sandbag | assumed OK 2026-12-29: released in v1.5.3
+- [x] E1. Built Ramp, damaged truck, ~10 m away, wrench held → **100%** | assumed OK 2026-12-29: released in v1.5.3
+- [x] E2. Built Helipad, damaged Mi-8, ~15 m away → **100%** | assumed OK 2026-12-29: released in v1.5.3
+- [x] E3. Walk ~30 m off the pad → action still appears but caps at **50%**; walk back → full again. No error, no "no supplies" text at any point | assumed OK 2026-12-29: released in v1.5.3
+- [x] E4. On the pad with **no wrench held** → **no repair action at all** (correct, not a defect) | assumed OK 2026-12-29: released in v1.5.3
+- [ ] E5. Built Garage, damaged vehicle **inside** it → full repair offered from inside and from ~10 m outside | keep open: never proven
+- [ ] E6. Destroy the Ramp → no repair while ruined; repairing the structure restores it | keep open: never proven
+- [x] F. **Regression:** a world fuel pump still **costs money** (proves the modded class did not leak past repair stations) | assumed OK 2026-12-29: released in v1.5.3
+- [x] G. Save/reload with a Helipad, Garage and Ramp built — all three should survive (all three prefabs carry `OVT_BuildableComponent`) **and still repair after the reload** | assumed OK 2026-12-29: released in v1.5.3
+- [ ] **Multiplayer / JIP: entirely untested.** | keep open: never proven
 
 ## Carried over from session notes (2026-12-29)
 

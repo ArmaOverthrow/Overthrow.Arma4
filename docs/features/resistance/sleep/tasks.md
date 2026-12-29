@@ -1,7 +1,7 @@
 # Sleep - Task Checklist
 
 **Last Updated:** 2026-09-10 (T6.3 wiki sync done)\
-**Progress:** 34/34 tasks complete (100%). **Phase 7 (review fixes) complete; the full play-test passed 2026-08-19 and BUG-183 is closed.**
+**Progress:** 33/33 tasks complete (100%). **Phase 7 (review fixes) complete; the full play-test passed 2026-08-19 and BUG-183 is closed.**
 
 > **Phase 1 is ADVANCED** (`component-developer-advanced`) — it cuts into two shipped `CheckUpdate` bodies and\
 > fixes a shipped money exploit (BUG-183). Phases 2-5 are `component-developer`, Phase 6 is `help-docs-sync`.\
@@ -37,7 +37,7 @@
   - File(s): `Scripts/Game/GameMode/Managers/OVT_EconomyManagerComponent.c`
   - Estimate: 🟡
 
-- \[x\] **T1.5 Extraction 1:** `SpendResourcesOnBases(int newResources)`
+- \[x\] **T1.5 Extraction 1:** `SpendResourcesOnBases(int newResources)` - Replaced: `virtualization/base-defense-migration` swapped the base spend for the deployment pool; `GainAndSpendResources()` now calls `ArmDefenseShareDrip` (`OVT_OccupyingFactionManager.c:2005-2042`)
 
   - Description: pure move of the inline block at `:1188-1229`. Named `SpendResourcesOnBases` to avoid colliding with `OVT_BaseControllerComponent.SpendResources`. `CheckUpdate` calls it at the same gate.
   - File(s): `Scripts/Game/GameMode/Managers/Factions/OVT_OccupyingFactionManager.c`

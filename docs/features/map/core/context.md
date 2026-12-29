@@ -2,7 +2,7 @@
 
 **Last Updated:** 2026-08-12
 **Current Phase:** Bugfix pass complete (canvas-layer contract extended by `map/territory-overlay` 2026-08-11; location-type contract extended by `map/map-layers` 2026-08-11 and by `map/influence-overlay` 2026-08-12, which also opened the container's selection-surface contract below)
-**Status:** ✅ Documented (Existing Feature) — ✅ BUG-133…137 fixed and play-tested 2026-08-10
+**Status:** Complete - was: Documented (Existing Feature) — ✅ BUG-133…137 fixed and play-tested 2026-08-10
 
 ---
 
@@ -19,14 +19,21 @@
 
 **What's Next:**
 
-- 🔴 **Play-test the role-based faction colours (2026-08-12).** Occupier is now red at every surface — territory fill, restriction rings, influence lines and ring, town/base/radio-tower icons, player markers — whichever faction the campaign cast. **Nothing about it has been rendered.** A USSR campaign should look byte-for-byte as before (the defaults are OPFOR's and FIA's own colours); a **US-occupier** campaign is the case the change exists for. If a surface needs its own shade, add an `m_FactionColors` block to that layer or type — see the palette section below
+- Play-test the role-based faction colours - see Needs Human Verification
 - 🔴 The `FindAnyWidget` name sweep across `Scripts/Game/UI/Map/**` — D1/D2 were fixed one at a time, the exhaustive audit is still owed
-- 🔴 Swap the close button's literal `"Close"` label for `#OVT-Map_ClosePanel` once the localization exports are regenerated in Workbench (the `.st` master entry exists)
-- 🔴 MP/JIP verification; broader gamepad/console verification
+- 🔴 Swap the close button's literal `"Close"` label for `#OVT-Map_ClosePanel` once the localization exports are regenerated in Workbench (the `.st` master entry exists) - Completed (confirmed in code 2026-12-29: `UI/Layouts/Map/Core/OVT_MapInfoPanel.layout:224`)
+- 🔴 MP/JIP verification; broader gamepad/console verification (2026-12-29: the JIP marker match is still open, see Needs Human Verification) | tested 2026-08-13
 
 **Blockers:**
 
 - None. (The localization export blocker was cleared on 2026-08-10 — all 14 map string ids were regenerated into the six `localization_Overthrow.<lang>.conf` files in Workbench, +28 lines each. Visual verification is unblocked.)
+
+---
+
+## Needs Human Verification
+
+- [ ] **MP/JIP:** two clients against `tools/launch-server.sh`; verify a JIP client's markers match an established client's | keep open: never proven
+- [ ] 🔴 **Play-test the role-based faction colours (2026-08-12).** Occupier is now red at every surface — territory fill, restriction rings, influence lines and ring, town/base/radio-tower icons, player markers — whichever faction the campaign cast. **Nothing about it has been rendered.** A USSR campaign should look byte-for-byte as before (the defaults are OPFOR's and FIA's own colours); a **US-occupier** campaign is the case the change exists for. If a surface needs its own shade, add an `m_FactionColors` block to that layer or type — see the palette section below | keep open: never proven
 
 ---
 
@@ -343,6 +350,14 @@ Not the conventional click-to-open. The "close" affordance was evidently designe
 - **`OnMapSelection` used to unpin the info panel on any click that missed a map element — including clicks landing on the panel itself.** Its `else` branch runs `m_bSelectionPinned = false; m_PinnedElement = null; ForceHideLocationInfo();` whenever `m_HoveredElement` is null, which is what a press on one of the panel's own buttons looks like from the map's point of view. It was masked while every panel button closed the map. `map/fast-travel` Phase 3 added a recruit toggle that must leave the panel open, and on a controller the toggle's only input path is the map cursor plus `MapSelect` — so the hazard became load-bearing. **Change made (map/fast-travel Phase 3, 2026-08-10):** `OVT_OverthrowMapUI.IsSelectionOnInfoPanel(selectionPos)` converts the selected world position back to screen space via `m_MapEntity.WorldToScreen` and compares it against the panel's `GetScreenPos`/`GetScreenSize` rect; `OnMapSelection` returns early when it is inside. **Unverified at runtime:** whether the button widget consumes the click before the map's selection handler sees it at all. If it does, the guard is inert — it was applied regardless because it is cheap.
 - ~~**`OnLocationClicked` is currently unreachable**~~ — **fixed 2026-08-10 (BUG-137).** `HandleSelection()` and `GetClickRadius()` were dead code and are deleted; the container now calls the virtual from `OnMapSelection` when a click pins a location, and plays the element's click sound (`PlayClickSound`) at the same point. There is deliberately **no click-to-deselect**: hover already shows the panel, so unpinning under a stationary cursor would leave it on screen anyway. Explicit dismissal is the panel's close button.
 - **Markers refresh on a per-type opt-in timer, not on events** (BUG-136, 2026-08-10). `OVT_MapLocationType.m_fRefreshInterval` (seconds, `0` = never) makes `OVT_OverthrowMapUI.TickRefresh` re-run that type's `PopulateLocations` and reconcile its elements — matched records are re-pointed via `OVT_MapLocationElement.SetLocationData` (which is what finally gives `OnLocationDataChanged()` a caller), gone ones are destroyed, new ones get a marker. Enabled in `Configs/Map/OverthrowMap.conf` for Town/Base/RadioTower/FOB/Camp at 5s and Vehicle at 2s; every other type stays at 0 and costs nothing. **Reconciliation destroys elements while the map is open** — `DestroyLocationElement` must clear `m_HoveredElement`, `m_PinnedElement`, `m_SelectedElement` and the base class's static `s_SelectedElement`, or it re-creates BUG-135 on a timer.
+
+---
+
+## Session Notes
+
+### 2026-12-29
+
+- /cleanup-docs: Documented (Existing Feature), 12/19 to Complete, 18/18
 
 ---
 

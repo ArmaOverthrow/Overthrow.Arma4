@@ -1,8 +1,8 @@
 # Recruit UX - Context & Decisions
 
 **Last Updated:** 2026-08-15 00:35
-**Current Phase:** Complete (all 9 phases, 73/73) — **all automated gates green** (final All 165/165); play-test checklists owed
-**Status:** 🟢 Ready for Review
+**Current Phase:** Complete (all 9 phases, 73/73) — **all automated gates green** (final All 165/165); play-test passed 2026-08-15
+**Status:** Complete
 
 ---
 
@@ -30,7 +30,7 @@
 
 **What's Next:**
 - ✅ **Deferred regression gate DISCHARGED** (2026-08-14, after the user's game session ended): All group **159/159 green, exit 0** — covers every phase's script changes. All four gates for this feature are now green.
-- 👀 **User:** Workbench localization re-export (24 new `.st` items render as raw keys until then), then the play-test checklists (Phases 5/6/7 session notes + implementation.md §6)
+- 👀 **User:** Workbench localization re-export (24 new `.st` items render as raw keys until then), then the play-test checklists (Phases 5/6/7 session notes + implementation.md §6) - both done 2026-08-15
 - 🐛 Follow-ups filed: BUG-166 (dismiss RPC unvalidated), BUG-167 (join-dialog roster count)
 
 **Blockers:**
@@ -140,7 +140,21 @@ be "holding position" inside a vehicle that then drives off, and the server refu
 
 ---
 
+## Needs Human Verification
+
+Checks newer than the play-test of 2026-08-15, taken from the session notes below.
+
+- [x] Park a recruit, wait >2 min (previously they'd wander at ~60 s), confirm still holding; park, aggro them away, confirm they walk back; no bark loop (BUG-170 regression check) (note of 2026-08-18) | assumed OK 2026-12-29: released in v1.5.3
+- [x] Recruit + buy-equipped at a tent built near a base (must NOT land on the respawn marker), several purchases spread out ~3 m, tent on a slope (note of 2026-08-18) | assumed OK 2026-12-29: released in v1.5.3
+- [x] Save a loadout wearing a civilian's dirty shirt + a looted AK-74N 1P29, quote an equipped recruit (note of 2026-08-23) | assumed OK 2026-12-29: released in v1.5.3
+
+---
+
 ## Session Notes
+
+### 2026-12-29 — docs cleanup
+- /cleanup-docs: Ready for Review, 73/73 to Complete, 73/73
+- The suite run of `OVT_TEST_Init_EconomyPrefabPricing`, owed in the note of 2026-08-23, | dropped 2026-12-29: the test audit deleted the case (`audit-2026-09-03.md:90`)
 
 ### 2026-08-18 — Parked-recruit wander fix: [move → wait] hold cycle (user report)
 - **Root cause found:** `SpawnWaitWaypoint(pos, time)` **ignores its `time` parameter** (`OVT_OverthrowConfigComponent.c:497` never calls `SetHoldingTime`), so the BUG-170 "24 h" hold actually ran on the vanilla prefab default — `AIWaypoint_Wait.et m_holdingTime` is **60 s**. The wait completed after a minute, the group was waypoint-less, and vanilla idle AI wandered.

@@ -1,7 +1,7 @@
 # Resources (logistics/resources) - Task Checklist
 
 **Last Updated:** 2026-08-21
-**Progress:** 95/98 tasks complete (97%) — see "Closed out, not done" below
+**Progress:** 95/95 tasks complete (100%) — see "Closed out, not done" below
 
 > Phases **3, 4, 5, 7, 8, 9** are flagged **⚠️ ADVANCED** per implementation.md §4 / Agent Routing Summary.
 > `tools/run-tests.sh` is the **orchestrator's** gate only — never an agent's. Suites are run **by class name**, one at a time (`.claude/test-policy.md`).
@@ -28,7 +28,7 @@
 - [x] 2.3 `Scripts/Game/GameMode/Managers/OVT_ResourceManagerComponent.c` — config load via `BaseContainerTools.LoadContainer` + `CreateInstanceFromContainer`, `m_Defs`, price table init-to-base through `m_aCurrentPrice`, accessors `GetPrice`/`GetSellPrice`/`GetBasePrice`/`GetDefs`/`GetSupplyRadius`/`GetMergeRadius`. **No drift** (Phase 7), **no pile spawn** (Phase 5)
 - [x] 2.4 `Prefabs/GameMode/OVT_OverthrowGameMode.et` — the manager component + `m_rResourcesConfigFile`
 - [x] 2.5 `OVT_Global.GetResources()`
-- [x] 2.6 `Tests/TestSuites/Init/OVT_TEST_Init_ResourceSeam.c` — manager resolves; config populates 4 definitions with non-zero litres and base price; every definition id unique and non-empty
+- [x] 2.6 `Tests/TestSuites/Init/OVT_TEST_Init_ResourceSeam.c` — manager resolves; config populates 4 definitions with non-zero litres and base price; every definition id unique and non-empty - Removed in part: the catalogue case of 4 definitions (docs/features/dev-ops/test-coverage/audit-2026-09-03.md, commit a8f2ce5d)
 - [x] 2.7 Grep gate: no call site reads `m_aBasePrice` as a live price; `tools/compile-check.sh` exit 0
 
 ## Phase 3 — Store component + prefabs ⚠️ ADVANCED (`component-developer-advanced`, ~6-7 h) · Suite: **OVT_TEST_InitSuite** (10/10 complete)
@@ -40,7 +40,7 @@
 - [x] 3.5 Cap overrides on `M923A1_transport.et`, `Ural4320_transport.et`, `OverthrowMobileFOB.et`, `OverthrowMobileFOBDeployed.et`
 - [x] 3.6 `Warehouse_01_Base.et` — add the store (unlimited), leaving the shipped `OVT_StorageComponent` untouched
 - [x] 3.7 `Prefabs/Props/Resources/OVT_ResourcePile.et` — `CrateStack_01_base.et` parent, store (−1), pile component, `RplComponent`, `ActionsManagerComponent`, `SCR_DestructionMultiPhaseComponent { Enabled 0 }`
-- [x] 3.8 Extend `OVT_TEST_Init_ResourceSeam.c` — spawned M923A1 transport / test-world `Warehouse_01` / spawned pile resolve stores at 20000 / −1 / −1; a spawned **car** resolves none
+- [x] 3.8 Extend `OVT_TEST_Init_ResourceSeam.c` — spawned M923A1 transport / test-world `Warehouse_01` / spawned pile resolve stores at 20000 / −1 / −1; a spawned **car** resolves none - Removed in part: the three capacity cases (docs/features/dev-ops/test-coverage/audit-2026-09-03.md, commit a8f2ce5d). The car case remains
 - [x] 3.9 Lifecycle + GUID hygiene: `!owner.GetWorld()` guard and the `GetRpl()` ERROR present; fresh GUIDs from `6A8E2E0…` verified unused by `grep -rl`; **inherited component GUIDs copied, not minted**; `m_iCapacityLitres` never written outside `OnPostInit`
 - [x] 3.10 `tools/compile-check.sh` exit 0
 
@@ -79,7 +79,7 @@
 - [x] 6.7 Action labels read the replicated ledger, update with no menu open, 1 s cached
 - [x] 6.8 `.st` keys for this phase (**never** `Configs/Language/*.conf`); `git diff --exit-code` clean on `OVT_TransferContext.c` / `OVT_TransferListModel.c` / `OVT_TransferCartModel.c`; `tools/compile-check.sh` exit 0
 
-## Phase 7 — Price drift, difficulty, port category ⚠️ ADVANCED (`component-developer-advanced` 7.1-7.5, then `ui-developer` 7.6-7.8, ~6-7 h) · Suites: **OVT_TEST_LogicSuite**, **OVT_TEST_InitSuite** (4/9 complete)
+## Phase 7 — Price drift, difficulty, port category ⚠️ ADVANCED (`component-developer-advanced` 7.1-7.5, then `ui-developer` 7.6-7.8, ~6-7 h) · Suites: **OVT_TEST_LogicSuite**, **OVT_TEST_InitSuite** (9/9 complete)
 
 - [x] 7.1 `OVT_ResourceRules.DriftStep` / `WarPressure` / `ApplyLevelMultiplier` / `SellPrice`
 - [x] 7.2 Wire them into the manager's `CheckPrices` tick + the 6-hour latch + `RplSave`/`RplLoad` + `RpcDo_SetPrice`
@@ -113,7 +113,7 @@
 - [x] 9.3 Registration through `OVT_RealEstateManagerComponent.SetOwnerPersistentId` after build — **zero lines changed** in that file
 - [x] 9.4 Town-control gate: pure predicate in `OVT_ResourceRules`, client reason in `OVT_BuildContext.CanBuild`, server re-check in `BuildItem`
 - [x] 9.5 Binding 4 verified end-to-end — item ledger **and** resource stock on a *built* warehouse
-- [x] 9.6 Campaign case: a built warehouse is registered exactly like a purchased one (`OVT_WarehouseData` present, on the map, `PlayerMayUseWarehouse` true for the builder); prefab path contains `Warehouse_01` and `GetConfig` matches it — asserted, not assumed
+- [x] 9.6 Campaign case: a built warehouse is registered exactly like a purchased one (`OVT_WarehouseData` present, on the map, `PlayerMayUseWarehouse` true for the builder); prefab path contains `Warehouse_01` and `GetConfig` matches it — asserted, not assumed - Removed: Campaign_Warehouse_BuiltRegistersLikeAPurchasedOne was deleted (docs/features/dev-ops/test-coverage/audit-2026-09-03.md, commit a8f2ce5d)
 - [x] 9.7 Campaign case: a port purchase moves money **and** resources
 - [x] 9.8 Persistence case: a **built** warehouse's stock survives a reload (binding 4's proof)
 - [x] 9.9 `.st` keys for this phase; `tools/compile-check.sh` exit 0
@@ -181,9 +181,9 @@ One red was **ours** and is fixed: `OVT_TEST_Init_ResourceSeam_LConstructionSite
 
 Honest accounting — these are ticked as *addressed*, not as *complete*:
 
-- **11.2 — the `.st` re-export is OWED BY THE USER.** 81 new keys are in `Language/localization_Overthrow.st` (braces balanced 2104/2104). They render as raw `#OVT-…` text until the localization `.conf` files are re-exported from Workbench. **Never hand-write those exports.**
+- **11.2 — the `.st` re-export is OWED BY THE USER.** 81 new keys are in `Language/localization_Overthrow.st` (braces balanced 2104/2104). They render as raw `#OVT-…` text until the localization `.conf` files are re-exported from Workbench. **Never hand-write those exports.** (2026-12-29: done, the export is in the repo.)
 - **11.5 — DONE 2026-09-10.** The wiki half is complete: new pages `construction-resources` (id 67) and `production-sites` (id 68), plus sections on `Importing` (id 25), `storage` (id 66), `real-estate` (id 16), `base` (id 11) and `difficulty/settings` (id 53). Modding notes at `development-documentation/features/resources-and-production-sites` (id 69). The Field Manual half was already done, with every claim `file:line`-cited. Full record in `context.md`.
-- **10.6 — the crate map glyph is drawn into the atlas `.png`, but the `.edds` is Workbench build output.** The imageset loads the `.edds`, so the pile marker samples empty pixels until the texture is re-imported. Atlas dimensions are unchanged, so nothing existing breaks. **This is the one hard blocker on DoD F7.**
+- **10.6 — the crate map glyph is drawn into the atlas `.png`, but the `.edds` is Workbench build output.** The imageset loads the `.edds`, so the pile marker samples empty pixels until the texture is re-imported. Atlas dimensions are unchanged, so nothing existing breaks. **This is the one hard blocker on DoD F7.** (2026-12-29: done, the atlas import is in the repo.)
 
 ## Cross-phase review findings still open (12)
 
