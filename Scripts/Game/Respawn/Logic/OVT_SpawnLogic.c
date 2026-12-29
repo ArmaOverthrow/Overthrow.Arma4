@@ -800,7 +800,10 @@ class OVT_SpawnLogic : SCR_SpawnLogic
 	//! \param[in] newEntity The body they now control, may be null.
 	override void OnPlayerEntityChanged_S(int playerId, IEntity previousEntity, IEntity newEntity)
 	{
-		if (!newEntity)
+		// Same eligibility bookkeeping as vanilla SCR_SpawnLogic, which this override does not call.
+		if (newEntity)
+			m_aRespawnEligiblePlayers.RemoveItem(playerId);
+		else
 			OnPlayerEntityLost_S(playerId);
 
 		SCR_PersistenceSystem persistence = SCR_PersistenceSystem.GetScriptedInstance();

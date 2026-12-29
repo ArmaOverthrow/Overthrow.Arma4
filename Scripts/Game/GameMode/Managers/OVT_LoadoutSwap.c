@@ -152,7 +152,8 @@ class OVT_LoadoutSwapUnit : Managed
 //! THE INSTIGATOR RULE, which is the single most important thing in this file
 //! ---------------------------------------------------------------------------------------------
 //!
-//! SCR_InventoryStorageManagerComponent.ShouldForbidRemoveByInstigator (:555) refuses to let one
+//! SCR_InventoryStorageManagerComponent.HandleAccessValidation (:555; ShouldForbidRemoveByInstigator
+//! before Reforger 1.9, when it covered removal only - Overthrow's modded class exempts a swap pair) refuses to let one
 //! character's storage manager REMOVE an item from a LIVING character's storage - that is vanilla's
 //! "you cannot loot someone who is still alive" rule, and the only exemption is consumables (which is
 //! why a medic can push a tourniquet into a patient: SCR_TourniquetStorageComponent.AddTourniquetToSlot
@@ -266,7 +267,31 @@ class OVT_LoadoutSwap : Managed
 	{
 		OVT_LoadoutSwap run = new OVT_LoadoutSwap();
 
-		return run.Run(a, b);
+		s_SwapA = a;
+		s_SwapB = b;
+		OVT_LoadoutSwapResult result = run.Run(a, b);
+		s_SwapA = null;
+		s_SwapB = null;
+
+		return result;
+	}
+
+	//! The two characters of the swap that runs now. Null when no swap runs.
+	protected static IEntity s_SwapA;
+	protected static IEntity s_SwapB;
+
+	//------------------------------------------------------------------------------------------------
+	//! Read by the modded SCR_InventoryStorageManagerComponent.HandleAccessValidation, which otherwise
+	//! refuses a move between two living characters.
+	//! \param[in] first One storage manager owner.
+	//! \param[in] second The other storage manager owner.
+	//! \return True when the two entities are the two sides of the swap that runs now.
+	static bool IsSwapPair(IEntity first, IEntity second)
+	{
+		if (!s_SwapA || !s_SwapB || !first || !second)
+			return false;
+
+		return (first == s_SwapA && second == s_SwapB) || (first == s_SwapB && second == s_SwapA);
 	}
 
 	//------------------------------------------------------------------------------------------------
