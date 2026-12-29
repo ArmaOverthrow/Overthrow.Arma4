@@ -49,6 +49,10 @@ GameProject {
         Code "de_de"
         StringTableRuntime "{800A6FF79D7D8A4A}Language/localization_Overthrow.de_de.conf"
        }
+       LanguageDefinition "{6B3A975E3DAA35A0}" {
+        Code "it_it"
+        StringTableRuntime "{2002D236522D84AF}Language/localization_Overthrow.it_it.conf"
+       }
       }
      }
     }

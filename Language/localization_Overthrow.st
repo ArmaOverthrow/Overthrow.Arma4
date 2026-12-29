@@ -3722,7 +3722,7 @@ StringTable {
    Target_fr_fr "Ouvrez le menu principal avec <color rgba='226,168,79,255'><action name=\"OverthrowMainMenu\"/></color> pour accéder à la plupart des fonctions d'Overthrow"
    Target_it_it "Apri il menu principale premendo <color rgba='226,168,79,255'><action name=\"OverthrowMainMenu\"/></color> per accedere alla maggior parte delle funzionalità di Overthrow."
    Target_de_de "Öffne das Hauptmenü mit <color rgba='226,168,79,255'><action name=\"OverthrowMainMenu\"/></color>, um auf die meisten Funktionen von Overthrow zuzugreifen."
-   Target_ru_ru "Откройте главное меню нажатем кнопки <color rgba='226,168,79,255'><action name=\\"OverthrowMainMenu\\"/></color>для доступа ко всем основным возможностям Overthrow."
+   Target_ru_ru "Откройте главное меню нажатем кнопки <color rgba='226,168,79,255'><action name=\"OverthrowMainMenu\"/></color> для доступа ко всем основным возможностям Overthrow."
    Target_ko_kr "Overthrow의 대부분 기능에 접근하려면 <color rgba='226,168,79,255'><action name=\"OverthrowMainMenu\"/></color>를 눌러 메인 메뉴를 여세요."
    Target_zh_cn "使用以下方式打开主菜单 <color rgba='226,168,79,255'><action name=\"抵抗主菜单\"/></color> 可以访问抵抗的大部分功能。"
    Target_uk_ua "Відкрийте головне меню за допомогою <color rgba='226,168,79,255'><action name=\"OverthrowMainMenu\"/></color> щоб отримати доступ до більшості функцій Overthrow."
