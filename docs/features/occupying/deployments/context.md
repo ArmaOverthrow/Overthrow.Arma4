@@ -938,3 +938,20 @@ Type "Move" · AIBehaviorTreeMoveTo WP_Move.bt · CompletionRadius 5 · Completi
 ⚠ **Verification of the removal:** the Init suite's case list was diffed against HEAD — exactly one class removed (`...HornWatchdogReleasesOnlyALatch`), none added, 88 → 87. Worth noting because the first delete attempt took the *following* case's doc comment with it; that was caught and restored from git.
 
 `tools/compile-check.sh` exit 0 (6351 files).
+
+---
+
+## Carried over from session notes (2026-12-29)
+
+Spawn-proximity fix of 2026-08-29 ("enemies still spawn in front of the players' eyes"). The code is in the tree; this doc had no record of it. Checked against source on 2026-12-29.
+
+- **`OVT_ResistancePresence.IsGroundHeld()`'s sphere query misses player-controlled characters.** Proven by fault injection: with the PlayerManager fallback removed, `OVT_TEST_Init_SpawnProximity_GroundHeldSeesAPlayer` and `OVT_TEST_Init_Deployments_NoPlayersNearbyGatesCreationOnly` both go red. The fallback (walk PlayerManager, measure with `OVT_WorldUtils.GetWorldOrigin`, skip destroyed bodies) now lives inside `IsGroundHeld` itself. `IsGroundHeldByOccupying` deliberately has no fallback. Conflicts with the 2026-08-25 entry above, which calls `IsGroundHeld` "a plain sphere query" that covers everyone: before 08-29 the fallback existed only in `OVT_NoPlayersNearbyConditionDeploymentModule`, so every other contest test (the reinforcement rebuy gate above all) leaked.
+- **The ungated path was `OVT_InfantrySpawningDeploymentModule.ConvergeGroups`.** It has three callers (activation through `EnsureGroups`, a persistence restore through `OnVirtualRecordsRestored`, a paid rebuy) and only the rebuy was gated. It registers groups 10 m to `m_fSpawnRadius` from the anchor on the global 1750 m ring, so an observer already inside the ring materialises them at once.
+- **Gate shape:** `m_fNoSpawnNearResistance` (default 500 m, the author's number) on the infantry module, checked on the anchor and on each resolved spawn point (the road snap searches 500 m and is not bounded by `m_fSpawnRadius`). It defers and never cancels: nothing registered, nothing refunded, nothing marked eliminated, retry on the next pass.
+- **Class-tree trap:** `OVT_InsertionSpawningDeploymentModule` extends the infantry module, and `OVT_MountedForceSpawningDeploymentModule` and `OVT_FOBRaiseSpawningDeploymentModule` extend insertion. They opt out through `AppliesNoSpawnNearResistanceGate()` returning false, because their crews register at `RIDING_SPAWN_DISTANCE` and a refusal would leave an uncrewed hull. This is a structural exemption, not a radius, and the test seam cannot override it.
+- **Test seam:** `OVT_InfantrySpawningDeploymentModule.s_fTestNoSpawnRadiusOverride` (-1 = off). It exists because the autotest world is small: any fixture that spawns a resistance character is inside 500 m of every deployment in it. Do not "fix" the gate when cases go red for that reason. The deployment manager's `PostGameStart()` resets it to -1.
+- **Post-loss reinforcement cooldown:** `m_fPostLossCooldownHours` on `OVT_ReinforcementBehaviorDeploymentModule` (default 2 in-game hours, measured from the casualty on the campaign clock through `ResolveInGameMinute()`). The older brakes were 300 s / 120 s / 90 s, so a cleared garrison bought itself back after two minutes.
+- **QRF landing zone:** candidates within `OVT_QRFControllerComponent.LZ_NO_SPAWN_NEAR_RESISTANCE_M` (500 m) of the resistance are rejected. The final fallback still returns a position on purpose.
+- **Still ungated on purpose:** `CreateDeployment` has no universal proximity gate (many configs author no creation gate, and `ForceCreateDeployment` skips condition modules), and riding crews are always materialised wherever their deployment is created.
+- Lesson from the four failed rounds: an earlier session found the `ConvergeGroups` line, wrote a comment naming it, and added a log line instead of a refusal. Check for that shape before trusting a "fixed" comment in this area.
+- Unconfirmed: a play-test of the 08-29 fix, and a full suite run after it (the note recorded 7 pre-existing Fast failures at the time).

@@ -14,7 +14,6 @@ Activate for detailed patterns:
 
 - `enforcescript-patterns` - See `networking.md` for comprehensive RPC/replication patterns
 - `overthrow-architecture` - OVT patterns and conventions
-- `asd-ste100` - the prose standard for comments, docs, and your final report. Activate it before you write prose
 
 ## Your Role
 
@@ -462,13 +461,10 @@ Before completion:
 - [ ] Related updates batched
 - [ ] Specific multiplayer test procedure provided
 
-## Prose Standard
+## Comments and Reports
 
-Comments, doc files, and your final report follow ASD-STE100 Simplified Technical English (the `asd-ste100` skill, Layer 1). Activate the skill before you write prose. Code, identifiers, and command syntax are out of scope.
-
-- Comments: active voice, simple tenses, no contractions, no semicolons, no em dashes. Keep the sparse-comment rule from CLAUDE.md. A comment says what the code cannot, in one or two lines.
-- Doc files you write or edit under `docs/`: lint before you finish, with `python3 ~/.claude/skills/asd-ste100/scripts/ste-lint.py --fail-over 2.5 <file>`. Fix the reported categories, lint one more time, and give the score in your report.
-- Your final report follows Layer 2 of the skill: the outcome first, numbered steps for anything the user must do, no preamble, no closer.
+- Comments: keep the sparse-comment rule from CLAUDE.md. A comment says what the code cannot, in one or two lines.
+- Your final report: the outcome first, numbered steps for anything the user must do, no preamble, no closer.
 
 ## Remember
 

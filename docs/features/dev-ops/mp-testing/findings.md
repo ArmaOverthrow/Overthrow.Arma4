@@ -187,3 +187,8 @@ Path note: `$profile:` resolves to `<My Games>/<profile>/profile/` — the extra
 - RCON: initialisation was observed; **no command has been sent**. Its protocol, auth handshake and command surface are unexamined.
 - Everything about a *second machine* — LAN join, firewall, ports 2001/17777 inbound.
 - Whether a server session's saves under `<profile>/addons/saves` interact with the `.scripts/` save tooling, which assumes EPF's `.db/Overthrow` layout.
+
+## Carried over from session notes (2026-12-29)
+
+- **The NULL-UUID tripwire (BUG-187) once broke `-ovtDevUid` sessions (found and fixed 2026-08-24).** `SetupPlayer()` did `UUID u = persistentId; if (u.IsNull()) refuse;`. A synthesised `DEV_<n>` id does not parse as a UUID and answers `IsNull()` true, so the tripwire refused the id that `OVT_Global.GetPlayerUID()` had just made. Symptom on `tools/launch-server.sh --mode local`: the log reads "Setting up player data for: DEV_1", then "ERROR: SetupPlayer called with the NULL UUID"; the player gets no record, spawns at 0,0 with no money, and Game Master waits on "waiting for campaign data" forever. It looks like a replication or JIP fault and is not one.
+- The fix exempts ids that start with `OVT_Global.DEV_UID_PREFIX` from the UUID test in `OVT_PlayerManagerComponent` (both in `SetupPlayer()` and in the record-load orphan warning). Rule for new code: a `UUID u = <persistent id>` conversion is valid for a real identity only. Dev ids are not UUIDs by design.

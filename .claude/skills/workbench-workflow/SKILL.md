@@ -283,6 +283,8 @@ Detailed documentation organized by concern:
 - **No CI/CD yet** - Compile check runs locally; dev-ops epic feature #4 will orchestrate it
 - **User is QA** - User tests all runtime behaviour manually
 
+`docs/reforger/engine-traps.md` lists known engine and tooling traps. Check it before debugging.
+
 ---
 
 **Pattern:** Start here for quick reference, dive into resource files for detailed procedures.

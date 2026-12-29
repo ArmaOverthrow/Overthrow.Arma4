@@ -56,3 +56,7 @@
 ---
 
 *This context file was created retrospectively by analyzing existing code.*
+
+## Carried over from session notes (2026-12-29)
+
+- The Ammobox placeable is legal on purpose. Only posters, sandbags, hedgehogs and the pirate radio carry `m_bIllegal` in `Configs/Resistance/placeables.conf`.

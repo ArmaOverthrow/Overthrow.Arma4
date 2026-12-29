@@ -117,3 +117,5 @@ Reference implementation to copy from: `OVT_ShopContext.c` +
 `UI/Layouts/Menu/ShopMenu.layout` + `OverthrowShopContext` in the conf. It is
 the newest and the only one built with gamepad cycling (`OverthrowShopPrevCategory` /
 `NextCategory`) from the start.
+
+`docs/reforger/engine-traps.md` lists known engine and tooling traps. Check it before debugging.

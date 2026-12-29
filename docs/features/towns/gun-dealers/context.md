@@ -46,3 +46,8 @@
 ---
 
 *This context file was created retrospectively by analyzing existing code.*
+
+## Carried over from session notes (2026-12-29)
+
+- **Authored spawn points inside a house are intended (user, play-test 2026-08-27).** Houses are bought and fast-travelled to, so every house needs an indoor point; the plan is to author points on all houses and keep the searched fallbacks for a blocked point only. No consumer may reject an authored point for being indoors, the gun dealer included. The first fix rejected roofed positions and put dealers in the middle of the road; the user rejected that outright. Full record: `docs/bugs/BUG-195.md`.
+- Order is authored point first everywhere, with `OVT_WorldUtils.FindSpawnPositionOutside` as the last resort for a building that authors none. A persisted position is re-judged for clearance only. `HasGeometryOverhead` is an open-sky tie-break inside `FindSpawnPositionOutside` and must never gate a persisted position.

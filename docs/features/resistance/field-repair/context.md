@@ -421,3 +421,8 @@ The full checklist is in `tasks.md`. The items that carry real risk rather than 
 - **A ruined structure stops repairing** (E6) — now claimed for all three zones, verified by
   construction only.
 - **Multiplayer / JIP: entirely untested.**
+
+## Carried over from session notes (2026-12-29)
+
+- `OVT_TEST_Campaign_FieldRepairEconomy`, named above as "never executed", no longer exists. The 2026-09-03 test audit deleted it as a config pin (`docs/features/dev-ops/test-coverage/audit-2026-09-03.md`). The feature has no automated economy case now.
+- Unconfirmed: the play-test of the 50 % field cap against the three 100 % zones (Ramp 12 m, Helipad 20 m, Garage 12 m), and the localization re-export for the 8 new keys. The wiki sync is done (2026-09-10 entry above).

@@ -163,3 +163,4 @@ back clean. Each cost a play session. The lesson is not "try harder" — it is:
   persistence code**
 - `docs/features/core/persistence/context.md` — the decision log and every session note
 - `tools/README.md` — the automation contract for `launch-server.sh` / `run-tests.sh`
+- `docs/reforger/engine-traps.md` lists known engine and tooling traps. Check it before debugging.

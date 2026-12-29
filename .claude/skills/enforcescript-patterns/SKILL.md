@@ -91,6 +91,8 @@ EnforceScript is a C++ variant with unique characteristics:
 - Built-in replication system via Rpl attributes
 - No null coalescing operator
 
+`docs/reforger/engine-traps.md` lists known engine and tooling traps. Check it before debugging.
+
 ---
 
 **Pattern:** Start here for quick reference, dive into resource files for implementation details.

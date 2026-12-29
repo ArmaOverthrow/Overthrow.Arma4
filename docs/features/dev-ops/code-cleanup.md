@@ -9,35 +9,11 @@ This task trims the essay-length comment blocks that were written before CLAUDE.
 lines sat in runs of 6 or more consecutive comment lines.** That is the target. Almost all of it is
 `//!` doxygen. Thus a split into "narrative `//`" and "doc `//!`" hides the problem.
 
-## Second baseline (2026-09-03, comment prose scored with the STE linter)
-
-The `asd-ste100` skill supplies a linter, `~/.claude/skills/asd-ste100/scripts/ste-lint.py`. It
-scores prose for ASD-STE100 violations per 100 words. `comment-prose.py` (see Scripts) strips the
-comment markers and the doxygen tags from a `.c` file, so the linter can score the comment text.
-
-| Scope | Comment words | Violations per 100 words |
-|---|---|---|
-| Whole tree, 2026-09-03 | 805,753 | 3.52 |
-| `OVT_InsertionGeometry.c` (pass 1 done) | 1,226 | 4.73 |
-| `OVT_DeploymentManager.c` (pass 1 done, has grown since) | 12,504 | 3.85 |
-| `OVT_VirtualizationManagerComponent.c` (to do) | 12,415 | 3.91 |
-| `OVT_RecruitManagerComponent.c` (to do) | 11,483 | 3.83 |
-| `OVT_StorageRequestComponent.c` (to do) | 6,966 | 4.65 |
-| BUG-197 doc, rewritten in STE, for comparison | 455 | 1.59 |
-
-Pass 1 cut the volume but not the style. A file that pass 1 finished scores the same as one it did
-not touch. The dominant categories in `OVT_DeploymentManager.c` are passive voice (158),
-contractions (144), semicolons (46), and `-ing` main verbs (30).
-
-Top of the tree by comment words: `OVT_TEST_InitSuite.c` (27,391), `OVT_TEST_PersistenceRoundTripSuite.c`
-(24,137), `OVT_ObjectiveDirectorComponent.c` (20,043), then the two 12,000-word managers above.
-
 ## Rules agreed with the user
 
 | | |
 |---|---|
 | **Aggression** | **Revised 2026-08-23, after the user said the first pass was still too long.** Keep the summary paragraph (1 to 3 lines) and each `\param` and `\return`. A const or a member variable gets one line, two at most. Keep at most one `⚠` or `🔴` line, for a trap that the code cannot say. Cut everything else: history, dated forensics, play-test narratives, rationale essays, restatements of a `\param`, and "why this is correct" arguments. The feature docs already carry it. The rule that made most of the second pass: **keep the first paragraph plus the trailing tag block.** Delete the rest. Then trim by hand what is still over two lines. |
-| **Words** | Write each replacement comment in STE, flavored mode (skill `asd-ste100`, Layer 1). Active voice, simple tenses, no contractions, no semicolons, one instruction per sentence. Lint the spec before you apply it. Target: under 2.5 violations per 100 words. |
 | **Deleted rationale** | Delete it. `docs/features/` covers it, and git history has the rest. Do **not** append it to the feature docs. |
 | **Scope** | The top 13 offenders by essay-line count. Then stop and report. |
 | **Hard invariant** | The non-comment lines must be **byte-identical** before and after. Examine each file with the command below. |
@@ -69,22 +45,17 @@ Nobody ran the compile check or the suites after pass 1. The edits touch comment
 6. `Scripts/Game/GameMode/Managers/Factions/OVT_OccupyingFactionManager.c` (about 515)
 7. `Scripts/Game/Components/Controller/OVT_StorageRequestComponent.c` (about 510)
 
-Then **stop and report**. A wider sweep needs the go-ahead of the user. A candidate for the wider
-sweep: a second pass over the pass 1 files, for style, with the linter as the gate.
+Then **stop and report**. A wider sweep needs the go-ahead of the user.
 
 ## Workflow
 
-Per file: extract the essay blocks, read them, write a replacement spec, lint the spec, apply it,
+Per file: extract the essay blocks, read them, write a replacement spec, apply it,
 then examine the result. Never edit the file by hand. The apply script is what guarantees that the
 code lines stay untouched.
 
 ```bash
-S=/tmp/cleanup            # any scratch dir; recreate the four scripts below in it
-LINT=~/.claude/skills/asd-ste100/scripts/ste-lint.py
+S=/tmp/cleanup            # any scratch dir; recreate the three scripts below in it
 F=Scripts/Game/.../Target.c
-
-# 0. score the comment prose before you start
-python3 $S/comment-prose.py "$F" > $S/t.before.md && python3 $LINT $S/t.before.md
 
 # 1. extract blocks whose PROSE line count (separators and \param/\return tags excluded) is >= 6
 awk -v MINPROSE=6 -f $S/blocks.awk "$F" > $S/t.blocks
@@ -104,19 +75,12 @@ grep -oE '^@@[0-9]+-[0-9]+' $S/t.blocks   | sort -u > $S/b.r
 comm -13 $S/s.r $S/b.r   # must be empty (nothing missing)
 comm -23 $S/s.r $S/b.r   # must be empty (no invented ranges)
 
-# 5. lint the replacement prose. Fix the reported categories, then lint one more time.
-grep -vE '^@@' $S/t.spec.raw | python3 $S/comment-prose.py /dev/stdin > $S/t.spec.md
-python3 $LINT --fail-over 2.5 $S/t.spec.md
-
-# 6. apply, then make sure the code is untouched
+# 5. apply, then make sure the code is untouched
 sed 's/@T@/\t/g' $S/t.spec.raw > $S/t.spec
 python3 $S/apply.py "$F" $S/t.spec
 git show HEAD:"$F" | grep -vE '^\s*(//|$)' > $S/b.txt
 grep -vE '^\s*(//|$)' "$F" > $S/a.txt
 diff $S/b.txt $S/a.txt && echo "CODE IDENTICAL"    # must print CODE IDENTICAL
-
-# 7. score the comment prose again, and record both scores in the table above
-python3 $S/comment-prose.py "$F" > $S/t.after.md && python3 $LINT $S/t.after.md
 ```
 
 ### Gotchas
@@ -130,10 +94,6 @@ python3 $S/comment-prose.py "$F" > $S/t.after.md && python3 $LINT $S/t.after.md
   need a second pass over the same file.
 - Watch the indentation level. File-header blocks are at column 0. Class members are one tab.
   Inline comments in a method body are two or three tabs.
-- The linter is a form checker. It cannot tell a true sentence from a hollow one. A block that
-  passes the lint can still be an essay. Apply the Aggression rule first, the linter second.
-- The linter reads `-` as a word, not as an em dash. Comments use ` - ` as a dash. Count those by
-  hand, or with `grep -c ' - '`, when you want the slop-marker number.
 
 ### Scripts
 
@@ -192,24 +152,6 @@ open(target, 'w', encoding='utf-8').write('\n'.join(src))
 print(f"applied {len(edits)} edits to {target}")
 ```
 
-`$S/comment-prose.py`: emits the prose of each `//` comment line, with the markers and the doxygen
-tags removed. Code lines become paragraph breaks. Pipe the output into `ste-lint.py`.
-```python
-import sys, re
-for path in sys.argv[1:]:
-    out=[]
-    for ln in open(path, encoding='utf-8', errors='replace'):
-        t=ln.strip()
-        if not t.startswith('//'):
-            if out and out[-1]!='': out.append('')
-            continue
-        t=re.sub(r'^//[!/]*\s?','',t)
-        if re.fullmatch(r'-*',t): continue
-        t=re.sub(r'^[\\@](param|return|brief|note|sa|see)\S*\s*(\[[^\]]*\]\s*)?(\w+\s+)?','',t)
-        if t: out.append(t)
-    sys.stdout.write('\n'.join(out)+'\n')
-```
-
 ### Re-measuring
 
 `$S/c2.awk`: per-file `narrative doc code filename`, to set a new baseline after a pass:
@@ -229,13 +171,4 @@ END { printf "%d %d %d %s\n", nar, doc, code, FILENAME }
 ```
 
 To rank the whole tree by essay-block lines (this is how the top 13 were picked), run `blocks.awk`
-per file and sum the lines it emits. To rank by comment words and STE score instead:
-
-```bash
-mkdir -p $S/tree
-find Scripts -name '*.c' | while read f; do
-  python3 $S/comment-prose.py "$f" > "$S/tree/$(echo $f | tr / _).md"
-done
-python3 $LINT $S/tree/*.md | sort -t= -k2 -n -r | head -20      # by words
-cat $S/tree/*.md > $S/tree-all.md && python3 $LINT $S/tree-all.md  # whole-tree score
-```
+per file and sum the lines it emits.

@@ -11,9 +11,6 @@
 - Player-facing voice: no class names, no GUIDs, no file paths. The draft below is already written
   that way.
 - No em dashes.
-- Lint the finished page as a whole after paste, since surrounding text this session did not write
-  can still carry a violation. `python3 ~/.claude/skills/asd-ste100/scripts/ste-lint.py --fail-over
-  2.5 <exported-page>.md`.
 
 ---
 

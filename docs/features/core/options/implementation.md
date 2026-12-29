@@ -344,7 +344,7 @@ exports are Workbench build output. The layouts may carry literal text until the
 `{598AB6769A9A471C}`, in seven languages. The button needs no new string.
 
 The two description strings state a fact and give no instruction. Player-facing help text informs and
-never instructs, and that rule beats the imperative form that Simplified Technical English prefers.
+never instructs.
 
 ---
 
