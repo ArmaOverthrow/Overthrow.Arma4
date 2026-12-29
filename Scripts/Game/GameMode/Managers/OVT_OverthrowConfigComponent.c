@@ -127,7 +127,7 @@ class OVT_OverthrowConfigStruct
 
 	void SetDefaults()
 	{
-		discordWebHookURL = "see wiki: https://github.com/ArmaOverthrow/Overthrow.Arma4/wiki/Discord-Web-Hook";
+		discordWebHookURL = "see wiki: https://wiki.armaoverthrow.com/discord-web-hook";
 		occupyingFaction = "";
 		supportingFaction = "";
 		startingTown = "";
