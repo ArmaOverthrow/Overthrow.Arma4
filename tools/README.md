@@ -1126,6 +1126,35 @@ editing either shop config.
 
 ---
 
+## `tools/check-localization.py`
+
+Static check, no Workbench and no game: compares `Language/localization_Overthrow.st`
+with every runtime `.conf` that `addon.gproj` registers. Run it after a Workbench
+export and before a release (`/release` does).
+
+```
+tools/check-localization.py [--root DIR] [--quiet]
+```
+
+| Exit | Meaning |
+|---|---|
+| `0` | Every export is current. |
+| `1` | Problems found, one `error:` line each on stdout. |
+| `2` | Indeterminate: an input could not be read or parsed. |
+
+- **Errors:** a stale, missing or extra string in an export; broken quote escaping;
+  a duplicate Id or entry GUID; a language with no `StringTableRuntime`, no `.conf`
+  or a mismatched `.meta` GUID; a language at least half translated with no
+  `LanguageDefinition`.
+- **Notes** (never fail the check): strings that fall back to English, and
+  placeholders that differ from the English text.
+- A stale export needs a Workbench re-export. Never edit a `.conf`.
+- The exporter cannot create the first `.conf` for a new language. The user copies
+  `localization_Overthrow.en-us.conf` to the new name without its `.meta`, registers
+  it in Workbench, sets it as `StringTableRuntime`, then exports.
+
+---
+
 ## `tools/decode-savepoint.py`
 
 Reads a Reforger persistence save point — what is in it, what changed between
