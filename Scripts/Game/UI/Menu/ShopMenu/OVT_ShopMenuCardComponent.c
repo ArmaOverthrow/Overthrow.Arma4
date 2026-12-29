@@ -201,6 +201,23 @@ class OVT_ShopMenuCardComponent : SCR_ScriptedWidgetComponent
 	}
 
 	//------------------------------------------------------------------------------------------------
+	//! On a gamepad the focused card is the selected card. Not for a mouse: the card takes focus on
+	//! hover, and the selection must not follow the pointer.
+	override bool OnFocus(Widget w, int x, int y)
+	{
+		super.OnFocus(w, x, y);
+
+		if (!m_Context || m_Resource.IsEmpty())
+			return false;
+
+		InputManager inputManager = GetGame().GetInputManager();
+		if (inputManager && inputManager.GetLastUsedInputDevice() == EInputDeviceType.GAMEPAD)
+			m_Context.SelectItem(m_Resource);
+
+		return false;
+	}
+
+	//------------------------------------------------------------------------------------------------
 	override bool OnClick(Widget w, int x, int y, int button)
 	{
 		if(!m_Context) return false;
