@@ -26,4 +26,15 @@ modded class SCR_InventoryStorageManagerComponent
 		if (consumable && consumable.GetConsumableType() == SCR_EConsumableType.BANDAGE)
 			m_iHealthEquipment++;
 	}
+
+	//------------------------------------------------------------------------------------------------
+	//! Lets the two characters of a running OVT_LoadoutSwap move items between them. Vanilla refuses
+	//! each operation by a different manager on an item of a living character.
+	override protected bool HandleAccessValidation(InventoryStorageManagerComponent instigatorManager, IEntity item, EInventoryManagerOperation operation)
+	{
+		if (instigatorManager && OVT_LoadoutSwap.IsSwapPair(GetOwner(), instigatorManager.GetOwner()))
+			return true;
+
+		return super.HandleAccessValidation(instigatorManager, item, operation);
+	}
 }

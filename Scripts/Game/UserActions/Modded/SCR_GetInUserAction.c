@@ -8,6 +8,9 @@ modded class SCR_GetInUserAction : SCR_CompartmentUserAction
 		ChimeraCharacter character = ChimeraCharacter.Cast(pUserEntity);
 		if (!character)
 			return;
+
+		if (SCR_ScriptedUserAction.IsUserPlayingBlockingAnimation(character))
+			return;
 		
 		BaseCompartmentSlot targetCompartment = GetCompartmentSlot();
 		if (!targetCompartment)
@@ -57,6 +60,9 @@ modded class SCR_GetInUserAction : SCR_CompartmentUserAction
 		if (!character)
 			return false;
 
+		if (SCR_ScriptedUserAction.IsUserPlayingBlockingAnimation(character))
+			return false;
+
 		CompartmentAccessComponent compartmentAccess = character.GetCompartmentAccessComponent();
 		if (!compartmentAccess)
 			return false;
@@ -68,6 +74,23 @@ modded class SCR_GetInUserAction : SCR_CompartmentUserAction
 		if (m_CompartmentManager && m_CompartmentManager.BlockSuppliesIfOccupied() && CargoBedIsLoaded(compartment))
 		{
 			SetCannotPerformReason("#AR-UserAction_SeatOccupied");
+			return false;
+		}
+
+		// Vanilla's DLC driver-seat gate (SCR_GetInUserAction.c, 1.9).
+		if (!DlcManager.Get().CanUseEntity(user, compartment.GetOwner()) && compartment.IsPiloting())
+		{
+			World world = GetGame().GetWorld();
+			if (!world)
+				return false;
+
+			SCR_DLCOwnershipSystem ownershipSystem = SCR_DLCOwnershipSystem.Cast(world.FindSystem(SCR_DLCOwnershipSystem));
+			if (!ownershipSystem)
+				return false;
+
+			ownershipSystem.OnOwnershipNegative(SCR_EDLCInteractionType.VEHICLE_DRIVER);
+
+			SetCannotPerformReason("#AR-DLC_Vehicle_Blocked");
 			return false;
 		}
 

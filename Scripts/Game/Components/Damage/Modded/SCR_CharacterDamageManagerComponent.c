@@ -14,7 +14,11 @@ modded class SCR_CharacterDamageManagerComponent : SCR_ExtendedDamageManagerComp
 	}
 	
 	void WhenDamaged(BaseDamageContext damageContext)
-	{		
+	{
+		// Healing arrives here with the healer as instigator (Reforger 1.9).
+		if (damageContext.damageType == EDamageType.HEALING)
+			return;
+
 		if(damageContext.instigator)
 		{	
 			IEntity entity = damageContext.instigator.GetInstigatorEntity();
