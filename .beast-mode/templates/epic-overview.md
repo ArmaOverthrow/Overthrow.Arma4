@@ -4,7 +4,7 @@
 **Status:** 🟡 In Progress
 **Last Updated:** YYYY-MM-DD HH:MM
 
-> **This file is the epic marker.** Its presence in `docs/features/[epic-name]/` is what tells every Beast Mode command (and future Web App / Discord clients) that this folder is an **epic**, not a plain feature. Keep it present and keep the required sections below filled in. It is the epic's equivalent of the project's `docs/overview.md`, scoped to this epic. The master `docs/overview.md` tracks this epic as a **single row**; the per-feature detail lives **here**.
+> **This file is the epic marker.** Its presence in `docs/features/[epic-name]/` is what tells every Beast Mode command (and the web dashboard) that this folder is an **epic**, not a plain feature. Keep it present and keep the required sections below filled in. It is the epic's equivalent of the project's `docs/overview.md`, scoped to this epic. The master `docs/overview.md` tracks this epic as a **single row**; the per-feature detail lives **here**.
 
 ---
 

@@ -5,9 +5,9 @@ argument-hint: "[feature-name]"
 user-invocable: true
 ---
 
-You have been asked to start a new feature with dev docs structure.
+Set up the dev docs of a planned feature: `context.md`, `tasks.md`, and `inbox.md`. This command builds nothing.
 
-**Feature name:** `$ARGUMENTS`
+**Feature name:** `$ARGUMENTS`, in kebab-case. With no argument, list the features of `docs/features/`, and ask which one.
 
 ## Harness
 
@@ -25,102 +25,20 @@ read `.beast-mode/epic-resolution.md` and apply its rules: detect epics by
 epic folders for bare names, and load epic context (the `epic-overview.md` + all sibling features) when the target is a feature inside an epic.
 If no epics exist in `docs/features/`, behave exactly as before.
 
-`.beast-mode/epic-resolution.md` is the single source of truth for epic detection and resolution. When `$ARGUMENTS` resolves to a feature inside an epic (via `<epic>/<feature>` or fuzzy fallback), every `docs/features/$ARGUMENTS/...` path below is the resolved nested `docs/features/<epic>/<feature>/...` location; load that epic's context per §4 before scaffolding (see Step 1). This command's body is the scaffolding workflow; it does **not** re-specify those rules.
+For a feature inside an epic, every `docs/features/$ARGUMENTS/` path below is `docs/features/<epic>/<feature>/`. Load the epic context first, per section 4 of `.beast-mode/epic-resolution.md`.
 
 ## Process
 
-1. **Determine Feature Name:**
-   - If `$ARGUMENTS` is provided (not empty), use it as the feature name
-   - If `$ARGUMENTS` is empty, list features in `docs/features/` and ask user which one to set up
-   - Ensure kebab-case format (e.g., "layer-inspector", "undo-redo-system")
-   - **If the resolved target is a feature inside an epic** (`<epic>/<feature>` per the Epic awareness block — including a fuzzy-resolved bare name), the nested path `docs/features/<epic>/<feature>/` is what every step below operates on (create/verify the docs at that nested path). First **load epic context per `.beast-mode/epic-resolution.md` §4** — read the epic's `epic-overview.md` (+ `epic-requirements.md` if present) and each sibling feature's `implementation.md` + `context.md` — so the dev docs you scaffold reflect the epic's build order and siblings. (For a plain feature with no epic, skip this — nothing to load.)
+1. **Check the plan.** `docs/features/$ARGUMENTS/implementation.md` must exist. Without it, list the features, and point the user at `/plan-feature`.
+2. **Check for a started feature.** When `context.md` and `tasks.md` exist, ask the user to choose: continue (`/continue-feature`), start fresh (this keeps `inbox.md`), or cancel.
+3. **Update the plan header.** Edit `implementation.md`: set `Status: In Progress`, the "Started" date (YYYY-MM-DD), and "Last Updated" (YYYY-MM-DD HH:MM). Change no other line, because a whole-file write can drop plan content.
+4. **Create `context.md`** from `.beast-mode/templates/context.md`. Set the feature name, the timestamp, the status "🟡 In Progress", the first phase of the plan as the current phase, and the first task as "What's Next".
+5. **Create `inbox.md`** from `.beast-mode/templates/inbox.md`, with the feature name and no item line. Keep an `inbox.md` that exists.
+6. **Create `tasks.md`** from `.beast-mode/templates/tasks.md`:
+   - Break each phase of the plan into tasks, under the same phase headings. A task names what to do, the files that it touches, and an estimate in steps.
+   - Copy the `**Demo:**` line and the `**Needs:**` line of each phase, word for word, right below its `## Phase` heading, as plain lines and never as `- [ ]` tasks. Keep the `(Base)` label of a heading. A phase with no Demo line gets no line.
+   - A step that only a person can confirm is no task: write it as a `- [ ]` line under `## Needs Human Verification` of `context.md`, per section 2 of `.beast-mode/doc-status.md`.
+   - Set the progress line to `0/<total> tasks complete (0%)`.
+7. **Summarize.** Show the folder, the files, and the task and phase counts. Name the next commands: `/proceed` for the next phase, `/proceed-advanced` for a hard phase, and `/update-feature $ARGUMENTS` before a compaction.
 
-2. **Verify Implementation Plan Exists:**
-   - Check if `docs/features/$ARGUMENTS/implementation.md` exists
-   - If not found, list available features in `docs/features/` and ask user to clarify
-   - If no implementation plan exists, explain they need to create one first (using `/plan-feature` or solution-architect agent)
-
-3. **Check if Already Started:**
-   - Check if `docs/features/$ARGUMENTS/context.md` and `docs/features/$ARGUMENTS/tasks.md` exist
-   - If they exist, the feature has already been started
-   - Ask user if they want to:
-     - Continue with existing docs (use `/continue-feature` instead)
-     - Overwrite and start fresh (keeps `inbox.md`)
-     - Cancel
-
-4. **Update Implementation Plan Status:**
-   - **IMPORTANT:** Edit a file (do NOT write a file) to update ONLY these specific lines in `docs/features/$ARGUMENTS/implementation.md`:
-     - Change `Status: Planning` (or whatever it is) to `Status: In Progress`
-     - Update "Started" date to today's date (YYYY-MM-DD format)
-     - Update "Last Updated" to current timestamp (YYYY-MM-DD HH:MM format)
-   - **DO NOT** rewrite the entire file - only edit the status header lines
-   - The edit keeps the rest of the file exactly as is
-
-5. **Create context.md:**
-   - Create `docs/features/$ARGUMENTS/context.md`
-   - Use template structure (or read from `.beast-mode/templates/context.md` if exists)
-   - Fill in feature name from `$ARGUMENTS`
-   - Set current timestamp
-   - Set status to "🟡 In Progress"
-   - Set current phase to "Phase 1" (or whatever first phase is called in implementation.md)
-   - In "Quick Status" section, set "What's Next" to first task from implementation.md
-   - Leave rest of template structure intact
-
-5b. **Create inbox.md:**
-   - Create `docs/features/$ARGUMENTS/inbox.md` from `.beast-mode/templates/inbox.md`
-   - Fill in feature name from `$ARGUMENTS`
-   - If `inbox.md` already exists, do not change it
-   - Write no item line
-
-6. **Create tasks.md from Plan:**
-   - Create `docs/features/$ARGUMENTS/tasks.md`
-   - Use template structure (or read from `.beast-mode/templates/tasks.md` if exists)
-   - Fill in feature name from `$ARGUMENTS`
-   - Break down each phase from implementation.md into granular, actionable tasks
-   - Each task should have:
-     - Clear title describing what needs to be done
-     - Specific file(s) that will be modified/created
-     - An estimate in steps (about six steps for one task, per `.beast-mode/phase-handoff.md` section 1)
-   - Organize tasks by phase matching implementation.md
-   - Copy the `**Demo:**` line and the `**Needs:**` line of each phase, word for word, right below its `## Phase` heading. Write them as plain lines, never as `- [ ]` tasks. Keep the `(Base)` label in the heading. A phase with no Demo line gets no line.
-   - Calculate total task count
-   - Set progress to "0/[total] tasks complete (0%)"
-
-7. **Show Summary:**
-   Display:
-   ```
-   ✅ Started feature: $ARGUMENTS
-
-   📁 Location: docs/features/$ARGUMENTS/
-
-   Files:
-   - implementation.md (status updated to "In Progress")
-   - context.md (created - ready for updates)
-   - tasks.md (created - [X] tasks across [Y] phases)
-   - inbox.md ([created/kept] - a run adds one line here for each item)
-
-   Next steps:
-   1. Review implementation.md to understand the feature
-   2. Run /proceed for the next phase, or /proceed-advanced for a hard phase
-   3. Update context.md as you make decisions
-   4. Mark tasks complete in tasks.md as you finish them
-   5. Use /update-feature $ARGUMENTS before compacting conversations
-
-   Ready to start implementation!
-   ```
-
-## Important Notes
-
-- **DO NOT** start implementing the feature yet, just set up the dev docs structure
-- **DO** break down tasks into granular, actionable items (not just copying phase descriptions)
-- **DO** make sure task estimates are realistic
-- **DO** organize tasks by phase matching the plan
-- **DO** update timestamps to current date/time
-- **NEW:** All docs now live in `docs/features/` (no separate `/dev` folder)
-
-## Error Handling
-
-- If `$ARGUMENTS` is empty, list available features and ask which one to set up
-- If feature already started (context.md exists), ask if they want to continue or overwrite
-- If implementation plan doesn't exist, guide them to create one with `/plan-feature` or solution-architect
-- If templates are missing, use sensible defaults based on existing features
+With no template file, follow the shape of an existing feature.

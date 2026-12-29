@@ -48,13 +48,13 @@ for another harness, show that line as it is.
 Read the `flag` column of the table. Name every session that carries a flag,
 with its id and its flag.
 
-A flagged session points at one of two rules of `.beast-mode/phase-handoff.md`:
+A flag is a measurement, not a fault. It points at one rule of `.beast-mode/phase-handoff.md`:
 
-- **`steps-over-100`** — the task group split. The delegator splits a phase
-  into smaller task groups, so a subagent finishes in fewer steps.
-- **`final-prompt-over-300k`** — the stop rule. The subagent writes the state
-  to `context.md`, lists the open tasks, and stops, before its prompt grows
-  further.
+- **`steps-over-100`** — a subagent ran for many steps. Section 1 says when to
+  split a phase into task groups.
+- **`final-prompt-over-300k`** — the prompt of a session grew large. For a parent
+  session, section 8 says when to delegate a phase. For a subagent, section 1
+  says when to split.
 
 State no threshold number that the command output does not print. Point the
 user at `.beast-mode/phase-handoff.md` for the full rule text.

@@ -14,7 +14,7 @@ A directory under `docs/features/` is an **epic** if — and **only if** — it 
 test -f "docs/features/<dir>/epic-overview.md"   # true → <dir> is an EPIC, not a plain feature
 ```
 
-This marker is **load-bearing**. Do **not** infer "epic-ness" from heuristics like "has subfolders" or "name has a prefix" — those break on ordinary features that happen to have nested directories. The `epic-overview.md` file is the sole, machine-detectable signal, and it is the same contract future Web App / Discord clients will rely on.
+This marker is **load-bearing**. Do **not** infer "epic-ness" from heuristics like "has subfolders" or "name has a prefix" — those break on ordinary features that happen to have nested directories. The `epic-overview.md` file is the sole, machine-detectable signal, and it is the same contract the web dashboard relies on.
 
 - An epic contains **feature subfolders only** — epics do **not** nest. A feature subfolder is never itself an epic, so `<epic>/<feature>` is the deepest path you will ever resolve.
 - A plain feature is a directory with the usual `implementation.md` / `context.md` / `tasks.md` and **no** `epic-overview.md`.
@@ -190,11 +190,11 @@ Keep the block identical across commands except for one trailing clause naming w
 | `fix-feature` | and resolve `$ARGUMENTS` and each bug's `linkedFeature`; additionally, if `$ARGUMENTS` is a bare epic name, fix open bugs across all of the epic's child features. |
 | `audit-feature` | and resolve `<epic>/<feature>` (loading epic context) when the target is a feature inside an epic; descend into epic folders during the cross-feature scan; a bare epic name → ask which child feature to audit. |
 | `discover-feature` | and resolve `<epic>/<feature>` so discovery creates docs at the nested path when documenting a feature inside an epic. |
-| `document-feature` | and resolve `<epic>/<feature>` when documenting a feature inside an epic; a bare epic name → ask which child feature to document. |
 | `evaluate-feature` | and resolve `<epic>/<feature>` (passing epic context to the evaluator) when the target is a feature inside an epic; a bare epic name → ask which child feature to evaluate. |
 | `review-pr` | `$ARGUMENTS` is a PR number; when mapping changed files to feature docs (pr-notes, branch name) descend into epic folders and use the nested `<epic>/<feature>` path. |
 | `suggest-feature` | takes no argument; when surveying features, treat each epic as a unit (read `epic-overview.md`, descend into children) and a suggestion may be a new feature inside an existing epic (`<epic>/<feature>`). |
 | `suggest-epic` | takes no argument; when surveying features, treat each epic as a unit (read `epic-overview.md`, descend into children). A suggestion is always a new top-level epic, never a feature inside an existing epic and never a nested epic. It writes `epic-requirements.md` only, never `epic-overview.md`. |
+| `cleanup-docs` | and check every child feature when the target is an epic. With no argument, descend into every epic. |
 | `token-report` | the command takes no argument and reports on the whole project. Detect epics by `epic-overview.md` only to name each session against its feature or epic. |
 | `review-session` | the command takes a session id, not a feature name. Detect epics by `epic-overview.md` only to resolve a feature path that the log names, as `<epic>/<feature>`. |
 

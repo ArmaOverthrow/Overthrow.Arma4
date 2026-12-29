@@ -104,16 +104,11 @@
 - [What's being tested]
 - [Test scenarios]
 
-### Manual Testing Checklist
-- [ ] [Test scenario 1]
-- [ ] [Test scenario 2]
-- [ ] [Edge case to verify]
-
 ---
 
 ## Needs Human Verification
 
-`/autorun-feature` adds one line per item that the verifier cannot check, for a person to test.
+One line per item that only a person can check. An open line never holds the feature back from `Complete`. The rules are in `.beast-mode/doc-status.md`.
 
 - [ ] [Item that needs a human eye]
 

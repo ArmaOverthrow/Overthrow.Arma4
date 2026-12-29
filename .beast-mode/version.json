@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "beastModeVersion": "6.5.3",
-  "generated": "2026-12-29T09:17:27.872Z",
+  "generated": "2026-12-29T09:20:10.344Z",
   "harnesses": {
     "claude": {
       "harnessRoot": ".claude",
-      "version": "6.2.4",
+      "version": "6.5.3",
       "installed": "2026-11-22T07:37:10.076Z",
-      "updated": "2026-11-22T07:37:46.637Z"
+      "updated": "2026-12-29T09:20:10.344Z"
     }
   }
 }

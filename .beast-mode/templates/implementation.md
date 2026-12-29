@@ -85,7 +85,7 @@ Each phase is a slice: one narrow path that works end to end, with a demo line t
 - [ ] Task 2 - [Description]
 - [ ] Task 3 - [Description]
 
-**Estimated Steps:** X (about six steps for one task)
+**Estimated Steps:** X
 
 **Acceptance Criteria:**
 - [ ] Criterion 1
@@ -103,7 +103,7 @@ Each phase is a slice: one narrow path that works end to end, with a demo line t
 - [ ] Task 2 - [Description]
 - [ ] Task 3 - [Description]
 
-**Estimated Steps:** X (about six steps for one task)
+**Estimated Steps:** X
 
 **Acceptance Criteria:**
 - [ ] Criterion 1
@@ -121,7 +121,7 @@ Each phase is a slice: one narrow path that works end to end, with a demo line t
 - [ ] Task 2 - [Description]
 - [ ] Task 3 - [Description]
 
-**Estimated Steps:** X (about six steps for one task)
+**Estimated Steps:** X
 
 **Acceptance Criteria:**
 - [ ] Criterion 1

@@ -92,10 +92,7 @@
   - Scenarios: [List scenarios]
   - Files: `*.integration.test.ts`
 
-- [ ] **Manual testing checklist**
-  - [ ] Test scenario 1
-  - [ ] Test scenario 2
-  - [ ] Edge case testing
+A check that only a person can do is no task. It goes under `## Needs Human Verification` of `context.md`.
 
 ---
 
@@ -136,7 +133,7 @@
 ## Notes
 
 ### Task Estimation
-One step is one tool call of an agent. A typical task costs about six steps (see `.beast-mode/phase-handoff.md` section 1).
+One step is one tool call of an agent.
 - 🟢 Small (up to 6 steps)
 - 🟡 Medium (7 to 15 steps)
 - 🔴 Large (more than 15 steps, so split the task)

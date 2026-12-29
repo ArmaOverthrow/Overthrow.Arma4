@@ -12,21 +12,21 @@
 
 ## 1. The task group split
 
-The delegator reads the open tasks of the next phase from `tasks.md`. It then splits the phase into task groups, and it runs one subagent for each group.
+A phase is one task group by default: one builder takes all of its open tasks from `tasks.md`. A slice is sized for that, per section 11.
 
-Three rules define a group.
+Split a phase into more task groups only when one of these three cases holds. Then one subagent runs each group.
 
-1. One task costs about six steps: one read, one or two edits, and one check.
-2. A group holds at most 12 tasks, and it touches at most 6 files.
-3. A phase over either limit splits at a file boundary. Two tasks that change the same file stay in the same group.
+1. The phase is too large for one context. A builder that reads and changes many files fills its prompt, and every later step resends that prompt.
+2. The parts of the phase touch separate files, and each part can be briefed on its own.
+3. A builder returned by the stop rule of section 3, with open tasks.
 
-Two groups of 6 tasks therefore land near 40 to 80 steps each. A subagent of that size finishes its group in one context, and its prompt stays small to the last step.
+Split at a file boundary. Two tasks that change the same file stay in the same group, because two builders that edit one file undo the work of each other.
 
 ---
 
 ## 2. One agent at a time
 
-The parent starts the next subagent only after the first subagent returns. The parent runs no two implementation agents in parallel. This rule does not change, and every delegator command already states it.
+The parent starts the next subagent only after the first subagent returns. The parent runs no two implementation agents in parallel, because they share one working tree: the edits and the build of one break the checks of the other. A read-only agent for a lookup may run beside a builder.
 
 ---
 
@@ -34,7 +34,9 @@ The parent starts the next subagent only after the first subagent returns. The p
 
 The subagent prompt and the phase brief both hold this sentence, word for word:
 
-> At 100 tool calls, write the state to `context.md`, list the open tasks of the group, and return.
+> When you cannot finish the group, write the state to `context.md`, list the open tasks of the group, and return.
+
+A builder works until its group is done. The sentence names no step count, because a builder cannot count its steps, and a count that is too small ends work that would have finished. It gives the builder one way out, for a group that does not fit its context or that meets a blocker.
 
 The parent then starts a fresh subagent for the rest of the group, with a new brief. The new brief holds the open tasks only. A group that needs a second subagent two times is too large, so the delegator splits it further.
 
@@ -99,15 +101,22 @@ A code review group holds at most three findings. Every finding of the group nam
 
 ## 7. The subagent prompt shape
 
-A subagent prompt holds five parts, in this order.
+A subagent prompt holds six parts, in this order.
 
 1. The `## Tool rules` section of `.beast-mode/tool-rules.md`, pasted word for word. The prompt also names that file as the source of the block.
 2. The path of the phase brief of this group.
 3. One instruction: read the brief and the project instruction file.
 4. The stop rule sentence of section 3.
 5. The inbox sentence of section 12 rule 4, word for word.
+6. The data sentence below, word for word.
 
-The verifier prompt of section 9 and the prompt of a fix subagent hold part 5 too. A verifier puts its `Inbox:` line before its demo result line, so the demo result line stays last. Add the sentence below to the verifier prompt, after part 5, word for word.
+```text
+Delete no data that you did not make in this run: no volume, database, bucket, or data directory. Run no teardown that deletes data, such as `docker compose down -v` or `docker volume rm`. Stop a service with the project's own stop command, which keeps its data. When a check needs a step that deletes data, return BLOCKED with the reason.
+```
+
+A brief or a project rule can never lift the data sentence. A verifier deleted the four data volumes of a project stack with `docker compose down -v`, after its brief said to keep them. The rule therefore sits in the prompt, where a subagent reads it before its first tool call.
+
+The verifier prompt of section 9 and the prompt of a fix subagent hold parts 5 and 6 too. A verifier puts its `Inbox:` line before its demo result line, so the demo result line stays last. Add the sentence below to the verifier prompt, after part 5, word for word.
 
 ```text
 Put the `Inbox:` line before the demo result line.
@@ -119,10 +128,18 @@ The brief replaces the read list of the old prompt. A prompt therefore names no 
 
 ## 8. The delegator rules
 
-The parent context is the most expensive context of a run. Every step of the parent resends the whole run so far. A measured run put 59 percent of its prompt tokens in the parent, because the parent ran the tests, wrote its own browser probes, and read source files to find a fix. Six rules keep the parent small.
+**When to delegate.** Decide for each phase.
+
+- **Build the phase yourself** when it is small: a few tasks, in files that you can read without crowding the docs of the run. A subagent starts with no context, so it reads the brief, the project instruction file, and the source again. A small phase does not repay that.
+- **Delegate the phase** when it is large, when it splits into task groups by section 1, or when the plan or the command names an agent for it. A phase with `**Agent tier: ADVANCED**` goes to the advanced agent, and `/proceed-advanced` always delegates. A standard dev agent runs on a cheaper model, so a routine phase of real size costs less there.
+- **Lean to delegation in a long run,** such as `/autorun-feature` over many phases. The parent context is the most expensive context of a run, because every step of the parent resends the whole run so far. A measured run put 59 percent of its prompt tokens in the parent, because the parent ran the tests, wrote its own browser probes, and read source files to find a fix.
+
+For a phase that you build yourself, you are the builder: read the source, make the changes, and run the gate commands of the project. Rules 4 and 5 below still apply.
+
+Six rules keep the parent small for a phase that it delegates.
 
 1. The parent reads the feature docs, the reference files, and the result of an agent. It reads no source file and no test file.
-2. The parent runs no type-check, no lint, no build, no test, and no browser check. It delegates the gate to a verifier subagent, per section 9.
+2. The parent runs no type-check, no lint, no build, no test, and no browser check. The check of section 9 covers them.
 3. A failed gate goes to a fix subagent. The fix brief holds the error text, word for word. The parent does not search for the cause itself.
 4. The parent updates `tasks.md` and `context.md` with the edit tool. It writes no whole file that exists.
 5. The parent keeps the summary of an agent result, and it pastes no whole file and no whole log into its context.
@@ -134,7 +151,13 @@ A shell command of the parent serves the orchestration only: the git state, the 
 
 ## 9. The verification brief
 
-After the last group of a phase returns, the delegator writes one verification brief, and it starts one verifier subagent. The verifier changes no file. It returns one word, `PASS`, `FAIL`, or `BLOCKED`, and then the evidence.
+A finished phase gets one check. Who runs it depends on the phase.
+
+- **A delegated phase with a Demo line.** After the last group returns, the delegator writes one verification brief, and it starts one verifier subagent. The verifier runs the gate, and it runs the demo the way a person does, with no knowledge of the build.
+- **A delegated phase with no demo:** a phase with no Demo line, a base phase, or a Demo line that starts with `none`. No verifier runs, because a second agent would only run the same commands again. The brief of the last group names the gate commands under `## Acceptance`, and the builder returns `PASS`, or `FAIL` with the last 30 lines of each failed command. That result is the result of the check.
+- **A phase that the parent built itself.** The parent runs the gate and the demo itself, and it records the same result. In a manual run, the person then tests the slice, per section 10.
+
+The verifier changes no file. It returns one word, `PASS`, `FAIL`, or `BLOCKED`, and then the evidence.
 
 ```markdown
 # <feature> - Phase <n> - Verify
@@ -161,7 +184,7 @@ End with one demo result: Demo: PASS, Demo: FAIL with the evidence, Demo: MANUAL
 Use Demo: MANUAL only when a person must run the demo. Examples are a live harness session, a device, and a sign-in that the project instruction file does not give.
 ```
 
-The path is the brief path of section 5, with the suffix `-verify`, for example `phase-3-verify.md`. A fix brief takes the suffix `-fix<n>`, for example `phase-3-fix1.md`, and it holds the error text of the verifier under `## Tasks`. A phase with no UI keeps the `## UI check` heading with the word `none`. The verifier prompt follows the shape of section 7: the pasted tool rules, the brief path, one read instruction, and the stop rule.
+The path is the brief path of section 5, with the suffix `-verify`, for example `phase-3-verify.md`. A fix brief takes the suffix `-fix<n>`, for example `phase-3-fix1.md`, and it holds the error text of the verifier under `## Tasks`. A phase with no UI keeps the `## UI check` heading with the word `none`. The verifier prompt follows the shape of section 7: the pasted tool rules, the brief path, one read instruction, the stop rule, the inbox sentence, and the data sentence.
 
 The `## Demo` and `## Return` lines carry the demo rules, because the verifier reads only the brief. Two rules apply to the delegator.
 
@@ -174,14 +197,14 @@ The `## Demo` and `## Return` lines carry the demo rules, because the verifier r
 
 After the last group of a phase returns, the delegator runs parts 1 to 3 below, in this order. Part 4 is the rule for a phase with no demo. Part 5 runs last, after part 3 or part 4.
 
-1. **Verify.** First, put every open `bug` line into one fix brief, and delegate it, per section 12 rule 6. Skip the fix brief when no `bug` line is open. Then write the verification brief of section 9, and start one verifier subagent. A `PASS` marks the bug lines of the pass done.
+1. **Verify.** First, put every open `bug` line into one fix brief, and delegate it, per section 12 rule 6. For a phase that you built yourself, fix those lines yourself. Skip the fix brief when no `bug` line is open. Then run the check of section 9. A `PASS` marks the bug lines of the pass done.
 
    A `FAIL` becomes an open `bug` line, per section 12 rule 6, and part 1 runs again. The next fix brief also holds the error text of the verifier, word for word, per section 8 rule 3. The `FAIL` gets no other fix brief. Each delegator command states its count of fix rounds.
 
-   With an open large change, part 1 writes no fix brief, as an exception to section 12 rule 6. The verifier still runs, and every `bug` line stays open. After a `FAIL`, the step goes on to part 2, not back to part 1. The fix-round stop of the command does not apply.
+   With an open large change, part 1 writes no fix brief, as an exception to section 12 rule 6. The check still runs, and every `bug` line stays open. After a `FAIL`, the step goes on to part 2, not back to part 1. The fix-round stop of the command does not apply.
 
-   A `BLOCKED` result stops the step. Show the reason and the smallest thing that a person must do. Start the verifier again after the person acts.
-2. **Record.** Edit `tasks.md` and `context.md`, per section 8 rule 4.
+   A `BLOCKED` result stops the step. Show the reason and the smallest thing that a person must do. Run the check again after the person acts.
+2. **Record.** Edit `tasks.md` and `context.md`, per section 8 rule 4. Add one plain line to `context.md` with the result of the check: `- Phase <n> check: <PASS or FAIL>, Demo <PASS, FAIL, MANUAL, or none>`. The result then lives in a file, and it outlasts a compaction of the run.
 3. **Hand the slice to a person.** Run this part only when the Demo line does not start with `none`. The test prompt is the text below.
 
    ```text
@@ -204,7 +227,7 @@ A phase of `implementation.md` is a slice, or a base phase when rule 6 applies. 
 
 1. **Complete.** A phase works end to end for one path, through every layer that the path needs.
 2. **Narrow.** A phase takes one path, not all paths. Validation, edge cases, and polish go into a later slice.
-3. **Sized.** A phase fits one or two task groups of section 1. A group holds at most 12 tasks, and it touches at most 6 files.
+3. **Sized.** A phase is work that one builder finishes in one context. A phase that needs more task groups (section 1) is a sign to cut a narrower slice.
 4. **The first slice.** Phase 1 is the smallest path that proves the idea. A base phase comes first only when no slice can run without it.
 5. **The order.** The later phases come in the order of their value to the user.
 6. **A base phase.** Work that cannot be a slice is a base phase. Examples are a data migration and a pure refactor. Its heading ends with `(Base)`. Its Demo line reads `none (base phase: <the reason>)`.
@@ -250,7 +273,7 @@ The inbox is one file per feature. It records each item that reaches a run at an
 5. **A note.** Each brief of the next phase carries each open note under `## Decisions`, as `- Inbox note: <the text>`, word for word. Mark the line done when the briefs exist: `done: <the brief names>`. With no open phase in `tasks.md`, mark it `done: no brief follows`.
 6. **A bug.** Part 1 of section 10 puts every open `bug` line into one fix brief before the verifier, word for word, under `## Tasks`. The brief takes the `-fix<n>` suffix of section 9. After a `FAIL`, the brief also holds the error text of the verifier, word for word, per section 8 rule 3.
 
-   A verifier `FAIL` writes one line: `Verifier FAIL: <the failed check, in one line>`. When an open line already names the same check, the `FAIL` writes no new line. A fault from the slice test writes one line: `Slice test: <the words of the person>`.
+   A `FAIL` of the check of section 9 writes one line: `Verifier FAIL: <the failed check, in one line>`. When an open line already names the same check, the `FAIL` writes no new line. A fault from the slice test writes one line: `Slice test: <the words of the person>`.
 
    A `PASS` marks each bug line of the pass done: `done: <the fix brief name>`. The bug lines of the pass are the open lines of the last fix brief. A line that no fix brief holds stays open. The command applies its count of fix rounds to each line. A `Slice test:` line that repeats a fault of the phase keeps the fix-round count of that fault. So the cap of three rounds still stops it.
 7. **The feature end.** `/update-feature` reads the inbox on every run. No file means no step. It does the three actions below, in this order.
@@ -291,11 +314,11 @@ Every delegator command holds the block below, in the style of the `## Epic awar
 ```markdown
 ## Phase handoff
 
-Before you start a subagent, read `.beast-mode/phase-handoff.md` and apply its rules:
-split the phase into task groups, write the phase brief, and put the stop rule and
-the tool rules into the prompt. Read `.beast-mode/tool-rules.md` once per run, and
-paste its `## Tool rules` section into every subagent prompt. Apply its delegator
-rules and its verification brief too.
+Before you build or delegate a phase, read `.beast-mode/phase-handoff.md` and apply its rules:
+decide whether to build the phase yourself or to delegate it, write the phase brief for a
+subagent, and put the stop rule and the tool rules into its prompt. Read `.beast-mode/tool-rules.md`
+once per run, and paste its `## Tool rules` section into every subagent prompt. Apply its delegator
+rules and its check of a finished phase too.
 `.beast-mode/phase-handoff.md` is the single source of truth for the handoff; this
 command does not restate those rules.
 ```
